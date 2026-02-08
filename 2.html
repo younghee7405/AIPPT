@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>생성형 AI: 정의, 역사, 그리고 원리</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #2dd4bf;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+
+        * { box-sizing: border-box; }
+        body { 
+            margin: 0; 
+            padding: 40px 0; 
+            background-color: #020617; 
+            font-family: 'Noto Sans KR', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .slide {
+            width: 1200px;
+            height: 675px; /* 16:9 Ratio */
+            background-color: var(--bg);
+            color: var(--text-main);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 60px 80px;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255,255,255,0.05);
+            page-break-after: always;
+        }
+
+        /* Abstract Decoration */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: -150px;
+            right: -150px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .slide > * { position: relative; z-index: 1; }
+
+        /* Typography */
+        h1, h2, h3 { margin: 0; font-family: 'Poppins', 'Noto Sans KR', sans-serif; }
+        .slide-title { 
+            font-size: 48px; 
+            font-weight: 700; 
+            margin-bottom: 40px; 
+            color: var(--accent);
+            border-left: 10px solid var(--primary);
+            padding-left: 20px;
+        }
+
+        p { font-size: 20px; line-height: 1.6; color: var(--text-dim); }
+
+        /* Cover Layout */
+        .cover-layout { 
+            height: 100%; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center;
+        }
+        .cover-layout h1 { 
+            font-size: 72px; 
+            background: linear-gradient(to right, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        .cover-layout .subtitle { font-size: 28px; color: var(--text-dim); font-weight: 300; }
+        .cover-layout .line { width: 100px; height: 5px; background: var(--accent); margin: 40px 0; border-radius: 5px; }
+
+        /* Content Grid */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; height: 100%; }
+
+        /* Timeline Styles */
+        .timeline-container { position: relative; height: 350px; display: flex; justify-content: space-between; align-items: center; margin-top: 60px; }
+        .timeline-line { position: absolute; top: 50%; left: 0; width: 100%; height: 4px; background: var(--card-bg); transform: translateY(-2px); }
+        .timeline-item { position: relative; width: 20%; text-align: center; }
+        .timeline-item::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 24px; height: 24px; background: var(--accent); border-radius: 50%; z-index: 2; box-shadow: 0 0 15px var(--accent); }
+        .timeline-content { position: absolute; width: 150%; left: -25%; }
+        .timeline-item:nth-child(odd) .timeline-content { bottom: 60px; }
+        .timeline-item:nth-child(even) .timeline-content { top: 60px; }
+        .timeline-content h3 { color: var(--primary); font-size: 24px; margin-bottom: 8px; }
+
+        /* Card Elements */
+        .info-card { 
+            background: var(--card-bg); 
+            padding: 35px; 
+            border-radius: 24px; 
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s ease;
+        }
+        .info-card:hover { transform: translateY(-10px); }
+        .info-card i { font-size: 40px; color: var(--accent); margin-bottom: 20px; }
+        .info-card h3 { font-size: 24px; margin-bottom: 15px; }
+
+        /* Image Box */
+        .img-box { width: 100%; height: 400px; border-radius: 20px; overflow: hidden; background: #1e293b; border: 1px solid rgba(255,255,255,0.1); }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Bullet Points */
+        .bullets { list-style: none; padding: 0; }
+        .bullets li { margin-bottom: 25px; display: flex; align-items: flex-start; gap: 20px; font-size: 22px; }
+        .bullets li i { color: var(--accent); font-size: 24px; margin-top: 5px; }
+
+        /* Footer */
+        .slide-footer { position: absolute; bottom: 30px; left: 80px; right: 80px; display: flex; justify-content: space-between; font-size: 14px; color: var(--text-dim); opacity: 0.6; }
+
+        @media print {
+            body { padding: 0; background: white; }
+            .slide { box-shadow: none; border: none; width: 100%; height: 100vh; border-radius: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slide 1: Cover -->
+    <div class="slide">
+        <div class="cover-layout">
+            <p class="subtitle">GenAI: Definition, Evolution, and Mechanism</p>
+            <h1>생성형 AI의 모든 것</h1>
+            <div class="line"></div>
+            <p>기술의 정의부터 발전 역사, 그리고 거대 언어 모델의 원리까지</p>
+            <div style="margin-top: 60px; font-size: 18px; color: var(--text-dim);">2024 AI 마스터 클래스</div>
+        </div>
+        <div class="slide-footer">
+            <span>Presentation Deck</span>
+            <span>01 / 08</span>
+        </div>
+    </div>
+
+    <!-- Slide 2: Definition -->
+    <div class="slide">
+        <h2 class="slide-title">1. 생성형 AI의 정의</h2>
+        <div class="grid-2">
+            <div>
+                <p><strong>생성형 AI(Generative AI)</strong>는 기존 데이터를 학습하여 그 데이터의 패턴을 이해하고, 이를 바탕으로 텍스트, 이미지, 오디오 등 <strong>새로운 콘텐츠를 창조</strong>하는 기술입니다.</p>
+                <ul class="bullets" style="margin-top: 40px;">
+                    <li><i class="fa-solid fa-wand-magic-sparkles"></i> <strong>분석을 넘어 창조로:</strong> 단순히 데이터를 분류하던 과거 AI에서 진화</li>
+                    <li><i class="fa-solid fa-brain"></i> <strong>추론과 창의성:</strong> 문맥을 이해하고 독창적인 결과물 도출</li>
+                    <li><i class="fa-solid fa-users-gear"></i> <strong>도구로서의 동반자:</strong> 인간의 생산성을 극대화하는 Co-pilot 역할</li>
+                </ul>
+            </div>
+            <div class="img-box">
+                
+                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1000&auto=format&fit=crop" alt="생성형 AI 정의 시각화">
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>생성형 AI의 핵심 정의</span>
+            <span>02 / 08</span>
+        </div>
+    </div>
+
+    <!-- Slide 3: Timeline 1 -->
+    <div class="slide">
+        <h2 class="slide-title">2. AI 발전 타임라인 (1950-2016)</h2>
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>1950</h3>
+                    <p>앨런 튜링<br><strong>튜링 테스트</strong> 제안</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>1997</h3>
+                    <p>IBM 딥 블루<br>체스 챔피언 승리</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>2012</h3>
+                    <p>AlexNet 등장<br><strong>딥러닝</strong> 혁명</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>2016</h3>
+                    <p>구글 알파고<br>바둑 대결 승리</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>초기 AI에서 딥러닝까지</span>
+            <span>03 / 08</span>
+        </div>
+    </div>
+
+    <!-- Slide 4: Timeline 2 -->
+    <div class="slide">
+        <h2 class="slide-title">생성형 AI의 가속화 (2017-현재)</h2>
+        <div class="timeline-container">
+            <div class="timeline-line" style="background: var(--primary);"></div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>2017</h3>
+                    <p><strong>Transformer</strong><br>논문 발표 (현대 LLM의 시초)</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>2020</h3>
+                    <p><strong>GPT-3</strong> 출시<br>모델 규모의 중요성 입증</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>2022</h3>
+                    <p><strong>ChatGPT</strong> 공개<br>AI 대중화 시대 개막</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>2024</h3>
+                    <p><strong>멀티모달 AI</strong><br>글, 그림, 영상의 통합</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>트랜스포머 이후의 급격한 진화</span>
+            <span>04 / 08</span>
+        </div>
+    </div>
+
+    <!-- Slide 5: LLM Mechanism 1 -->
+    <div class="slide">
+        <h2 class="slide-title">3. LLM 작동 원리: Transformer</h2>
+        <div class="grid-2">
+            <div class="img-box">
+                
+                <img src="img/2Gemini_Generated_Image_5gzcw85gzcw85gzc.png" alt="트랜스포머 원리 시각화">
+            </div>
+            <div>
+                <h3>어텐션(Attention) 메커니즘</h3>
+                <p>트랜스포머의 핵심 기술은 문장 내 단어들 사이의 <strong>관계와 중요도</strong>를 파악하는 것입니다.</p>
+                <ul class="bullets" style="margin-top: 30px;">
+                    <li><i class="fa-solid fa-microchip"></i> <strong>병렬 처리:</strong> 데이터를 순차적이 아닌 동시에 처리하여 속도 향상</li>
+                    <li><i class="fa-solid fa-link"></i> <strong>장거리 문맥 파악:</strong> 문장 끝의 단어가 처음 단어와 갖는 관계 이해</li>
+                    <li><i class="fa-solid fa-calculator"></i> <strong>확률적 예측:</strong> 다음에 올 가장 자연스러운 단어를 확률로 계산</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>트랜스포머 아키텍처의 이해</span>
+            <span>05 / 08</span>
+        </div>
+    </div>
+
+    <!-- Slide 6: LLM Mechanism 2 -->
+    <div class="slide">
+        <h2 class="slide-title">LLM 학습의 3단계</h2>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 20px;">
+            <div class="info-card">
+                <i class="fa-solid fa-database"></i>
+                <h3>Step 1: 사전 학습<br>(Pre-training)</h3>
+                <p>인터넷의 방대한 데이터를 통해 언어의 기초와 지식을 습득합니다.</p>
+            </div>
+            <div class="info-card" style="border-top: 4px solid var(--primary);">
+                <i class="fa-solid fa-sliders"></i>
+                <h3>Step 2: 미세 조정<br>(Fine-tuning)</h3>
+                <p>특정 작업(번역, 요약 등)을 더 정확하게 수행하도록 재학습합니다.</p>
+            </div>
+            <div class="info-card">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <h3>Step 3: 정렬<br>(Alignment)</h3>
+                <p>RLHF를 통해 인간에게 유익하고 안전한 답변을 하도록 유도합니다.</p>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>데이터에서 지능으로 변하는 과정</span>
+            <span>06 / 08</span>
+        </div>
+    </div>
+
+    <!-- Slide 7: Economic Value -->
+    <div class="slide">
+        <h2 class="slide-title">4. 생성형 AI의 가치와 영향</h2>
+        <div class="grid-2">
+            <div>
+                <ul class="bullets">
+                    <li>
+                        <i class="fa-solid fa-bolt"></i>
+                        <div>
+                            <strong>생산성 혁신</strong>
+                            <p style="font-size: 16px;">단순 반복 업무의 자동화로 창의적 업무에 집중</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-chart-line"></i>
+                        <div>
+                            <strong>경제적 가치 창출</strong>
+                            <p style="font-size: 16px;">2030년까지 전 세계 GDP 7% 이상 기여 전망</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <div>
+                            <strong>윤리적 책임</strong>
+                            <p style="font-size: 16px;">할루시네이션(환각) 및 저작권 문제 해결이 필수 과제</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="img-box">
+                
+                <img src="img/2Gemini_Generated_Image_7l36em7l36em7l36.png" alt="경제적 가치 시각화">
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>미래 산업의 게임 체인저</span>
+            <span>07 / 08</span>
+        </div>
+    </div>
+
+    <!-- Slide 8: Conclusion -->
+    <div class="slide">
+        <div class="cover-layout">
+            <h2 style="font-size: 60px; color: var(--accent); margin-bottom: 30px;">Q & A</h2>
+            
+            <p style="font-size: 24px;">생성형 AI는 더 이상 미래가 아닌 현재입니다.</p>
+            <p style="font-size: 20px; color: var(--text-dim); margin-top: 10px;">함께 만들어가는 책임 있는 AI의 시대</p>
+            <div style="margin-top: 50px;">
+                <p style="font-size: 18px;">innovation@generative-ai.com</p>
+                <p style="font-size: 14px; color: var(--text-dim);">Copyright 2024. All Rights Reserved.</p>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>감사합니다</span>
+            <span>08 / 08</span>
+        </div>
+    </div>
+
+</body>
+</html>

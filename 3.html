@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM의 작동 원리: 예측, 토큰, 그리고 실습</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #2dd4bf;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+
+        * { box-sizing: border-box; }
+        body { 
+            margin: 0; 
+            padding: 40px 0; 
+            background-color: #020617; 
+            font-family: 'Noto Sans KR', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .slide {
+            width: 1200px;
+            height: 675px;
+            background-color: var(--bg);
+            color: var(--text-main);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 60px 80px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255,255,255,0.05);
+            page-break-after: always;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(45, 212, 191, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .slide > * { position: relative; z-index: 1; }
+
+        h1, h2, h3 { margin: 0; font-family: 'Poppins', 'Noto Sans KR', sans-serif; }
+        .slide-title { 
+            font-size: 42px; 
+            font-weight: 700; 
+            margin-bottom: 35px; 
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        p { font-size: 20px; line-height: 1.6; color: var(--text-dim); }
+
+        /* Content Grid */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; height: 100%; }
+
+        /* Prediction Viz */
+        .prediction-box {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px dashed var(--primary);
+            text-align: center;
+            font-size: 24px;
+            margin-top: 20px;
+        }
+        .cursor { display: inline-block; width: 12px; height: 30px; background: var(--accent); animation: blink 1s infinite; vertical-align: middle; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Probability Bar Chart */
+        .chart-container { margin-top: 30px; }
+        .bar-row { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .label { width: 100px; font-size: 18px; text-align: right; }
+        .bar-bg { flex-grow: 1; height: 25px; background: rgba(255,255,255,0.05); border-radius: 5px; overflow: hidden; }
+        .bar-fill { height: 100%; background: var(--primary); border-radius: 5px; transition: width 0.5s ease; }
+        .percentage { width: 60px; font-size: 18px; color: var(--accent); font-weight: 700; }
+
+        /* Tokenization Visual */
+        .token-wrap { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+        .token { 
+            padding: 10px 20px; 
+            background: rgba(99, 102, 241, 0.2); 
+            border: 1px solid var(--primary); 
+            border-radius: 8px; 
+            font-size: 22px;
+            font-family: monospace;
+        }
+
+        /* Lab Controls */
+        .lab-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--primary);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        .slider-wrap { margin: 20px 0; }
+        input[type=range] { width: 100%; accent-color: var(--accent); }
+
+        /* Comparison Table */
+        .comp-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 18px; }
+        .comp-table th { background: var(--card-bg); color: var(--accent); padding: 18px; text-align: left; border-bottom: 2px solid var(--primary); }
+        .comp-table td { padding: 18px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .model-name { font-weight: 700; color: #fff; }
+
+        /* Footer */
+        .slide-footer { position: absolute; bottom: 30px; left: 80px; right: 80px; display: flex; justify-content: space-between; font-size: 14px; color: var(--text-dim); opacity: 0.5; }
+    </style>
+</head>
+<body>
+
+    <!-- 슬라이드 1: 타이틀 -->
+    <div class="slide">
+        <div class="cover-layout" style="height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+            <p style="letter-spacing: 5px; color: var(--accent);">MECHANISMS OF LLM</p>
+            <h1 style="font-size: 64px; background: linear-gradient(to right, var(--primary), var(--secondary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px;">단어 예측에서 지능까지</h1>
+            <div style="width: 80px; height: 4px; background: var(--primary); margin: 30px 0;"></div>
+            <p>생성형 AI의 4대 핵심 원리 및 대화형 실습</p>
+        </div>
+        <div class="slide-footer">
+            <span>AI Deep Dive Series</span>
+            <span>01 / 07</span>
+        </div>
+    </div>
+
+    <!-- 슬라이드 2: 다음 단어 예측 -->
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-wand-sparkles"></i> 1. 다음 단어 예측 (Next Word Prediction)</h2>
+        <div class="grid-2">
+            <div>
+                <p>LLM의 본질은 거대한 **'자동 완성 기계'**입니다. 이전에 나온 단어들의 문맥을 이해하고, 다음에 올 가장 적절한 단어를 통계적으로 추론합니다.</p>
+                <div class="prediction-box">
+                    "인공지능은 우리의 삶을 <span style="color:var(--accent); font-weight:700;">혁신적으로</span><span class="cursor"></span>"
+                </div>
+                <p style="margin-top: 20px; font-size: 16px;">AI는 '혁신적으로', '편리하게', '바꿀' 등의 후보 중 문맥상 가장 높은 점수의 단어를 선택합니다.</p>
+            </div>
+            <div style="background: var(--card-bg); border-radius: 20px; padding: 30px; text-align: center;">
+                <p style="font-size: 40px; color: var(--accent);"><i class="fa-solid fa-brain"></i></p>
+                <p style="font-size: 14px; margin-top: 15px;">수조 개의 문장을 학습하여 문장의 '흐름'을 파악합니다.</p>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>생성형 AI의 기본 작동 방식</span>
+            <span>02 / 07</span>
+        </div>
+    </div>
+
+    <!-- 슬라이드 3: 확률 분포 예시 -->
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-chart-bar"></i> 2. 확률 분포 (Probability Distribution)</h2>
+        <div class="content-area">
+            <p>AI는 단 한 개의 정답을 고르는 것이 아니라, 모든 가능성에 대한 **확률 점수**를 매깁니다. 이 점수 판을 '확률 분포'라고 합니다.</p>
+            <div class="chart-container">
+                <p style="margin-bottom: 20px; color: #fff;">문장: "오늘 점심은 맛있는 ____ 를 먹었다."</p>
+                <div class="bar-row">
+                    <div class="label">비빔밥</div>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 65%;"></div></div>
+                    <div class="percentage">65%</div>
+                </div>
+                <div class="bar-row">
+                    <div class="label">파스타</div>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 20%; background: var(--secondary);"></div></div>
+                    <div class="percentage">20%</div>
+                </div>
+                <div class="bar-row">
+                    <div class="label">샌드위치</div>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 13%;"></div></div>
+                    <div class="percentage">13%</div>
+                </div>
+            </div>
+            <p style="margin-top: 30px; font-size: 18px;">**Temperature(온도)** 설정을 통해 가장 높은 확률(65%)만 고를지, 아니면 낮은 확률도 섞어 창의적인 답변을 할지 결정합니다.</p>
+        </div>
+        <div class="slide-footer">
+            <span>확률 기반의 의사결정 프로세스</span>
+            <span>03 / 07</span>
+        </div>
+    </div>
+
+    <!-- 슬라이드 4: 토큰의 개념 -->
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-puzzle-piece"></i> 3. 토큰의 개념 (Tokenization)</h2>
+        <div class="grid-2">
+            <div>
+                <p>AI는 텍스트를 글자 그대로 읽지 못합니다. 텍스트를 의미 있는 최소 단위인 **'토큰(Token)'**으로 쪼개어 숫자로 변환한 뒤 처리합니다.</p>
+                <div class="token-wrap">
+                    <div class="token" style="background: rgba(99, 102, 241, 0.4);">인공</div>
+                    <div class="token" style="background: rgba(168, 85, 247, 0.4);">지능</div>
+                    <div class="token">은</div>
+                    <div class="token" style="background: rgba(45, 212, 191, 0.4);">학습</div>
+                    <div class="token">한다</div>
+                </div>
+                <ul style="margin-top: 30px; font-size: 18px; color: var(--text-dim);">
+                    <li>영어는 보통 단어 단위, 한국어는 형태소/음절 단위</li>
+                    <li>1,000 토큰은 약 영단어 750개 분량</li>
+                    <li>토큰이 효율적일수록 더 많은 정보를 한 번에 처리 가능</li>
+                </ul>
+            </div>
+            <div style="background: var(--card-bg); border-radius: 20px; padding: 30px; text-align: center;">
+                <p style="font-size: 40px; color: var(--secondary);"><i class="fa-solid fa-cubes"></i></p>
+                <p style="font-size: 14px; margin-top: 15px;">텍스트 ➔ 토큰 ➔ 벡터(숫자 리스트) ➔ 모델 연산</p>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>데이터 처리의 최소 단위, 토큰</span>
+            <span>04 / 07</span>
+        </div>
+    </div>
+
+    <!-- 슬라이드 5: 실습 1: 온도와 확률 변화 -->
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-flask"></i> 실습 1: 온도(Temperature)에 따른 확률 변화</h2>
+        <div class="grid-2">
+            <div>
+                <p>온도 슬라이더를 조절해 보세요. 온도가 낮을수록 가장 확률이 높은 단어에 집중하고, 온도가 높을수록 다양한 단어의 확률이 비슷해집니다(창의적).</p>
+                <div class="slider-wrap">
+                    <label>Temperature: <span id="temp-val" style="color:var(--accent); font-weight: 700;">0.7</span></label>
+                    <input type="range" id="temp-slider" min="0" max="2" step="0.1" value="0.7">
+                </div>
+                <div class="prediction-box" id="sim-sentence" style="font-size: 18px;">
+                    "오늘 날씨가 정말 ___"
+                </div>
+            </div>
+            <div class="chart-container" id="prob-chart">
+                <div class="bar-row">
+                    <div class="label">좋아요</div>
+                    <div class="bar-bg"><div class="bar-fill" id="bar-1" style="width: 70%;"></div></div>
+                    <div class="percentage" id="perc-1">70%</div>
+                </div>
+                <div class="bar-row">
+                    <div class="label">흐려요</div>
+                    <div class="bar-bg"><div class="bar-fill" id="bar-2" style="width: 20%;"></div></div>
+                    <div class="percentage" id="perc-2">20%</div>
+                </div>
+                <div class="bar-row">
+                    <div class="label">이상해요</div>
+                    <div class="bar-bg"><div class="bar-fill" id="bar-3" style="width: 10%;"></div></div>
+                    <div class="percentage" id="perc-3">10%</div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>조절 가능한 매개변수 실습</span>
+            <span>05 / 07</span>
+        </div>
+    </div>
+
+    <!-- 슬라이드 6: 실습 2: 실시간 토큰화 체험 -->
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-scissors"></i> 실습 2: 나만의 문장 토큰화하기</h2>
+        <div class="content-area" style="justify-content: flex-start;">
+            <p>아래 박스에 문장을 입력하면 AI가 어떻게 단어를 쪼개는지 시뮬레이션해 줍니다.</p>
+            <textarea id="token-input" class="lab-input" rows="3" placeholder="여기에 문장을 입력해 보세요 (예: 안녕하세요 반갑습니다)"></textarea>
+            <div id="token-display" class="token-wrap">
+                <!-- 실시간 토큰이 여기에 표시됨 -->
+            </div>
+            <p style="margin-top: 20px; font-size: 16px; color: var(--text-dim);">*실제 AI 모델(GPT 등)은 더 복잡한 알고리즘(BPE 등)을 사용하지만, 여기서는 이해를 돕기 위해 공백과 형태소 단위로 시뮬레이션합니다.</p>
+        </div>
+        <div class="slide-footer">
+            <span>데이터 텍스트 분할 체험</span>
+            <span>06 / 07</span>
+        </div>
+    </div>
+
+    <!-- 슬라이드 7: AI 모델 비교표 -->
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-scale-balanced"></i> 4. 주요 AI 모델 비교</h2>
+        <div class="content-area">
+            <table class="comp-table">
+                <thead>
+                    <tr>
+                        <th>모델명</th>
+                        <th>제조사</th>
+                        <th>강점 (Key Features)</th>
+                        <th>적합한 용도</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="model-name">GPT-4o</td>
+                        <td>OpenAI</td>
+                        <td>멀티모달 성능, 압도적인 범용성</td>
+                        <td>복합적인 문제 해결, 코딩, 범용 업무</td>
+                    </tr>
+                    <tr>
+                        <td class="model-name">Claude 3.5</td>
+                        <td>Anthropic</td>
+                        <td>인간다운 문체, 뛰어난 추론 및 요약</td>
+                        <td>창의적 글쓰기, 정교한 논리 분석</td>
+                    </tr>
+                    <tr>
+                        <td class="model-name">Gemini 1.5</td>
+                        <td>Google</td>
+                        <td>초대용량 컨텍스트 윈도우 (최대 200만)</td>
+                        <td>방대한 문서 분석, 긴 영상 이해</td>
+                    </tr>
+                    <tr>
+                        <td class="model-name">Llama 3</td>
+                        <td>Meta</td>
+                        <td>오픈 소스, 높은 성능 대비 가벼운 모델</td>
+                        <td>자체 서버 구축, 연구 및 온디바이스 AI</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 30px; font-size: 16px; text-align: center;">※ 각 모델은 업데이트 주기에 따라 성능 수치가 변동될 수 있습니다.</p>
+        </div>
+        <div class="slide-footer">
+            <span>글로벌 AI 모델 트렌드 비교</span>
+            <span>07 / 07</span>
+        </div>
+    </div>
+
+    <script>
+        // 실습 1: 온도 슬라이더 로직
+        const slider = document.getElementById('temp-slider');
+        const tempVal = document.getElementById('temp-val');
+        
+        const baseProbs = [0.7, 0.2, 0.1]; // 기본 확률 (좋아요, 흐려요, 이상해요)
+
+        slider.oninput = function() {
+            const temp = parseFloat(this.value);
+            tempVal.innerText = temp;
+
+            // 온도가 낮으면(0에 가까울수록) 첫 번째 확률이 지배적
+            // 온도가 높으면 확률이 평탄화됨
+            let newProbs = baseProbs.map(p => Math.pow(p, 1/(temp + 0.1)));
+            const sum = newProbs.reduce((a, b) => a + b, 0);
+            newProbs = newProbs.map(p => (p / sum) * 100);
+
+            document.getElementById('bar-1').style.width = newProbs[0] + '%';
+            document.getElementById('perc-1').innerText = Math.round(newProbs[0]) + '%';
+            
+            document.getElementById('bar-2').style.width = newProbs[1] + '%';
+            document.getElementById('perc-2').innerText = Math.round(newProbs[1]) + '%';
+            
+            document.getElementById('bar-3').style.width = newProbs[2] + '%';
+            document.getElementById('perc-3').innerText = Math.round(newProbs[2]) + '%';
+        };
+
+        // 실습 2: 토큰화 로직
+        const tokenInput = document.getElementById('token-input');
+        const tokenDisplay = document.getElementById('token-display');
+
+        tokenInput.oninput = function() {
+            const text = this.value.trim();
+            tokenDisplay.innerHTML = '';
+            
+            if (text.length === 0) return;
+
+            // 간단한 토큰화 시뮬레이션 (공백 및 2글자 단위 쪼개기)
+            const words = text.split(' ');
+            words.forEach(word => {
+                if (word.length > 3) {
+                    const part1 = word.substring(0, Math.floor(word.length/2));
+                    const part2 = word.substring(Math.floor(word.length/2));
+                    createToken(part1);
+                    createToken(part2);
+                } else {
+                    createToken(word);
+                }
+            });
+        };
+
+        function createToken(text) {
+            const div = document.createElement('div');
+            div.className = 'token';
+            // 랜덤 색상 효과
+            const hue = Math.floor(Math.random() * 360);
+            div.style.background = `hsla(${hue}, 70%, 50%, 0.2)`;
+            div.style.borderColor = `hsla(${hue}, 70%, 50%, 0.5)`;
+            div.innerText = text;
+            tokenDisplay.appendChild(div);
+        }
+
+        // 초기 실행
+        tokenInput.dispatchEvent(new Event('input'));
+    </script>
+
+</body>
+</html>

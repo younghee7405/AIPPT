@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 마스터 클래스: Day 1 마무리</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2dd4bf; /* Mint */
+            --secondary: #3b82f6; /* Blue */
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+
+        * { box-sizing: border-box; }
+        body { 
+            margin: 0; 
+            padding: 40px 0; 
+            background-color: #020617; 
+            font-family: 'Noto Sans KR', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .slide {
+            width: 1200px;
+            height: 675px;
+            background-color: var(--bg);
+            color: var(--text-main);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 50px 70px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .slide-title { 
+            font-size: 40px; 
+            font-weight: 700; 
+            margin-bottom: 30px; 
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .grid-2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; }
+
+        .project-card { 
+            background: var(--card-bg); 
+            padding: 30px; 
+            border-radius: 20px; 
+            border: 2px solid var(--primary);
+            position: relative;
+        }
+        .project-card::before {
+            content: 'TASK';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: var(--primary);
+            color: var(--bg);
+            padding: 2px 15px;
+            font-weight: 900;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .info-list { list-style: none; padding: 0; }
+        .info-list li { margin-bottom: 12px; font-size: 18px; display: flex; align-items: flex-start; gap: 10px; }
+        .info-list li i { color: var(--primary); margin-top: 5px; }
+
+        .time-badge { background: #f43f5e; color: white; padding: 5px 15px; border-radius: 50px; font-weight: bold; font-size: 16px; margin-left: auto; }
+
+        .summary-box { background: rgba(59, 130, 246, 0.1); border: 1px solid var(--secondary); padding: 20px; border-radius: 15px; }
+        
+        .comp-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+        .comp-table th { background: rgba(255,255,255,0.1); padding: 8px; border: 1px solid #475569; }
+        .comp-table td { padding: 8px; border: 1px solid #475569; }
+
+        .footer { position: absolute; bottom: 30px; left: 70px; right: 70px; display: flex; justify-content: space-between; color: var(--text-dim); font-size: 14px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="slide">
+        <div style="display:flex; align-items:center;">
+            <h2 class="slide-title"><i class="fa-solid fa-rocket"></i> 미니 프로젝트 안내</h2>
+            <span class="time-badge">10분 안내 / 30분 작업</span>
+        </div>
+        <div class="grid-2">
+            <div class="project-card">
+                <h3 style="margin-top:0; color: #fff;">"나만의 AI 활용 가이드" 제작</h3>
+                <p style="color:var(--text-dim); margin-bottom:20px;">오늘 배운 도구들을 복기하며 실무에 바로 쓸 수 있는 나만의 매뉴얼을 만듭니다.</p>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-check-double"></i> <strong>도구별 특징 정리:</strong> 6개 AI 도구의 핵심 장단점</li>
+                    <li><i class="fa-solid fa-check-double"></i> <strong>최적 선택 기준:</strong> 글쓰기, 리서치, 코딩 등 상황별 도구 지정</li>
+                    <li><i class="fa-solid fa-check-double"></i> <strong>My Top 3:</strong> 가장 인상 깊었던 기능 3가지</li>
+                    <li><i class="fa-solid fa-check-double"></i> <strong>Next Step:</strong> 내일 더 깊게 파고 싶은 기능</li>
+                </ul>
+            </div>
+            <div>
+                <div class="summary-box">
+                    <p style="margin-top:0; font-weight:bold;"><i class="fa-solid fa-lightbulb"></i> 작업 팁</p>
+                    <p style="font-size:16px; line-height:1.5;">
+                        AI를 도구로 사용하세요!<br>
+                        "Claude에게 오늘 배운 내용을 표로 정리해줘"라고 요청한 뒤, <strong>본인의 언어</strong>로 수정하는 방식이 가장 효율적입니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>AI 마스터 클래스: 워크숍</span><span>01 / 03</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-list-check"></i> Day 1: 우리가 정복한 것들</h2>
+        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+            <div class="summary-box">
+                <h4 style="margin:0 0 10px 0; color:var(--primary);">핵심 개념 & Chat</h4>
+                <ul class="info-list" style="font-size:15px;">
+                    <li><i class="fa-solid fa-seedling"></i> LLM 원리 및 토큰</li>
+                    <li><i class="fa-solid fa-seedling"></i> 페르소나/형식 지정</li>
+                </ul>
+            </div>
+            <div class="summary-box">
+                <h4 style="margin:0 0 10px 0; color:var(--primary);">Claude & Gemini</h4>
+                <ul class="info-list" style="font-size:15px;">
+                    <li><i class="fa-solid fa-file-pdf"></i> 대량 문서 분석(Claude)</li>
+                    <li><i class="fa-solid fa-play"></i> 유튜브/워크스페이스(Gemini)</li>
+                </ul>
+            </div>
+            <div class="summary-box">
+                <h4 style="margin:0 0 10px 0; color:var(--primary);">Specialist AI</h4>
+                <ul class="info-list" style="font-size:15px;">
+                    <li><i class="fa-solid fa-search"></i> 실시간 출처 검색(Perplexity)</li>
+                    <li><i class="fa-solid fa-layer-group"></i> 다중 모델 활용(Poe)</li>
+                </ul>
+            </div>
+        </div>
+        <div style="margin-top:30px;">
+            <table class="comp-table">
+                <thead>
+                    <tr>
+                        <th>구분</th>
+                        <th>리서치</th>
+                        <th>문서 요약</th>
+                        <th>업무 자동화</th>
+                        <th>비용</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>추천 도구</strong></td>
+                        <td>Perplexity</td>
+                        <td>Claude</td>
+                        <td>Gemini / GPT</td>
+                        <td>HuggingChat(무료)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="footer"><span>학습 내용 총정리</span><span>02 / 03</span></div>
+    </div>
+
+    <div class="slide">
+        <div class="cover-layout" style="text-align:center; margin-top:60px;">
+            <h2 style="font-size: 50px; color: var(--primary); margin-bottom: 20px;">Day 1 수고하셨습니다!</h2>
+            <p style="font-size: 22px; color: var(--text-dim);">오늘의 가이드가 여러분의 AI 비서 사용 설명서가 될 것입니다.</p>
+            
+            <div style="margin: 50px auto; width: 80%; display: grid; grid-template-columns: 1fr 1.5fr; gap: 30px; text-align: left;">
+                <div class="summary-box" style="border-color: #f43f5e; background: rgba(244, 63, 94, 0.1);">
+                    <p style="margin:0; font-weight:bold; color:#f43f5e;"><i class="fa-solid fa-calendar-day"></i> 내일 예고</p>
+                    <h3 style="margin:10px 0;">이미지 생성 AI</h3>
+                    <p style="font-size:15px;">DALL-E 3, Leonardo, Canva AI를 활용한 비주얼 콘텐츠 제작</p>
+                </div>
+                <div class="summary-box">
+                    <p style="margin:0; font-weight:bold; color:var(--secondary);"><i class="fa-solid fa-pen-fancy"></i> 과제 (선택사항)</p>
+                    <p style="font-size:15px;">오늘 만든 'AI 활용 가이드'를 블로그나 SNS, 혹은 내일 아침 교육장에 공유해 보세요!</p>
+                </div>
+            </div>
+            
+            <p style="color: var(--text-dim); font-size: 16px;">질문이 있으신 분들은 자리에 남아서 말씀해 주세요.</p>
+        </div>
+        <div class="footer"><span>Day 1 종료 및 Day 2 예고</span><span>03 / 03</span></div>
+    </div>
+
+</body>
+</html>

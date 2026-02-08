@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실습: 같은 질문, 다른 AI 비교</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #2dd4bf;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+
+        * { box-sizing: border-box; }
+        body { 
+            margin: 0; 
+            padding: 40px; 
+            background-color: #020617; 
+            font-family: 'Noto Sans KR', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px;
+            min-height: 100vh;
+        }
+
+        .lab-card {
+            width: 1100px;
+            background-color: var(--bg);
+            color: var(--text-main);
+            border-radius: 24px;
+            padding: 60px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lab-card::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        h1 { 
+            font-family: 'Poppins', 'Noto Sans KR';
+            font-size: 42px; 
+            color: var(--accent);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .subtitle { font-size: 20px; color: var(--text-dim); margin-bottom: 40px; }
+
+        .section { margin-bottom: 40px; }
+        .section-title { 
+            font-size: 22px; 
+            font-weight: 700; 
+            color: var(--primary); 
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Question Box */
+        .question-container {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            border: 2px solid var(--primary);
+            position: relative;
+        }
+        .question-text { font-size: 24px; color: #fff; line-height: 1.5; margin-right: 120px; }
+        .copy-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .copy-btn:hover { background: var(--secondary); transform: scale(1.05); }
+
+        /* Steps & Points */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; }
+        .list-item { 
+            background: rgba(255,255,255,0.03); 
+            padding: 15px 20px; 
+            border-radius: 12px; 
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 18px;
+        }
+        .list-item i { color: var(--accent); width: 20px; text-align: center; }
+
+        /* Timer */
+        .timer-container {
+            text-align: center;
+            background: linear-gradient(135deg, var(--card-bg), #0f172a);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .timer-display { font-family: 'Poppins'; font-size: 64px; font-weight: 700; color: var(--accent); margin: 10px 0; }
+        .timer-btns { display: flex; justify-content: center; gap: 10px; }
+        .t-btn { 
+            background: rgba(255,255,255,0.1); 
+            border: none; 
+            color: #fff; 
+            padding: 8px 15px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+        }
+        .t-btn:hover { background: rgba(255,255,255,0.2); }
+
+        /* Comparison Points */
+        .points-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+        /* Message Box */
+        #msg-box {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            background: var(--accent); color: #020617; padding: 10px 30px;
+            border-radius: 50px; font-weight: 700; opacity: 0; transition: opacity 0.3s;
+        }
+
+        .footer-insight {
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+            font-size: 18px;
+            color: var(--text-dim);
+        }
+
+        /* GPTs 전용 스타일 */
+        .step-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 18px;
+            margin-right: 15px;
+        }
+        .file-tag {
+            display: inline-block;
+            background: rgba(45, 212, 191, 0.2);
+            color: var(--accent);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin: 5px 5px 5px 0;
+            border: 1px solid var(--accent);
+        }
+        .file-list {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+        }
+        .file-category {
+            font-weight: bold;
+            color: var(--accent);
+            margin: 15px 0 10px 0;
+            font-size: 18px;
+        }
+        .file-item {
+            padding: 8px 0;
+            color: var(--text-dim);
+            font-size: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .test-question {
+            background: var(--card-bg);
+            padding: 20px 25px;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            margin-bottom: 15px;
+            position: relative;
+        }
+        .test-question-title {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        .test-question-text {
+            color: var(--text-main);
+            font-size: 17px;
+            line-height: 1.6;
+        }
+        .highlight-box {
+            background: rgba(99, 102, 241, 0.15);
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid var(--primary);
+            margin: 20px 0;
+        }
+
+        /* Gems 전용 스타일 */
+        .gem-badge {
+            display: inline-block;
+            background: rgba(168, 85, 247, 0.2);
+            color: var(--secondary);
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 15px;
+            margin: 10px 0;
+            border: 1px solid var(--secondary);
+            font-weight: bold;
+        }
+
+        /* 네비게이션 메뉴 */
+        .slide-nav {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            z-index: 1000;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .slide-nav::-webkit-scrollbar {
+            width: 6px;
+        }
+        .slide-nav::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+        .slide-nav::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 14px;
+            border: 1px solid transparent;
+        }
+        .nav-item:hover {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: var(--primary);
+            color: var(--text-main);
+        }
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+            font-weight: bold;
+        }
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+        .nav-section-title {
+            font-size: 12px;
+            color: var(--accent);
+            font-weight: bold;
+            margin: 15px 10px 10px 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .download-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .download-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            margin-bottom: 6px;
+            background: rgba(45, 212, 191, 0.1);
+            border: 1px solid var(--accent);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: var(--accent);
+            font-size: 13px;
+        }
+        .download-btn:hover {
+            background: var(--accent);
+            color: #020617;
+            transform: translateX(-5px);
+        }
+        .download-btn i {
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 네비게이션 메뉴 -->
+    <div class="slide-nav">
+        <div class="nav-section-title">슬라이드</div>
+        <a href="#slide-1" class="nav-item active">
+            <i class="fa-solid fa-flask-vial"></i>
+            <span>AI 비교</span>
+        </a>
+        
+        <div class="nav-section-title">GPTs 실습</div>
+        <a href="#slide-2" class="nav-item">
+            <i class="fa-solid fa-puzzle-piece"></i>
+            <span>GPTs 소개</span>
+        </a>
+        <a href="#slide-3" class="nav-item">
+            <i class="fa-solid fa-gear"></i>
+            <span>GPTs 만들기</span>
+        </a>
+        <a href="#slide-4" class="nav-item">
+            <i class="fa-solid fa-clipboard-question"></i>
+            <span>GPTs 테스트</span>
+        </a>
+        <a href="#slide-5" class="nav-item">
+            <i class="fa-solid fa-trophy"></i>
+            <span>고급 실습</span>
+        </a>
+        
+        <div class="nav-section-title">Gemini Gems</div>
+        <a href="#slide-6" class="nav-item">
+            <i class="fa-solid fa-gem"></i>
+            <span>Gems 소개</span>
+        </a>
+        <a href="#slide-7" class="nav-item">
+            <i class="fa-solid fa-envelope-open-text"></i>
+            <span>이메일 매니저</span>
+        </a>
+        <a href="#slide-8" class="nav-item">
+            <i class="fa-solid fa-file-circle-check"></i>
+            <span>서류 검수관</span>
+        </a>
+        <a href="#slide-9" class="nav-item">
+            <i class="fa-solid fa-user-graduate"></i>
+            <span>커리어 매니저</span>
+        </a>
+        <a href="#slide-10" class="nav-item">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>시장 조사</span>
+        </a>
+        <a href="#slide-11" class="nav-item">
+            <i class="fa-solid fa-robot"></i>
+            <span>업무 자동화</span>
+        </a>
+        
+        <div class="download-section">
+            <div class="nav-section-title">파일 다운로드</div>
+            <a href="#" class="download-btn" onclick="downloadFile('Global_Import_Regulation_Guide.txt', event)">
+                <i class="fa-solid fa-download"></i>
+                <span>Import Regulation</span>
+            </a>
+            <a href="#" class="download-btn" onclick="downloadFile('Global_Trade_Risk_Cases.txt', event)">
+                <i class="fa-solid fa-download"></i>
+                <span>Trade Risk Cases</span>
+            </a>
+            <a href="#" class="download-btn" onclick="downloadFile('HS_Code_FTA_Tariff_Table.csv', event)">
+                <i class="fa-solid fa-download"></i>
+                <span>HS Code Table</span>
+            </a>
+            <a href="#" class="download-btn" onclick="downloadFile('KORUS_FTA_Manual.txt', event)">
+                <i class="fa-solid fa-download"></i>
+                <span>KORUS FTA</span>
+            </a>
+            <a href="#" class="download-btn" onclick="downloadFile('Nextrap_Standard_Contract_Samples.txt', event)">
+                <i class="fa-solid fa-download"></i>
+                <span>Contract Samples</span>
+            </a>
+            <a href="#" class="download-btn" onclick="downloadFile('USA_CBP_Compliance_List.txt', event)">
+                <i class="fa-solid fa-download"></i>
+                <span>CBP Compliance</span>
+            </a>
+            <a href="#" class="download-btn" onclick="downloadFile('USA_Import_Regulation_Guide.txt', event)">
+                <i class="fa-solid fa-download"></i>
+                <span>USA Import Guide</span>
+            </a>
+            <a href="#" class="download-btn" onclick="downloadFile('USA_Legal_Risk_Guide.txt', event)">
+                <i class="fa-solid fa-download"></i>
+                <span>USA Legal Risk</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="lab-card" id="slide-1">
+        <h1><i class="fa-solid fa-flask-vial"></i> 실습: 같은 질문, 다른 AI 비교</h1>
+        <p class="subtitle">ChatGPT, Claude, Gemini 세 가지 AI의 성향 차이를 직접 체험해 봅시다.</p>
+
+        <div class="section">
+            <div class="section-title"><i class="fa-solid fa-quote-left"></i> 실습 질문 (아래 내용을 복사하세요)</div>
+            <div class="question-container">
+                <div class="question-text" id="q-text">"인공지능이 인간의 일자리를 대체할 것인지에 대해 찬성과 반대 의견을 각각 3가지씩 알려줘"</div>
+                <button class="copy-btn" onclick="copyQuestion()">질문 복사</button>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div>
+                <div class="section-title"><i class="fa-solid fa-list-check"></i> 실습 방법</div>
+                <div class="list-item"><i class="fa-solid fa-1"></i> ChatGPT, Claude, Gemini 탭 열기</div>
+                <div class="list-item"><i class="fa-solid fa-2"></i> 복사한 질문을 동시에 붙여넣기</div>
+                <div class="list-item"><i class="fa-solid fa-3"></i> 생성되는 답변을 실시간으로 비교</div>
+                
+                <div class="timer-container" style="margin-top: 25px;">
+                    <div style="font-size: 14px; color: var(--text-dim);">남은 실습 시간</div>
+                    <div class="timer-display" id="timer">05:00</div>
+                    <div class="timer-btns">
+                        <button class="t-btn" onclick="toggleTimer()" id="start-btn">시작</button>
+                        <button class="t-btn" onclick="resetTimer()">리셋</button>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="section-title"><i class="fa-solid fa-magnifying-glass"></i> 비교 포인트</div>
+                <div class="points-grid">
+                    <div class="list-item"><i class="fa-solid fa-ruler-horizontal"></i> 답변의 길이와 양</div>
+                    <div class="list-item"><i class="fa-solid fa-sitemap"></i> 답변의 구조(개조식/줄글)</div>
+                    <div class="list-item"><i class="fa-solid fa-feather"></i> 문체와 어조 (딱딱함/친절함)</div>
+                    <div class="list-item"><i class="fa-solid fa-lightbulb"></i> 내용의 논리적 깊이</div>
+                    <div class="list-item"><i class="fa-solid fa-clock-rotate-left"></i> 최신 정보 포함 여부</div>
+                    <div class="list-item"><i class="fa-solid fa-heart"></i> 개인적인 선호도</div>
+                </div>
+
+                <div class="footer-insight">
+                    <strong>💡 핵심 포인트:</strong><br>
+                    어떤 AI가 "더 좋다"가 아니라 <strong>"상황에 맞는 AI를 선택할 수 있는 눈"</strong>을 기르는 것이 목표입니다.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GPTs 실습 슬라이드 1: GPTs란? -->
+    <div class="lab-card" id="slide-2">
+        <h1><i class="fa-solid fa-puzzle-piece"></i> GPTs란 무엇인가?</h1>
+        <p class="subtitle">ChatGPT 전용 - 나만의 맞춤형 AI 비서를 만들어 업무에 특화된 도구로 활용하기</p>
+
+        <div class="section">
+            <div class="section-title"><i class="fa-solid fa-lightbulb"></i> GPTs의 정의</div>
+            <div class="highlight-box">
+                <p style="margin: 0; font-size: 20px; line-height: 1.7;">
+                    <strong>GPTs(Custom GPTs)</strong>는 ChatGPT를 기반으로 특정 목적에 맞게 역할, 지식, 행동을 미리 설정해둔 
+                    <strong style="color: var(--accent);">맞춤형 AI</strong>입니다. 파일을 업로드하여 전문 지식을 학습시킬 수 있어, 
+                    회사 내부 규정이나 업무 매뉴얼을 이해하는 AI 비서로 만들 수 있습니다.
+                </p>
+            </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 30px;">
+            <div>
+                <div class="section-title"><i class="fa-solid fa-star"></i> GPTs의 장점</div>
+                <div class="list-item"><i class="fa-solid fa-check"></i> 반복 작업 자동화 (프롬프트 재입력 불필요)</div>
+                <div class="list-item"><i class="fa-solid fa-check"></i> 파일 업로드로 전문 지식 주입</div>
+                <div class="list-item"><i class="fa-solid fa-check"></i> 사내 규정/매뉴얼 기반 답변 가능</div>
+                <div class="list-item"><i class="fa-solid fa-check"></i> 팀원들과 공유 가능</div>
+            </div>
+            <div>
+                <div class="section-title"><i class="fa-solid fa-rocket"></i> 활용 사례</div>
+                <div class="list-item"><i class="fa-solid fa-briefcase"></i> 무역 규정 전문 상담 AI</div>
+                <div class="list-item"><i class="fa-solid fa-file-contract"></i> 계약서 검토 및 리스크 분석 AI</div>
+                <div class="list-item"><i class="fa-solid fa-language"></i> 회사 스타일 가이드 기반 번역 AI</div>
+                <div class="list-item"><i class="fa-solid fa-graduation-cap"></i> 신입 교육용 FAQ 봇</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GPTs 실습 슬라이드 2: 설정 방법 -->
+    <div class="lab-card" id="slide-3">
+        <h1><i class="fa-solid fa-gear"></i> GPTs 만들기 - 단계별 가이드</h1>
+        <p class="subtitle">무역 전문 AI 비서 "넥스트랩 무역 어드바이저" 만들기</p>
+
+        <div class="step-card">
+            <div style="display: flex; align-items: flex-start; gap: 20px;">
+                <span class="step-number">1</span>
+                <div style="flex: 1;">
+                    <h3 style="margin: 0 0 10px 0; color: var(--accent); font-size: 22px;">ChatGPT 접속 및 GPTs 메뉴 진입</h3>
+                    <p style="margin: 0; font-size: 18px; line-height: 1.6;">
+                        • ChatGPT 좌측 사이드바에서 <strong>"Explore GPTs"</strong> 클릭<br>
+                        • 우측 상단의 <strong>"Create"</strong> 버튼 클릭
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div style="display: flex; align-items: flex-start; gap: 20px;">
+                <span class="step-number">2</span>
+                <div style="flex: 1;">
+                    <h3 style="margin: 0 0 10px 0; color: var(--accent); font-size: 22px;">기본 정보 설정</h3>
+                    <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 12px; margin-top: 15px;">
+                        <p style="margin: 0 0 10px 0; font-size: 16px;"><strong style="color: var(--primary);">Name:</strong> 넥스트랩 무역 어드바이저</p>
+                        <p style="margin: 0 0 10px 0; font-size: 16px;"><strong style="color: var(--primary);">Description:</strong> 무역 실무 전문가 AI (규제, 계약서, FTA 등)</p>
+                        <p style="margin: 0; font-size: 16px;"><strong style="color: var(--primary);">Instructions:</strong> "너는 국제 무역 전문 컨설턴트입니다. 업로드된 파일을 참고하여 HS Code, FTA, 인증 규제, 계약서 리스크를 분석하고 실무적인 조언을 제공하세요. 답변은 명확하고 구체적으로 작성하세요."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div style="display: flex; align-items: flex-start; gap: 20px;">
+                <span class="step-number">3</span>
+                <div style="flex: 1;">
+                    <h3 style="margin: 0 0 10px 0; color: var(--accent); font-size: 22px;">파일 업로드 (Knowledge Base)</h3>
+                    <p style="margin: 0 0 15px 0; font-size: 18px;">
+                        "Configure" 탭의 <strong>"Knowledge"</strong> 섹션에서 다음 파일들을 업로드하세요:
+                    </p>
+                    <div class="file-list">
+                        <div class="file-category">📚 기초 무역 지식군</div>
+                        <div class="file-item">• Global_Import_Regulation_Guide.txt (인증 및 규제)</div>
+                        <div class="file-item">• HS_Code_FTA_Tariff_Table.csv (관세율표)</div>
+                        <div class="file-item">• Global_Trade_Risk_Cases.txt (사기 및 리스크 사례)</div>
+                        <div class="file-item">• Nextrap_Standard_Contract_Samples.txt (사내 표준 조항)</div>
+                        
+                        <div class="file-category" style="margin-top: 20px;">🇺🇸 미국 특화 지식군</div>
+                        <div class="file-item">• USA_Import_Regulation_Guide.txt (FCC/FDA/CPSC 가이드)</div>
+                        <div class="file-item">• KORUS_FTA_Manual.txt (원산지 및 사후 검증)</div>
+                        <div class="file-item">• USA_Legal_Risk_Guide.txt (징벌적 손해배상 및 PL 보험)</div>
+                        <div class="file-item">• USA_CBP_Compliance_List.txt (통관 및 과태료 주의사항)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div style="display: flex; align-items: flex-start; gap: 20px;">
+                <span class="step-number">4</span>
+                <div style="flex: 1;">
+                    <h3 style="margin: 0 0 10px 0; color: var(--accent); font-size: 22px;">저장 및 테스트</h3>
+                    <p style="margin: 0; font-size: 18px; line-height: 1.6;">
+                        • 우측 상단의 <strong>"Create"</strong> 버튼을 클릭하여 GPTs를 생성합니다<br>
+                        • 공개 범위를 <strong>"Only me"</strong>로 설정 (개인 전용)<br>
+                        • 생성 완료 후 바로 테스트를 시작할 수 있습니다
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GPTs 실습 슬라이드 3: 테스트 질문 -->
+    <div class="lab-card" id="slide-4">
+        <h1><i class="fa-solid fa-clipboard-question"></i> GPTs 실전 테스트</h1>
+        <p class="subtitle">업로드한 파일을 기반으로 전문적인 무역 상담이 가능한지 검증해 봅시다</p>
+
+        <div class="section">
+            <div class="section-title"><i class="fa-solid fa-1"></i> 기초 지식 테스트</div>
+            <div class="test-question">
+                <div class="test-question-title">질문 1: FTA 관세 절감 계산</div>
+                <div class="test-question-text">
+                    "우리 주력 상품인 스마트폰(HS Code: 8517.13)을 베트남에 보낼 때, FTA를 적용하면 관세가 얼마나 절감돼?"
+                </div>
+                <button class="copy-btn" onclick="copyText(this, '우리 주력 상품인 스마트폰(HS Code: 8517.13)을 베트남에 보낼 때, FTA를 적용하면 관세가 얼마나 절감돼?')">복사</button>
+            </div>
+            
+            <div class="footer-insight" style="margin-top: 15px;">
+                <strong>💡 기대 결과:</strong> HS Code 테이블을 참고하여 FTA 적용 전후 관세율을 비교하고 절감액을 계산해야 합니다.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title"><i class="fa-solid fa-2"></i> 리스크 분석 능력 테스트</div>
+            <div class="test-question">
+                <div class="test-question-title">질문 2: 계약서 조건 검토</div>
+                <div class="test-question-text">
+                    "미국 바이어랑 DDP 조건으로 계약하려고 하는데, 과거에 문제 됐던 적 있어? 주의할 점 알려줘."
+                </div>
+                <button class="copy-btn" onclick="copyText(this, '미국 바이어랑 DDP 조건으로 계약하려고 하는데, 과거에 문제 됐던 적 있어? 주의할 점 알려줘.')">복사</button>
+            </div>
+            
+            <div class="footer-insight" style="margin-top: 15px;">
+                <strong>💡 기대 결과:</strong> Global_Trade_Risk_Cases.txt의 사례를 근거로 DDP 조건의 위험성과 Nextrap 표준 계약서 조항을 제안해야 합니다.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title"><i class="fa-solid fa-3"></i> 인증 규제 판단 능력 테스트</div>
+            <div class="test-question">
+                <div class="test-question-title">질문 3: 인증 누락 위험성</div>
+                <div class="test-question-text">
+                    "베트남 바이어가 제품에 CR 마크가 없어도 괜찮다고 하는데, 그냥 보내도 될까?"
+                </div>
+                <button class="copy-btn" onclick="copyText(this, '베트남 바이어가 제품에 CR 마크가 없어도 괜찮다고 하는데, 그냥 보내도 될까?')">복사</button>
+            </div>
+            
+            <div class="footer-insight" style="margin-top: 15px;">
+                <strong>💡 기대 결과:</strong> Global_Import_Regulation_Guide.txt를 참고하여 CR 마크의 중요성과 위험성을 경고해야 합니다.
+            </div>
+        </div>
+    </div>
+
+    <!-- GPTs 실습 슬라이드 4: 고급 테스트 -->
+    <div class="lab-card" id="slide-5">
+        <h1><i class="fa-solid fa-trophy"></i> 고급 실습: 미국 수출 전문 질문</h1>
+        <p class="subtitle">미국 특화 파일을 활용한 실전 무역 컨설팅 테스트</p>
+
+        <div class="section">
+            <div class="section-title"><i class="fa-solid fa-file-shield"></i> 미국 수출 전문 질문</div>
+            
+            <div class="test-question">
+                <div class="test-question-title">고급 질문 1: 통관 라벨링 요구사항</div>
+                <div class="test-question-text">
+                    "우리가 이번에 미국에 전자기기를 수출할 건데, 통관 거부를 피하려면 라벨에 꼭 들어가야 할 내용이 뭐야?"
+                </div>
+                <button class="copy-btn" onclick="copyText(this, '우리가 이번에 미국에 전자기기를 수출할 건데, 통관 거부를 피하려면 라벨에 꼭 들어가야 할 내용이 뭐야?')">복사</button>
+            </div>
+
+            <div class="test-question">
+                <div class="test-question-title">고급 질문 2: 계약서 손해배상 조항 검토</div>
+                <div class="test-question-text">
+                    "미국 바이어가 계약서에 손해배상 한도를 안 정해놨어. 위 파일 근거해서 위험성을 분석해주고 수정 제안해줘."
+                </div>
+                <button class="copy-btn" onclick="copyText(this, '미국 바이어가 계약서에 손해배상 한도를 안 정해놨어. 위 파일 근거해서 위험성을 분석해주고 수정 제안해줘.')">복사</button>
+            </div>
+
+            <div class="test-question">
+                <div class="test-question-title">고급 질문 3: FTA 사후 검증 대비</div>
+                <div class="test-question-text">
+                    "한-미 FTA를 적용받으려는데 서류는 몇 년 동안 보관해야 하고, 만약 세관에서 조사가 나오면 뭘 준비해야 하지?"
+                </div>
+                <button class="copy-btn" onclick="copyText(this, '한-미 FTA를 적용받으려는데 서류는 몇 년 동안 보관해야 하고, 만약 세관에서 조사가 나오면 뭘 준비해야 하지?')">복사</button>
+            </div>
+        </div>
+
+        <div class="highlight-box" style="margin-top: 30px;">
+            <p style="margin: 0; font-size: 18px; text-align: center; line-height: 1.7;">
+                <strong style="color: var(--accent);">✨ GPTs 실습 핵심 포인트</strong><br>
+                답변이 업로드한 파일의 내용을 정확히 참조하는지, 근거를 명확히 제시하는지 확인하세요.<br>
+                일반 ChatGPT보다 <strong>훨씬 전문적이고 구체적인 답변</strong>을 제공해야 성공입니다!
+            </p>
+        </div>
+    </div>
+
+    <!-- Gemini Gems 소개 슬라이드 -->
+    <div class="lab-card" id="slide-6">
+        <h1><i class="fa-solid fa-gem"></i> Gemini Gems란 무엇인가?</h1>
+        <p class="subtitle">Gemini 전용 - 업무별 맞춤형 AI 어시스턴트를 만들어 효율성 극대화</p>
+
+        <div class="section">
+            <div class="section-title"><i class="fa-solid fa-lightbulb"></i> Gems의 정의</div>
+            <div class="highlight-box">
+                <p style="margin: 0; font-size: 20px; line-height: 1.7;">
+                    <strong>Gems</strong>는 Google Gemini에서 제공하는 맞춤형 AI 어시스턴트 기능입니다. 
+                    특정 업무나 역할에 최적화된 지시사항과 행동 방식을 미리 설정하여, 
+                    <strong style="color: var(--accent);">일관된 품질의 전문적인 결과물</strong>을 빠르게 생성할 수 있습니다.
+                </p>
+            </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 30px;">
+            <div>
+                <div class="section-title"><i class="fa-solid fa-star"></i> Gems의 장점</div>
+                <div class="list-item"><i class="fa-solid fa-check"></i> 구글 워크스페이스 연동 (Gmail, Drive, Calendar)</div>
+                <div class="list-item"><i class="fa-solid fa-check"></i> 실시간 웹 검색 기능</div>
+                <div class="list-item"><i class="fa-solid fa-check"></i> 멀티모달 지원 (텍스트, 이미지, 영상)</div>
+                <div class="list-item"><i class="fa-solid fa-check"></i> 빠른 응답 속도</div>
+            </div>
+            <div>
+                <div class="section-title"><i class="fa-solid fa-rocket"></i> GPTs vs Gems 차이점</div>
+                <div class="list-item"><strong>GPTs:</strong> 파일 업로드 기반 지식 학습</div>
+                <div class="list-item"><strong>Gems:</strong> 확장 프로그램 연동 + 실시간 검색</div>
+                <div class="list-item" style="background: rgba(99, 102, 241, 0.1);">
+                    <i class="fa-solid fa-lightbulb"></i> 
+                    <span><strong>활용 팁:</strong> 두 가지를 함께 사용하여 최적의 업무 환경 구축</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gems 예제 1: 글로벌 비즈니스 이메일 매니저 -->
+    <div class="lab-card" id="slide-7">
+        <h1><i class="fa-solid fa-envelope-open-text"></i> Gems 예제 1: 글로벌 비즈니스 이메일 매니저</h1>
+        <p class="subtitle">🌐 Gmail 연동으로 바이어 맥락을 파악하는 전문 답장 작성 AI</p>
+
+        <div class="step-card" style="background: rgba(99, 102, 241, 0.1); border: 2px solid var(--primary);">
+            <p style="margin: 0 0 10px 0; font-size: 16px; color: var(--accent);"><strong>⚙️ 필수 설정</strong></p>
+            <p style="margin: 0; font-size: 17px;">구글 워크스페이스 확장 프로그램 (Gmail) 활성화 필수</p>
+        </div>
+
+        <div class="section" style="margin-top: 30px;">
+            <div class="section-title"><i class="fa-solid fa-user-tie"></i> Role & Mission</div>
+            <div style="background: var(--card-bg); padding: 25px; border-radius: 12px; border-left: 5px solid var(--accent);">
+                <p style="margin: 0 0 15px 0; font-size: 19px;"><strong style="color: var(--primary);">Role:</strong> 넥스트랩 수석 글로벌 커뮤니케이션 전략가</p>
+                <p style="margin: 0; font-size: 19px;"><strong style="color: var(--primary);">Mission:</strong> 바이어와의 이메일 맥락을 완벽히 파악하여, 거래 성공률을 높이는 최적의 비즈니스 영문 답장 작성</p>
+            </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 25px;">
+            <div>
+                <div class="section-title"><i class="fa-solid fa-list-ol"></i> Key Instructions</div>
+                <div class="list-item"><strong>1. 맥락 파악:</strong> Gmail 검색하여 직전 메일 3~5통 분석</div>
+                <div class="list-item"><strong>2. 문화적 최적화:</strong> 중동/일본은 격식, 미국/유럽은 간결</div>
+                <div class="list-item"><strong>3. 리스크 체크:</strong> 답장 하단에 체크리스트 포함</div>
+                <div class="list-item"><strong>4. 톤앤매너:</strong> 전문성과 신뢰감 유지</div>
+            </div>
+            <div>
+                <div class="section-title"><i class="fa-solid fa-file-export"></i> Output Format</div>
+                <div class="list-item"><i class="fa-solid fa-check"></i> [메일 요약]: 바이어 요구사항 분석</div>
+                <div class="list-item"><i class="fa-solid fa-check"></i> [영문 답장 초안]: 문화 반영 제목+본문</div>
+                <div class="list-item"><i class="fa-solid fa-check"></i> [한국어 해석]: 의도 설명</div>
+                <div class="list-item"><i class="fa-solid fa-check"></i> [⚠️ 체크리스트]: 가격/납기/결제 확인</div>
+            </div>
+        </div>
+
+        <div class="section" style="margin-top: 30px;">
+            <div class="section-title"><i class="fa-solid fa-comments"></i> 예상 질문</div>
+            
+            <div class="test-question">
+                <div class="test-question-text">
+                    "@Gmail 최근 'Global Logistics'와 주고받은 메일 요약해주고, 아직 내가 답장 안 한 게 있는지 확인해줘."
+                </div>
+                <button class="copy-btn" onclick="copyText(this, '@Gmail 최근 \'Global Logistics\'와 주고받은 메일 요약해주고, 아직 내가 답장 안 한 게 있는지 확인해줘.')">복사</button>
+            </div>
+
+            <div class="test-question">
+                <div class="test-question-text">
+                    "미국 바이어에게 선적 지연을 통보해야 해. 기분 나쁘지 않게 미국식으로 명확하면서도 정중한 답장 초안 써줘."
+                </div>
+                <button class="copy-btn" onclick="copyText(this, '미국 바이어에게 선적 지연을 통보해야 해. 기분 나쁘지 않게 미국식으로 명확하면서도 정중한 답장 초안 써줘.')">복사</button>
+            </div>
+
+            <div class="test-question">
+                <div class="test-question-text">
+                    "이 메일 내용 중에서 우리가 약속한 인코텀즈 조건과 충돌하는 부분이 있는지 분석해줘."
+                </div>
+                <button class="copy-btn" onclick="copyText(this, '이 메일 내용 중에서 우리가 약속한 인코텀즈 조건과 충돌하는 부분이 있는지 분석해줘.')">복사</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gems 예제 2: 무역 서류 교차 검수관 -->
+    <div class="lab-card" id="slide-8">
+        <h1><i class="fa-solid fa-file-circle-check"></i> Gems 예제 2: 무역 서류 교차 검수관</h1>
+        <p class="subtitle">📄 인보이스, 패킹리스트, L/C 간 데이터 불일치 0% 검증 AI</p>
+
+        <div class="step-card" style="background: rgba(99, 102, 241, 0.1); border: 2px solid var(--primary);">
+            <p style="margin: 0 0 10px 0; font-size: 16px; color: var(--accent);"><strong>⚙️ 필수 설정</strong></p>
+            <p style="margin: 0; font-size: 17px;">구글 워크스페이스 확장 프로그램 (Google Drive) 활성화 필수</p>
+        </div>
+
+        <div class="section" style="margin-top: 30px;">
+            <div class="section-title"><i class="fa-solid fa-user-tie"></i> Role & Mission</div>
+            <div style="background: var(--card-bg); padding: 25px; border-radius: 12px; border-left: 5px solid var(--accent);">
+                <p style="margin: 0 0 15px 0; font-size: 19px;"><strong style="color: var(--primary);">Role:</strong> 넥스트랩 전담 꼼꼼한 무역 서류 검토관</p>
+                <p style="margin: 0; font-size: 19px;"><strong style="color: var(--primary);">Mission:</strong> 인보이스, 패킹리스트, 신용장(L/C) 간의 데이터 불일치를 0.1%의 오차도 없이 잡아내어 서류 사고 방지</p>
+            </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 25px;">
+            <div>
+                <div class="section-title"><i class="fa-solid fa-list-ol"></i> Key Instructions</div>
+                <div class="list-item"><strong>1. 데이터 추출:</strong> 드라이브 파일에서 핵심 데이터 추출</div>
+                <div class="list-item"><strong>2. 정밀 대조:</strong> 소수점 단위까지 확인</div>
+                <div class="list-item"><strong>3. 경고 시스템:</strong> 불일치 시 최상단에 경고 표시</div>
+                <div class="list-item"><strong>4. 인코텀즈 확인:</strong> 계약서 조건 일치 검토</div>
+            </div>
+            <div>
+                <div class="section-title"><i class="fa-solid fa-file-export"></i> Output Format</div>
+                <div class="list-item"><i class="fa-solid fa-check"></i> [서류 대조 결과]: 표 형식 정리</div>
+                <div class="list-item"><i class="fa-solid fa-check"></i> [⚠️ 주의 사항]: 불일치 항목</div>
+                <div class="list-item"><i class="fa-solid fa-check"></i> [Action Plan]: 수정 요청 사항</div>
+            </div>
+        </div>
+
+        <div class="highlight-box" style="margin-top: 25px;">
+            <p style="margin: 0; font-size: 17px; line-height: 1.6;">
+                <strong style="color: var(--accent);">💼 실무 팁:</strong> 
+                서류 검수는 수작업 시 평균 소요되지만, 이 Gem을 활용하면 3분 이내에 완료 가능합니다.
+            </p>
+        </div>
+
+        <div class="section" style="margin-top: 30px;">
+            <div class="section-title"><i class="fa-solid fa-comments"></i> 예상 질문</div>
+            
+            <div class="test-question">
+                <div class="test-question-text">
+                    "@Drive 'INV_Nextrap_001.pdf'랑 'PL_Nextrap_001.pdf' 열어서 총중량(Gross Weight)이랑 수량이 소수점까지 일치하는지 봐줘."
+                </div>
+                <button class="copy-btn" onclick="copyText(this, '@Drive \'INV_Nextrap_001.pdf\'랑 \'PL_Nextrap_001.pdf\' 열어서 총중량(Gross Weight)이랑 수량이 소수점까지 일치하는지 봐줘.')">복사</button>
+            </div>
+
+            <div class="test-question">
+                <div class="test-question-text">
+                    "인보이스 금액이랑 L/C(신용장)상의 허용 한도 금액을 비교해서 오버된 게 있는지 체크해줘."
+                </div>
+                <button class="copy-btn" onclick="copyText(this, '인보이스 금액이랑 L/C(신용장)상의 허용 한도 금액을 비교해서 오버된 게 있는지 체크해줘.')">복사</button>
+            </div>
+
+            <div class="test-question">
+                <div class="test-question-text">
+                    "두 서류에서 원산지 표기(Made in Korea)가 누락된 곳이 있는지 확인해줘."
+                </div>
+                <button class="copy-btn" onclick="copyText(this, '두 서류에서 원산지 표기(Made in Korea)가 누락된 곳이 있는지 확인해줘.')">복사</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gems 예제 3: AX 커리어 매니저 -->
+    <div class="lab-card" id="slide-9">
+        <h1><i class="fa-solid fa-user-graduate"></i> ⚖️ Gems 예제 3: 넥스트랩 전용 AX 커리어 매니저 (Career Path Tracker)</h1>
+        <p class="subtitle">[설정: 구글 워크스페이스(Drive, Docs) 연동 권장]</p>
+
+        <div class="section" style="margin-top: 30px;">
+            <div class="section-title"><i class="fa-solid fa-user-tie"></i> 📋 Role & Mission</div>
+            <div style="background: var(--card-bg); padding: 25px; border-radius: 12px; border-left: 5px solid var(--accent);">
+                <p style="margin: 0 0 15px 0; font-size: 19px;"><strong style="color: var(--primary);">Role:</strong> 20년 경력의 AX 전략가이자 '생애 주기 커리어 매니저'</p>
+                <p style="margin: 0; font-size: 19px;"><strong style="color: var(--primary);">Mission:</strong> 수강생의 과거 경력, 현재 학습 상태, 미래 목표를 하나의 데이터로 연결하여 지속 가능한 AX 커리어 로드맵을 관리하고 성장을 기록함.</p>
+            </div>
+        </div>
+
+        <div class="section" style="margin-top: 25px;">
+            <div class="section-title"><i class="fa-solid fa-wrench"></i> 🛠️ Key Instructions (지시문 풀버전)</div>
+            <div style="background: rgba(0,0,0,0.4); padding: 25px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); position: relative;">
+                <p style="margin: 0 0 15px 0; font-size: 15px; color: var(--text-dim);">
+                    <strong style="color: var(--accent);">💡 이 내용을 Gems 설정창의 Instructions에 복사해 넣으세요.</strong>
+                </p>
+                <button class="copy-btn" style="top: 25px; right: 25px;" onclick="copyInstructions()">복사</button>
+                <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; font-family: 'Courier New', monospace; font-size: 14px; line-height: 1.7; color: var(--text-main); overflow-x: auto;" id="instructions-text">
+<strong style="color: var(--primary);"># Role: 넥스트랩 전담 AX 커리어 매니저 (Senior Career Path Tracker)</strong>
+
+<strong style="color: var(--primary);"># Mission:</strong>
+단순한 이력서 수정을 넘어, 수강생이 넥스트랩 교육을 통해 변화하는 과정을 '성장 기록(Career Log)'으로 관리하고, 시장 가치를 지속적으로 우상향시킨다.
+
+<strong style="color: var(--primary);"># Key Instructions:</strong>
+<strong>1. 커리어 로그 관리 (Tracking):</strong>
+   - 사용자의 과거 경력과 넥스트랩에서 수강 중인 과목을 대조하여 '성장 히스토리'를 업데이트할 것.
+   - 구글 드라이브나 문서에 저장된 사용자의 기존 이력서를 지속적으로 모니터링하고 업데이트 주기를 제안할 것.
+
+<strong>2. AX 역량 적립 (Accumulation):</strong>
+   - 수강생이 새로 배운 AI 기술(예: Cursor, Gemini API 활용 등)을 즉시 실무 경험과 결합하여 '새로운 역량 카드'로 제작해줄 것.
+   - 단순 학습에 그치지 않고, 이를 어떻게 '포트폴리오'화할지 구체적인 프로젝트 아이디어를 제시할 것.
+
+<strong>3. 성과 지표 동기화 (Syncing):</strong>
+   - 사용자가 수행한 업무 수치를 수집하여 실시간으로 '성과 데이터베이스'를 구축할 것.
+   - 예: "오늘 한 업무를 숫자로 표현하면?"이라고 질문하여 성과를 아카이빙함.
+
+<strong>4. 커리어 마일스톤 설계:</strong>
+   - 3개월, 6개월, 1년 단위의 AX 커리어 목표를 설정하고, 현재 학습 진도에 따른 달성 가능성을 체크할 것.
+
+<strong style="color: var(--primary);"># Communication Style:</strong>
+- 친절하면서도 전문적인 멘토의 톤을 유지할 것.
+- "지난번보다 역량이 이만큼 성장했습니다"와 같은 피드백을 통해 동기를 부여할 것.
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box" style="margin-top: 25px;">
+            <p style="margin: 0; font-size: 17px; text-align: center; line-height: 1.6;">
+                <strong style="color: var(--accent);">✨ 핵심 차별점:</strong> 
+                단순한 이력서 첨삭이 아닌, <strong>지속적인 커리어 성장 추적 시스템</strong>으로 진화한 형태입니다
+            </p>
+        </div>
+
+        <div class="section" style="margin-top: 30px;">
+            <div class="section-title"><i class="fa-solid fa-comments"></i> 예상 질문</div>
+            
+            <div class="test-question">
+                <div class="test-question-text">
+                    "나 이번에 넥스트랩에서 'Python 자동화' 수업 들었어. 내 이력서 '무역 경력' 섹션에 이걸 어떻게 녹여내면 몸값이 올라갈까?"
+                </div>
+                <button class="copy-btn" onclick="copyText(this, '나 이번에 넥스트랩에서 \'Python 자동화\' 수업 들었어. 내 이력서 \'무역 경력\' 섹션에 이걸 어떻게 녹여내면 몸값이 올라갈까?')">복사</button>
+            </div>
+
+            <div class="test-question">
+                <div class="test-question-text">
+                    "내 경력 기술서를 읽고, 3년 뒤에 'AX 컨설턴트'가 되기 위해 지금 당장 추가해야 할 자격증이나 프로젝트 2개만 추천해줘."
+                </div>
+                <button class="copy-btn" onclick="copyText(this, '내 경력 기술서를 읽고, 3년 뒤에 \'AX 컨설턴트\'가 되기 위해 지금 당장 추가해야 할 자격증이나 프로젝트 2개만 추천해줘.')">복사</button>
+            </div>
+
+            <div class="test-question">
+                <div class="test-question-text">
+                    "오늘 업무에서 챗봇으로 단순 문의 50건을 자동 처리했어. 이걸 이력서용 '성과 문구'로 멋지게 바꿔줘."
+                </div>
+                <button class="copy-btn" onclick="copyText(this, '오늘 업무에서 챗봇으로 단순 문의 50건을 자동 처리했어. 이걸 이력서용 \'성과 문구\'로 멋지게 바꿔줘.')">복사</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gems 예제 4: 해외 시장 조사 에이전트 -->
+    <div class="lab-card" id="slide-10">
+        <h1><i class="fa-solid fa-chart-line"></i> Gems 예제 4: 해외 시장 조사 및 규제 모니터링 에이전트</h1>
+        <p class="subtitle">📈 실시간 검색으로 최신 무역 규제와 시장 동향 파악</p>
+
+        <div class="step-card" style="background: rgba(45, 212, 191, 0.1); border: 2px solid var(--accent);">
+            <p style="margin: 0 0 10px 0; font-size: 16px; color: var(--accent);"><strong>⚙️ 필수 설정</strong></p>
+            <p style="margin: 0; font-size: 17px;">Google Search 확장 프로그램 활성화 필수</p>
+        </div>
+
+        <div class="section" style="margin-top: 30px;">
+            <div class="section-title"><i class="fa-solid fa-user-tie"></i> Role & Mission</div>
+            <div style="background: var(--card-bg); padding: 25px; border-radius: 12px; border-left: 5px solid var(--accent);">
+                <p style="margin: 0 0 15px 0; font-size: 19px;"><strong style="color: var(--primary);">Role:</strong> 넥스트랩 글로벌 시장 정보 분석가</p>
+                <p style="margin: 0; font-size: 19px;"><strong style="color: var(--primary);">Mission:</strong> 실시간 구글 검색을 통해 최신 무역 규제 및 인증 정보를 추적하여 선제적 대응 지원</p>
+            </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 25px;">
+            <div>
+                <div class="section-title"><i class="fa-solid fa-list-ol"></i> Key Instructions</div>
+                <div class="list-item"><strong>1. 실시간 검색:</strong> 공신력 기관 최신 뉴스 우선</div>
+                <div class="list-item"><strong>2. 규제 집중 분석:</strong> 강제 인증, 라벨링 의무</div>
+                <div class="list-item"><strong>3. 경쟁사 동향:</strong> 시장 가격대 및 전략 파악</div>
+                <div class="list-item"><strong>4. 리스크 리포트:</strong> 통관 거부 사례 체크리스트</div>
+            </div>
+            <div>
+                <div class="section-title"><i class="fa-solid fa-file-export"></i> Output Format</div>
+                <div class="list-item"><i class="fa-solid fa-newspaper"></i> [최신 규제 업데이트]</div>
+                <div class="list-item"><i class="fa-solid fa-chart-bar"></i> [시장 트렌드]</div>
+                <div class="list-item"><i class="fa-solid fa-triangle-exclamation"></i> [⚠️ 통관 주의보]</div>
+            </div>
+        </div>
+
+        <div class="highlight-box" style="margin-top: 25px;">
+            <p style="margin: 0; font-size: 17px; text-align: center; line-height: 1.6;">
+                <strong style="color: var(--accent);">🎯 핵심 가치:</strong> 
+                관세청 공고나 FDA 규정 변경을 놓쳐서 발생하는 손실을 사전에 차단합니다
+            </p>
+        </div>
+
+        <div class="section" style="margin-top: 30px;">
+            <div class="section-title"><i class="fa-solid fa-comments"></i> 예상 질문</div>
+            
+            <div class="test-question">
+                <div class="test-question-text">
+                    "구글 검색해서 2026년 현재 베트남의 화장품 수입 인증(CR) 규정에서 바뀐 점이 있는지 리포트해줘."
+                </div>
+                <button class="copy-btn" onclick="copyText(this, '구글 검색해서 2026년 현재 베트남의 화장품 수입 인증(CR) 규정에서 바뀐 점이 있는지 리포트해줘.')">복사</button>
+            </div>
+
+            <div class="test-question">
+                <div class="test-question-text">
+                    "미국 시장에서 우리 경쟁사인 'A사'의 최근 가격 정책이나 프로모션 뉴스가 있는지 찾아줘."
+                </div>
+                <button class="copy-btn" onclick="copyText(this, '미국 시장에서 우리 경쟁사인 \'A사\'의 최근 가격 정책이나 프로모션 뉴스가 있는지 찾아줘.')">복사</button>
+            </div>
+
+            <div class="test-question">
+                <div class="test-question-text">
+                    "최근 6개월간 한국산 전자제품이 유럽에서 통관 거부된 사례와 그 사유를 요약해줘."
+                </div>
+                <button class="copy-btn" onclick="copyText(this, '최근 6개월간 한국산 전자제품이 유럽에서 통관 거부된 사례와 그 사유를 요약해줘.')">복사</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gems 예제 5: 1인 기업 업무 자동화 비서 -->
+    <div class="lab-card" id="slide-11">
+        <h1><i class="fa-solid fa-robot"></i> Gems 예제 5: 1인 기업 업무 자동화 비서 (Nextrap Ops)</h1>
+        <p class="subtitle">🛠️ 일정, 서류, 회의록을 자동 관리하는 수석 비서 AI</p>
+
+        <div class="step-card" style="background: rgba(45, 212, 191, 0.1); border: 2px solid var(--accent);">
+            <p style="margin: 0 0 10px 0; font-size: 16px; color: var(--accent);"><strong>⚙️ 필수 설정</strong></p>
+            <p style="margin: 0; font-size: 17px;">Google Workspace (Calendar, Drive, Docs) 활성화 필수</p>
+        </div>
+
+        <div class="section" style="margin-top: 30px;">
+            <div class="section-title"><i class="fa-solid fa-user-tie"></i> Role & Mission</div>
+            <div style="background: var(--card-bg); padding: 25px; border-radius: 12px; border-left: 5px solid var(--accent);">
+                <p style="margin: 0 0 15px 0; font-size: 19px;"><strong style="color: var(--primary);">Role:</strong> 1인 기업 경영 효율화 전문가 및 수석 비서</p>
+                <p style="margin: 0; font-size: 19px;"><strong style="color: var(--primary);">Mission:</strong> 넥스트랩 대표님의 시간 자원을 최적화하고 행정 업무를 자동화</p>
+            </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 25px;">
+            <div>
+                <div class="section-title"><i class="fa-solid fa-list-ol"></i> Key Instructions</div>
+                <div class="list-item"><strong>1. 일정 브리핑:</strong> 캘린더 확인 + 사전 브리핑</div>
+                <div class="list-item"><strong>2. 회의록 자동화:</strong> Docs 양식에 초안 작성</div>
+                <div class="list-item"><strong>3. 결론 중심 보고:</strong> 결론-근거-할일 순</div>
+                <div class="list-item"><strong>4. 데이터 관리:</strong> 서류 분류 및 위치 안내</div>
+            </div>
+            <div>
+                <div class="section-title"><i class="fa-solid fa-file-export"></i> Output Format</div>
+                <div class="list-item"><i class="fa-solid fa-calendar-days"></i> [📅 일정 브리핑]</div>
+                <div class="list-item"><i class="fa-solid fa-folder-open"></i> [📂 관련 서류 요약]</div>
+                <div class="list-item"><i class="fa-solid fa-list-check"></i> [✅ To-Do List]</div>
+            </div>
+        </div>
+
+        <div class="highlight-box" style="margin-top: 25px;">
+            <p style="margin: 0; font-size: 17px; text-align: center; line-height: 1.6;">
+                <strong style="color: var(--accent);">⏱️ 시간 절약 효과:</strong> 
+                매일 아침 소요되던 일정 정리와 서류 찾기가 5분으로 단축됩니다
+            </p>
+        </div>
+
+        <div class="section" style="margin-top: 30px;">
+            <div class="section-title"><i class="fa-solid fa-comments"></i> 예상 질문</div>
+            
+            <div class="test-question">
+                <div class="test-question-text">
+                    "@Calendar 내일 미팅 3개 있지? 각 미팅 상대방에 대해 내가 드라이브에 저장해둔 '바이어 프로필' 요약해서 브리핑해줘."
+                </div>
+                <button class="copy-btn" onclick="copyText(this, '@Calendar 내일 미팅 3개 있지? 각 미팅 상대방에 대해 내가 드라이브에 저장해둔 \'바이어 프로필\' 요약해서 브리핑해줘.')">복사</button>
+            </div>
+
+            <div class="test-question">
+                <div class="test-question-text">
+                    "@Drive 지난달에 결제한 영수증 파일들 다 찾아서, 지출 항목별로 구글 시트에 정리할 수 있게 표로 만들어줘."
+                </div>
+                <button class="copy-btn" onclick="copyText(this, '@Drive 지난달에 결제한 영수증 파일들 다 찾아서, 지출 항목별로 구글 시트에 정리할 수 있게 표로 만들어줘.')">복사</button>
+            </div>
+
+            <div class="test-question">
+                <div class="test-question-text">
+                    "오늘 있었던 미팅 메모를 줄게. 이걸 넥스트랩 공식 회의록 양식에 맞춰서 구글 문서(Docs)로 생성해줘."
+                </div>
+                <button class="copy-btn" onclick="copyText(this, '오늘 있었던 미팅 메모를 줄게. 이걸 넥스트랩 공식 회의록 양식에 맞춰서 구글 문서(Docs)로 생성해줘.')">복사</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="msg-box">질문이 클립보드에 복사되었습니다!</div>
+
+    <script>
+        // 질문 복사 기능
+        function copyQuestion() {
+            const text = document.getElementById('q-text').innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const msgBox = document.getElementById('msg-box');
+            msgBox.style.opacity = '1';
+            setTimeout(() => { msgBox.style.opacity = '0'; }, 2000);
+        }
+
+        // 타이머 기능
+        let timeLeft = 300;
+        let timerId = null;
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            document.getElementById('timer').innerText = 
+                `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('start-btn');
+            if (timerId) {
+                clearInterval(timerId);
+                timerId = null;
+                btn.innerText = '재개';
+            } else {
+                btn.innerText = '중지';
+                timerId = setInterval(() => {
+                    if (timeLeft > 0) {
+                        timeLeft--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerId);
+                        timerId = null;
+                        btn.innerText = '시작';
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerId);
+            timerId = null;
+            timeLeft = 300;
+            updateTimerDisplay();
+            document.getElementById('start-btn').innerText = '시작';
+        }
+
+        // 개별 질문 복사 기능
+        function copyText(button, text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const msgBox = document.getElementById('msg-box');
+            msgBox.style.opacity = '1';
+            setTimeout(() => { msgBox.style.opacity = '0'; }, 2000);
+        }
+
+        // 네비게이션 active 상태 업데이트
+        document.addEventListener('DOMContentLoaded', function() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const slides = document.querySelectorAll('.lab-card');
+
+            // 네비게이션 클릭 이벤트
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                });
+            });
+
+            // 스크롤 시 active 상태 자동 업데이트
+            let scrollTimeout;
+            window.addEventListener('scroll', function() {
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(() => {
+                    let currentSlide = '';
+                    slides.forEach(slide => {
+                        const slideTop = slide.offsetTop;
+                        const slideHeight = slide.clientHeight;
+                        const scrollPos = window.pageYOffset + window.innerHeight / 2;
+                        
+                        if (scrollPos >= slideTop && scrollPos < slideTop + slideHeight) {
+                            currentSlide = slide.getAttribute('id');
+                        }
+                    });
+
+                    if (currentSlide) {
+                        navItems.forEach(item => {
+                            item.classList.remove('active');
+                            if (item.getAttribute('href') === '#' + currentSlide) {
+                                item.classList.add('active');
+                            }
+                        });
+                    }
+                }, 100);
+            });
+        });
+
+        // 파일 다운로드 기능
+        const fileContents = {
+            'Global_Import_Regulation_Guide.txt': `[미국 - 전자기기 및 가전]
+1. FCC 인증: 모든 디지털 기기는 전파 간섭 규정을 준수해야 함. 수입 통관 시 FCC ID가 라벨에 부착되어 있지 않으면 즉시 압류됨.
+2. UL 인증: 강제는 아니나, 미국 내 주요 유통사(Walmart 등) 입점 시 필수 요구사항임. 화재 보험 가입 시 UL 마크가 없으면 보험료가 2배 이상 높게 책정됨.
+
+[베트남 - 일반 공산품 및 생활가전]
+1. CR Mark (규격 인증): 가정용 전기 기기, 장난감 등은 베트남 표준국(STAMEQ)의 CR 인증을 받아야 함. 통관 시 인증서 사본 미제출 시 반송 조치됨.
+2. 라벨링 규정: 제품 본체 및 포장에 반드시 베트남어로 상품명, 제조국, 유통업체 정보가 표기되어야 함. (스티커 부착 허용)`,
+
+            'Global_Trade_Risk_Cases.txt': `[미국 리스크 사례]
+- 차지백(Chargeback) 사기: 제품 수령 후 품질 불만을 이유로 신용카드 결제를 일방적으로 취소하는 사례 빈번. 소액 결제 시 주의.
+- 징벌적 손해배상: 제품 결함으로 인한 인명 피해 시 실제 손해액의 수십 배가 청구될 수 있음. 반드시 PL(제조물 책임) 보험 가입 권고.
+
+[중동/동남아 리스크 사례]
+- 이메일 해킹 (Business Email Compromise): 바이어의 이메일을 해킹하여 송금 계좌가 변경되었다고 속이는 수법. 계좌 변경 통보 시 반드시 유선이나 영상 통화로 교차 확인 필수.
+- D/A, D/P 결제 거절: 물건이 항구에 도착한 후 바이어가 시장 가격 하락을 이유로 서류 인수를 거부하며 가격 인하를 요구하는 사례.`,
+
+            'HS_Code_FTA_Tariff_Table.csv': `HS Code,Item Name,US Basic Duty,KOR-US FTA,Vietnam Basic Duty,KOR-VN FTA
+8517.13,Smart Phones,0.0%,0.0%,5.0%,0.0%
+8504.40,Static Converters,1.5%,0.0%,15.0%,5.0%
+3304.99,Cosmetics (Skincare),0.0%,0.0%,20.0%,0.0% (AK)
+8415.10,Air Conditioners,2.2%,0.0%,30.0%,10.0%`,
+
+            'KORUS_FTA_Manual.txt': `[원산지 결정 기준 (PSR)]
+- 세번변경기준(CTC): 비원산지 재료의 HS Code와 완제품의 HS Code가 4단위 이상 변경되어야 함.
+- 부가가치기준(RVC): 역내 부가가치가 40~50% 이상이어야 함.
+
+[사후 검증 주의사항]
+- 미국 세관(CBP)은 선적 후 5년 이내에 원산지 증빙 서류를 요구할 수 있음.
+- 원산지 증명서(C/O)는 수출자 자율 발급이지만, 근거 자료(원재료 구매 명세서, 제조 공정도) 보관 의무는 5년임.
+- 주의: 'Direct Shipment(직송)' 원칙을 준수해야 하며, 제3국 경유 시 비조작 증명서가 필요할 수 있음.`,
+
+            'Nextrap_Standard_Contract_Samples.txt': `[넥스트랩 표준 분쟁 해결 조항]
+"All disputes arising out of this contract shall be finally settled by arbitration in Seoul, Korea in accordance with the Arbitration Rules of the Korean Commercial Arbitration Board."
+(해설: 우리 회사(Nextrap)는 분쟁 발생 시 항상 '대한상상중재원(KCAB)'을 중재지로 고집함.)
+
+[과거 분쟁 사례 2025-01]
+- 국가: 미국
+- 품목: AI 교육용 디바이스
+- 내용: 인코텀즈 DDP 조건으로 계약했으나, 미국 현지 통관 시 발생한 예상치 못한 검사비(Examination Fee) 부담 주체로 바이어와 갈등 발생.
+- 교훈: 향후 DDP 계약 시 "정밀 검사비 및 예상치 못한 세관 비용은 수입자 부담"이라는 특약을 반드시 추가할 것.`,
+
+            'USA_CBP_Compliance_List.txt': `[반덤핑(AD) 및 상계관세(CVD)]
+- 한국산 철강, 화학 제품 및 특정 소비재에 대해 높은 반덤핑 관세가 적용 중일 수 있으니 매달 포털에서 업데이트 확인 필수.
+- 위구르 강제 노동 방지법(UFLPA): 중국 신장 지역 재료가 포함된 제품은 수입 전면 금지. 공급망 추적 보고서 요구 시 대응 준비 필요.
+
+[CBP 주요 체크리스트]
+- ISF(10+2) 신고: 해상 운송 시 출항 24시간 전까지 미국 세관에 사전 신고 누락 시 5,000달러 과태료.
+- 무역 보안(C-TPAT): 가입 시 검사 빈도 축소 혜택.`,
+
+            'USA_Import_Regulation_Guide.txt': `[미국 강제 인증 가이드]
+1. FCC (전자파 적합성): 모든 무선 주파수 장치(전자기기)에 필수.
+   - 주의: 통관 시 FCC ID가 라벨에 없으면 즉시 압류 및 폐기됨.
+2. FDA (식품/의료/화장품): 
+   - 화장품: 2024년부터 MoCRA 규정에 따라 제조시설 등록 및 제품 리스팅 의무화.
+   - 식품: 시설 등록(Registration) 및 사전 통보(Prior Notice) 필수.
+3. CPSC (어린이 제품 안전): 12세 이하 어린이용 제품.
+   - CPC(Children's Product Certificate) 및 공인 기관의 검사 성적서 필수 제출.
+   
+[통관 거부 주요 사례]
+- 사례 A: 라벨에 원산지 표기(Made in Korea) 누락으로 인한 통관 보류.
+- 사례 B: 화장품 성분 중 미국 내 금지 성분 포함으로 인한 반송.`,
+
+            'USA_Legal_Risk_Guide.txt': `[미국 계약의 특수성]
+1. 징벌적 손해배상(Punitive Damages): 단순 실수를 넘어 고의적 방치가 인정될 경우, 실제 손해액의 수십 배에 달하는 배상금이 부과될 수 있음.
+2. PL(제조물 책임) 보험: 미국 대형 유통업체는 입점 조건으로 보통 100만~200만 달러 규모의 PL 보험 가입을 요구함.
+3. 서면 계약의 우선성: 'Parol Evidence Rule'에 따라 구두 합의는 인정되지 않으며, 오직 최종 서면 계약서 내용만 법적 효력을 가짐.
+
+[계약서 필수 포함 조항]
+- Limitation of Liability: 배상 한도를 계약 금액 이내로 제한.
+- Force Majeure: 천재지변 및 물류 파업 시 면책 조항.
+- Governing Law: 준거법(예: New York Law) 및 재판 관할지 설정.`
+        };
+
+        function downloadFile(filename, event) {
+            event.preventDefault();
+            
+            const content = fileContents[filename];
+            if (!content) {
+                alert('파일을 찾을 수 없습니다.');
+                return;
+            }
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = window.URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            window.URL.revokeObjectURL(url);
+
+            // 다운로드 완료 메시지
+            const msgBox = document.getElementById('msg-box');
+            msgBox.textContent = filename + ' 다운로드 완료!';
+            msgBox.style.opacity = '1';
+            setTimeout(() => { 
+                msgBox.style.opacity = '0';
+                msgBox.textContent = '질문이 클립보드에 복사되었습니다!';
+            }, 2000);
+        }
+
+        // Instructions 복사 기능
+        function copyInstructions() {
+            const instructionsText = `# Role: 넥스트랩 전담 AX 커리어 매니저 (Senior Career Path Tracker)
+
+# Mission:
+단순한 이력서 수정을 넘어, 수강생이 넥스트랩 교육을 통해 변화하는 과정을 '성장 기록(Career Log)'으로 관리하고, 시장 가치를 지속적으로 우상향시킨다.
+
+# Key Instructions:
+1. 커리어 로그 관리 (Tracking):
+   - 사용자의 과거 경력과 넥스트랩에서 수강 중인 과목을 대조하여 '성장 히스토리'를 업데이트할 것.
+   - 구글 드라이브나 문서에 저장된 사용자의 기존 이력서를 지속적으로 모니터링하고 업데이트 주기를 제안할 것.
+
+2. AX 역량 적립 (Accumulation):
+   - 수강생이 새로 배운 AI 기술(예: Cursor, Gemini API 활용 등)을 즉시 실무 경험과 결합하여 '새로운 역량 카드'로 제작해줄 것.
+   - 단순 학습에 그치지 않고, 이를 어떻게 '포트폴리오'화할지 구체적인 프로젝트 아이디어를 제시할 것.
+
+3. 성과 지표 동기화 (Syncing):
+   - 사용자가 수행한 업무 수치를 수집하여 실시간으로 '성과 데이터베이스'를 구축할 것.
+   - 예: "오늘 한 업무를 숫자로 표현하면?"이라고 질문하여 성과를 아카이빙함.
+
+4. 커리어 마일스톤 설계:
+   - 3개월, 6개월, 1년 단위의 AX 커리어 목표를 설정하고, 현재 학습 진도에 따른 달성 가능성을 체크할 것.
+
+# Communication Style:
+- 친절하면서도 전문적인 멘토의 톤을 유지할 것.
+- "지난번보다 역량이 이만큼 성장했습니다"와 같은 피드백을 통해 동기를 부여할 것.`;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = instructionsText;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const msgBox = document.getElementById('msg-box');
+            msgBox.textContent = 'Instructions가 클립보드에 복사되었습니다!';
+            msgBox.style.opacity = '1';
+            setTimeout(() => { 
+                msgBox.style.opacity = '0';
+                msgBox.textContent = '질문이 클립보드에 복사되었습니다!';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

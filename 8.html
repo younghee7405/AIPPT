@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 2: 이미지 생성 AI 마스터 가이드</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #a855f7;
+            --secondary: #06b6d4;
+            --accent: #f472b6;
+            --bg: #030712;
+            --card-bg: #111827;
+            --text-main: #f9fafb;
+            --text-dim: #9ca3af;
+        }
+
+        * { box-sizing: border-box; }
+        body { 
+            margin: 0; 
+            padding: 40px 0; 
+            background-color: #000; 
+            font-family: 'Noto Sans KR', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .slide {
+            width: 1200px;
+            height: 675px;
+            background-color: var(--bg);
+            color: var(--text-main);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 50px 70px;
+            border-radius: 24px;
+            box-shadow: 0 0 40px rgba(168, 85, 247, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            page-break-after: always;
+        }
+
+        .slide-title { 
+            font-size: 38px; 
+            font-weight: 700; 
+            margin-bottom: 25px; 
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+        }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+
+        .lab-card { 
+            background: var(--card-bg); 
+            padding: 22px; 
+            border-radius: 20px; 
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            height: 100%;
+        }
+
+        .bullets { list-style: none; padding: 0; }
+        .bullets li { margin-bottom: 10px; font-size: 18px; display: flex; align-items: flex-start; gap: 10px; }
+        .bullets li i { color: var(--primary); margin-top: 5px; }
+
+        .tool-badge { 
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white; padding: 4px 15px; border-radius: 50px; font-size: 14px; font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .code-box { 
+            background: #000; padding: 12px; border-radius: 10px; font-family: 'Courier New', monospace; 
+            font-size: 13px; color: #10b981; border-left: 4px solid var(--secondary); margin: 8px 0;
+        }
+
+        .footer { 
+            position: absolute; bottom: 25px; left: 70px; right: 70px; 
+            display: flex; justify-content: space-between; color: var(--text-dim); font-size: 13px; 
+        }
+
+        .highlight { color: var(--accent); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="slide">
+        <div style="height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+            <div class="tool-badge">Advanced Visual AI Class</div>
+            <h1 style="font-size: 72px; background: linear-gradient(to right, #06b6d4, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin:0;">이미지 생성 AI 마스터</h1>
+            <p style="font-size: 24px; color: var(--text-dim); margin-top: 20px;">Diffusion 모델부터 최신 Nano Banana, Sora까지</p>
+        </div>
+        <div class="footer"><span>© 2026 AI Masterclass Day 2</span><span>01 / 12</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-atom"></i> 1. Diffusion 모델: 생성의 원리</h2>
+        <div class="grid-2">
+            <div>
+                <p>AI는 <span class="highlight">'노이즈(Noise)'</span>를 제거하며 이미지를 창조합니다.</p>
+                <ul class="bullets">
+                    <li><i class="fa-solid fa-circle-nodes"></i> <strong>노이즈 추가:</strong> 데이터를 파괴하여 잡음으로 만듦</li>
+                    <li><i class="fa-solid fa-wand-sparkles"></i> <strong>역확산 과정:</strong> 잡음 속에서 패턴을 찾아 복원</li>
+                    <li><i class="fa-solid fa-brain"></i> <strong>학습:</strong> 수십억 장의 데이터를 통해 사물의 '본질'을 이해</li>
+                </ul>
+            </div>
+            <div class="lab-card">
+                <p style="font-weight:bold; color:var(--secondary);">[비유] 조각가의 작업</p>
+                <p style="font-size:16px; line-height:1.6;">돌덩이(노이즈)에서 불필요한 부분을 깎아내어 형상(이미지)을 드러내는 과정과 같습니다. 프롬프트는 조각가에게 내리는 "지시서" 역할을 합니다.</p>
+            </div>
+        </div>
+        <div class="footer"><span>Diffusion Mechanism</span><span>02 / 12</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-pen-nib"></i> 2. 고품질 프롬프트의 6요소</h2>
+        <div class="grid-2">
+            <div class="lab-card">
+                <ul class="bullets">
+                    <li><strong>1. 주제:</strong> 핵심 피사체 (A brave knight)</li>
+                    <li><strong>2. 스타일:</strong> 화풍 (Cyberpunk, Watercolor)</li>
+                    <li><strong>3. 구도:</strong> 앵글 (Low angle, Bird's eye)</li>
+                    <li><strong>4. 조명:</strong> 빛의 성격 (Volumetric fog, Neon)</li>
+                    <li><strong>5. 배경:</strong> 환경 (Deep space, Seoul city)</li>
+                    <li><strong>6. 품질:</strong> 디테일 (Photorealistic, 8K)</li>
+                </ul>
+            </div>
+            <div>
+                <p class="highlight">프롬프트 공식</p>
+                <div class="code-box">
+                    [Style] [Subject] [Action] [Background] [Lighting] [Quality]
+                </div>
+                <p style="font-size:15px; color:var(--text-dim);">"Professional portrait of a barista, pouring latte art, cozy cafe, morning sunlight, highly detailed"</p>
+            </div>
+        </div>
+        <div class="footer"><span>Prompt Engineering Strategy</span><span>03 / 12</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-fire"></i> 3. 실전 대세 도구: Flux & Midjourney</h2>
+        <div class="grid-2">
+            <div class="lab-card">
+                <div class="tool-badge">Flux.1</div>
+                <ul class="bullets" style="font-size:16px;">
+                    <li><i class="fa-solid fa-check"></i> <strong>정교한 텍스트:</strong> 이미지 내 오타 없는 글자 구현</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>인체 묘사:</strong> 손가락, 피부 질감의 극사실화</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>오픈 소스:</strong> 다양한 플랫폼에서 변형 사용 가능</li>
+                </ul>
+            </div>
+            <div class="lab-card">
+                <div class="tool-badge">Midjourney v6.1</div>
+                <ul class="bullets" style="font-size:16px;">
+                    <li><i class="fa-solid fa-check"></i> <strong>예술적 감각:</strong> '가장 예쁜' 결과물을 뽑아내는 능력</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>웹 기반 편집:</strong> 디스코드 없이 웹에서 바로 생성</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>일관성:</strong> 동일 인물/캐릭터 유지 기능 탁월</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer"><span>Top Tier Image Gen AI</span><span>04 / 12</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-bolt-lightning"></i> 4. 2026 최신 트렌드: Grok & NIM</h2>
+        <div class="grid-2">
+            <div class="lab-card" style="border-color: #000;">
+                <div class="tool-badge" style="background: #000;">Grok-3 (xAI)</div>
+                <ul class="bullets" style="font-size:16px;">
+                    <li><i class="fa-solid fa-check"></i> <strong>무검열의 자유:</strong> 파격적이고 과감한 창의성</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>실시간 연동:</strong> SNS 트렌드를 즉시 이미지화</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>강력한 추론:</strong> 복잡한 문맥도 이미지에 정확히 반영</li>
+                </ul>
+            </div>
+            <div class="lab-card" style="border-color: #76b900;">
+                <div class="tool-badge" style="background: #76b900;">NVIDIA NIM (Edify)</div>
+                <ul class="bullets" style="font-size:16px;">
+                    <li><i class="fa-solid fa-check"></i> <strong>기업용 표준:</strong> 안정적인 상업용 라이선스</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>초고속 렌더링:</strong> 대량 생산에 최적화된 성능</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>3D 확장:</strong> 2D 이미지를 3D 에셋으로 변환</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer"><span>Grok and NVIDIA NIM Tech</span><span>05 / 12</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-video"></i> 5. 미래의 확장: Sora & 나노 바나나</h2>
+        <div class="grid-2">
+            <div class="lab-card" style="border-color: #ef4444;">
+                <div class="tool-badge" style="background: #ef4444;">OpenAI Sora</div>
+                <ul class="bullets" style="font-size:16px;">
+                    <li><i class="fa-solid fa-check"></i> <strong>이미지의 동영상화:</strong> 60초 분량의 고화질 영상</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>물리 엔진:</strong> 현실의 중력과 질감을 계산하여 생성</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>공간 이해:</strong> 카메라 워킹에 따른 배경 유지력</li>
+                </ul>
+            </div>
+            <div class="lab-card" style="border-color: #facc15;">
+                <div class="tool-badge" style="background: #facc15; color: #000;">Nano Banana (Gemini)</div>
+                <ul class="bullets" style="font-size:16px;">
+                    <li><i class="fa-solid fa-check"></i> <strong>대화형 편집:</strong> "저 부분을 파랗게 바꿔줘" 식의 수정</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>높은 지시 이행:</strong> 텍스트 프롬프트의 미세한 뉘앙스 파악</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>Native Multimodal:</strong> Gemini 내에서 즉시 생성/수정</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer"><span>Next Gen: Sora & Nano Banana</span><span>06 / 12</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-palette"></i> 6. 실무형 도구: Leonardo.ai</h2>
+        <div class="grid-2">
+            <div>
+                <p>전문적인 설정과 다양한 모델을 한 곳에서 제공합니다.</p>
+                <ul class="bullets">
+                    <li><i class="fa-solid fa-sliders"></i> <strong>Negative Prompt:</strong> 제외할 요소 지정</li>
+                    <li><i class="fa-solid fa-images"></i> <strong>Image-to-Image:</strong> 원본을 토대로 변형</li>
+                    <li><i class="fa-solid fa-cube"></i> <strong>Texture Gen:</strong> 3D 모델용 텍스처 제작</li>
+                </ul>
+            </div>
+            <div class="lab-card">
+                <p style="font-weight:bold; color:var(--secondary);">[실습] 제품 목업</p>
+                <div class="code-box">
+                    "Modern cosmetics bottle, floating on water, minimal background, soft lighting, 8k render"
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Professional Workflow with Leonardo</span><span>07 / 12</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-font"></i> 7. 로고와 타이포그래피: Ideogram</h2>
+        <div class="grid-2">
+            <div class="lab-card">
+                <p class="highlight">왜 Ideogram인가?</p>
+                <p style="font-size:16px;">대부분의 AI는 이미지 안의 글자를 무작위로 생성합니다. 하지만 Ideogram은 <span class="highlight">"정확한 텍스트 렌더링"</span>이 가능합니다.</p>
+                <ul class="bullets" style="margin-top:15px; font-size:16px;">
+                    <li>브랜드 로고 디자인</li>
+                    <li>포스터 및 팜플렛 제작</li>
+                    <li>티셔츠 프린팅 디자인</li>
+                </ul>
+            </div>
+            <div class="lab-card">
+                <p style="font-weight:bold; color:var(--secondary);">[실습] 카페 로고</p>
+                <div class="code-box">
+                    "Minimalist logo with text 'SEOUL COFFEE', coffee bean icon, brown and cream color, vector style"
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Typography Specialist: Ideogram</span><span>08 / 12</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-object-group"></i> 8. 디자인의 마무리: Canva AI</h2>
+        <div class="grid-2">
+            <div>
+                <p>이미지는 재료일 뿐, 디자인은 Canva에서 완성됩니다.</p>
+                <ul class="bullets">
+                    <li><i class="fa-solid fa-magic"></i> <strong>Magic Media:</strong> 캔버스 안에서 즉시 이미지 생성</li>
+                    <li><i class="fa-solid fa-eraser"></i> <strong>Magic Eraser:</strong> 불필요한 배경/피사체 제거</li>
+                    <li><i class="fa-solid fa-expand"></i> <strong>Magic Expand:</strong> 좁은 사진을 넓게 확장</li>
+                </ul>
+            </div>
+            <div class="lab-card">
+                <p style="font-weight:bold; color:var(--accent);">실무 시나리오</p>
+                <p style="font-size:15px; line-height:1.6;">Flux에서 인물 사진 생성 → Canva에서 배경 제거 → Magic Expand로 가로형 배너로 확장 → 텍스트 추가 → 최종 광고 완성!</p>
+            </div>
+        </div>
+        <div class="footer"><span>Design Integration with Canva</span><span>09 / 12</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-scale-balanced"></i> 9. 한눈에 보는 이미지 AI 비교</h2>
+        <table style="width:100%; border-collapse: collapse; margin-top:10px; font-size:15px;">
+            <thead style="background: rgba(168, 85, 247, 0.2);">
+                <tr>
+                    <th style="padding:12px; border:1px solid #334155;">도구</th>
+                    <th style="padding:12px; border:1px solid #334155;">강점</th>
+                    <th style="padding:12px; border:1px solid #334155;">텍스트 구현</th>
+                    <th style="padding:12px; border:1px solid #334155;">추천 용도</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td style="padding:10px; border:1px solid #334155;"><strong>Flux.1</strong></td><td>극사실주의/인체</td><td>매우 우수</td><td>상업용 광고, 실사 사진</td></tr>
+                <tr><td style="padding:10px; border:1px solid #334155;"><strong>Midjourney</strong></td><td>독보적 예술성</td><td>보통</td><td>아트웍, 컨셉 디자인</td></tr>
+                <tr><td style="padding:10px; border:1px solid #334155;"><strong>Ideogram</strong></td><td>타이포그래피</td><td>최고</td><td>로고, 간판, 포스터</td></tr>
+                <tr><td style="padding:10px; border:1px solid #334155;"><strong>Leonardo</strong></td><td>다양성/제어권</td><td>우수</td><td>제품 목업, 게임 에셋</td></tr>
+                <tr><td style="padding:10px; border:1px solid #334155;"><strong>Nano Banana</strong></td><td>대화형 수정</td><td>우수</td><td>빠른 편집 및 범용 생성</td></tr>
+            </tbody>
+        </table>
+        <div class="footer"><span>AI Tools Matrix</span><span>10 / 12</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-trophy"></i> 10. 종합 프로젝트: 가상 브랜드 킷</h2>
+        <div class="grid-2">
+            <div class="lab-card" style="border-color: var(--accent);">
+                <p style="font-weight:bold; color:var(--accent);">[미션] 가상 브랜드 비주얼 제작</p>
+                <p style="font-size:15px;">1. <strong>브랜드 로고:</strong> Ideogram 활용 (텍스트 포함)<br>2. <strong>제품 화보:</strong> Flux 또는 Leonardo 활용<br>3. <strong>SNS 배너:</strong> Canva AI를 사용하여 최종 완성</p>
+            </div>
+            <div class="lab-card">
+                <p style="font-weight:bold; color:var(--secondary);">평가 기준</p>
+                <ul class="bullets" style="font-size:15px;">
+                    <li>색상과 톤이 일관성 있게 유지되었는가?</li>
+                    <li>이미지 내 텍스트가 명확하게 표현되었는가?</li>
+                    <li>각 도구의 특징을 이해하고 적재적소에 썼는가?</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer"><span>Final Hands-on Project</span><span>11 / 12</span></div>
+    </div>
+
+    <div class="slide">
+        <div style="height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+            <h2 style="font-size: 50px; color: var(--secondary); margin-bottom: 20px;">AI는 당신의 상상력을 가두지 않습니다.</h2>
+            <p style="font-size: 22px; color: var(--text-dim);">오늘 배운 도구들을 통해 비즈니스의 첫인상을 완벽하게 설계해 보세요.</p>
+            <div style="margin-top:40px; background: rgba(168, 85, 247, 0.1); padding: 25px; border-radius: 20px; border: 1px solid var(--primary);">
+                <p style="margin:0; font-weight:bold; color:var(--accent);">Next Lesson: Day 3</p>
+                <h3 style="margin:10px 0;">영상 & 음성 AI 가이드</h3>
+                <p style="margin:0; font-size:16px;">Sora, Runway, ElevenLabs를 활용한 멀티미디어 제작</p>
+            </div>
+        </div>
+        <div class="footer"><span>End of Day 2 Session</span><span>12 / 12</span></div>
+    </div>
+
+</body>
+</html>

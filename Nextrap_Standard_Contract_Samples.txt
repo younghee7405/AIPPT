@@ -1,0 +1,9 @@
+[넥스트랩 표준 분쟁 해결 조항]
+"All disputes arising out of this contract shall be finally settled by arbitration in Seoul, Korea in accordance with the Arbitration Rules of the Korean Commercial Arbitration Board."
+(해설: 우리 회사(Nextrap)는 분쟁 발생 시 항상 '대한상상중재원(KCAB)'을 중재지로 고집함.)
+
+[과거 분쟁 사례 2025-01]
+- 국가: 미국
+- 품목: AI 교육용 디바이스
+- 내용: 인코텀즈 DDP 조건으로 계약했으나, 미국 현지 통관 시 발생한 예상치 못한 검사비(Examination Fee) 부담 주체로 바이어와 갈등 발생.
+- 교훈: 향후 DDP 계약 시 "정밀 검사비 및 예상치 못한 세관 비용은 수입자 부담"이라는 특약을 반드시 추가할 것.

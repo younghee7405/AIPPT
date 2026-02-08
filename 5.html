@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude 마스터 가이드</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d97757; /* Anthropic Orange-ish */
+            --secondary: #7c3aed; /* Claude Purple */
+            --accent: #fbbf24;
+            --bg: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --text-main: #ececec;
+            --text-dim: #b0b0b0;
+        }
+
+        * { box-sizing: border-box; }
+        body { 
+            margin: 0; 
+            padding: 40px 0; 
+            background-color: #0f0f0f; 
+            font-family: 'Noto Sans KR', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .slide {
+            width: 1200px;
+            height: 675px;
+            background-color: var(--bg);
+            color: var(--text-main);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 60px 80px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            page-break-after: always;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .slide > * { position: relative; z-index: 1; }
+
+        h1, h2, h3 { margin: 0; font-family: 'Poppins', 'Noto Sans KR', sans-serif; }
+        .slide-title { 
+            font-size: 44px; 
+            font-weight: 700; 
+            margin-bottom: 40px; 
+            color: var(--primary);
+            border-left: 10px solid var(--primary);
+            padding-left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        p { font-size: 20px; line-height: 1.6; color: var(--text-dim); }
+
+        .cover-layout { 
+            height: 100%; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center;
+        }
+        .cover-layout h1 { 
+            font-size: 72px; 
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        .cover-layout .subtitle { font-size: 28px; color: var(--text-dim); letter-spacing: 2px; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; height: 100%; }
+
+        .bullets { list-style: none; padding: 0; }
+        .bullets li { margin-bottom: 20px; display: flex; align-items: flex-start; gap: 15px; font-size: 22px; }
+        .bullets li i { color: var(--primary); margin-top: 5px; }
+
+        .lab-box { background: var(--card-bg); padding: 25px; border-radius: 20px; border: 1px solid var(--secondary); }
+        .prompt-text { font-size: 14px; font-family: monospace; line-height: 1.5; color: #fff; background: #1a1a1a; padding: 15px; border-radius: 10px; margin-top: 10px; }
+
+        .slide-footer { position: absolute; bottom: 30px; left: 80px; right: 80px; display: flex; justify-content: space-between; font-size: 14px; color: var(--text-dim); opacity: 0.5; }
+        
+        .badge { background: var(--secondary); color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; vertical-align: middle; margin-left: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="slide">
+        <div class="cover-layout">
+            <p class="subtitle">Deep Analysis & Human-like Writing</p>
+            <h1>Claude 마스터 가이드</h1>
+            <div style="width: 100px; height: 5px; background: var(--primary); margin: 30px 0;"></div>
+            <p>긴 문서 분석의 강자, Claude를 활용한 스마트 워크플로우</p>
+        </div>
+        <div class="slide-footer">
+            <span>Claude AI 교육 세션</span>
+            <span>01 / 05</span>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-brain"></i> 1. 왜 Claude인가?</h2>
+        <div class="grid-2">
+            <div>
+                <p>Claude는 Anthropic이 개발한 헌법적 AI(Constitutional AI)로, <strong>안전성</strong>과 <strong>긴 문맥 처리</strong>에 특화되어 있습니다.</p>
+                <ul class="bullets" style="margin-top: 30px;">
+                    <li><i class="fa-solid fa-file-lines"></i> <strong>대용량 컨텍스트:</strong> 수백 페이지의 문서도 한 번에 분석</li>
+                    <li><i class="fa-solid fa-feather"></i> <strong>자연스러운 문체:</strong> 기계적이지 않은 서술형 답변에 강점</li>
+                    <li><i class="fa-solid fa-shield-halved"></i> <strong>높은 신뢰도:</strong> 할루시네이션(환각) 억제 및 윤리적 가이드 준수</li>
+                </ul>
+            </div>
+            <div style="text-align: center;">
+                <div style="width: 350px; height: 350px; background: linear-gradient(135deg, #d97757, #7c3aed); border-radius: 30px; display: flex; align-items: center; justify-content: center; margin: auto;">
+                    <i class="fa-solid fa-bolt-lightning" style="font-size: 150px; color: white;"></i>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Anthropic Claude 모델의 특징</span>
+            <span>02 / 05</span>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-magnifying-glass-chart"></i> 2. 실습 1: 긴 보고서 요약하기 <span class="badge">15분</span></h2>
+        <div class="grid-2">
+            <div class="lab-box">
+                <p style="color: var(--accent); font-weight: 700;"><i class="fa-solid fa-terminal"></i> 실습 프롬프트</p>
+                <div class="prompt-text">
+                    "다음 글을 읽고:<br>
+                    1. 3줄 요약<br>
+                    2. 핵심 키워드 5개<br>
+                    3. 글의 논조 (긍정/부정/중립)<br>
+                    4. 더 알아보면 좋을 주제 2개를 정리해줘.<br><br>
+                    [여기에 긴 텍스트 붙여넣기]"
+                </div>
+                <p style="font-size: 15px; margin-top: 15px;"><i class="fa-solid fa-circle-info"></i> Tip: PDF나 텍스트 파일을 직접 업로드해도 좋습니다.</p>
+            </div>
+            <div>
+                <h3>💡 Claude의 진가</h3>
+                <ul class="bullets" style="margin-top: 20px; font-size: 18px;">
+                    <li><i class="fa-solid fa-check"></i> <strong>구조적 정리:</strong> 정보를 단순히 나열하지 않고 체계화합니다.</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>정확한 참조:</strong> "7장의 내용을 요약해줘"와 같은 특정 구간 추출에 탁월합니다.</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>비판적 사고:</strong> 반대 입장의 논점을 찾아달라는 요청도 잘 수행합니다.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>대량의 정보를 빠르게 내 것으로 만들기</span>
+            <span>03 / 05</span>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-lightbulb"></i> 3. 실습 2: 복잡한 개념 설명 <span class="badge">10분</span></h2>
+        <div class="grid-2">
+            <div class="lab-box">
+                <p style="color: var(--accent); font-weight: 700;"><i class="fa-solid fa-terminal"></i> 대상별 맞춤 설명 프롬프트</p>
+                <div class="prompt-text">
+                    <strong>옵션 A (비유 활용):</strong><br>
+                    "블록체인을 일상생활의 비유를 들어 설명해줘"<br><br>
+                    <strong>옵션 B (단계적 설명):</strong><br>
+                    "머신러닝의 원리를 5단계로 나눠줘. 각 단계는 한 문장 요약 + 상세 설명으로 구성해줘."
+                </div>
+            </div>
+            <div>
+                <h3>💡 활용 가이드</h3>
+                <ul class="bullets" style="margin-top: 20px; font-size: 18px;">
+                    <li><i class="fa-solid fa-graduation-cap"></i> <strong>교육 자료 제작:</strong> 난이도 조절이 매우 정교합니다.</li>
+                    <li><i class="fa-solid fa-handshake"></i> <strong>고객 대응:</strong> 전문 기술을 비전문가에게 설명할 때 유용합니다.</li>
+                    <li><i class="fa-solid fa-diagram-project"></i> <strong>논리적 추론:</strong> 복잡한 인과관계를 풀어서 설명하는 데 최적화되어 있습니다.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>어려운 지식을 쉬운 언어로 변환하기</span>
+            <span>04 / 05</span>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="cover-layout">
+            <h2 style="font-size: 50px; color: var(--primary); margin-bottom: 20px;">Claude와 함께 깊이 있는 대화를</h2>
+            <p>단순한 질답을 넘어, 당신의 생각을 확장하는 파트너로 활용해 보세요.</p>
+            <div style="margin-top: 40px; display: flex; gap: 20px;">
+                <div style="background: var(--card-bg); padding: 20px; border-radius: 12px; border: 1px solid var(--secondary);">
+                    <i class="fa-solid fa-terminal" style="color: var(--secondary);"></i> claude.ai
+                </div>
+            </div>
+            <p style="margin-top: 40px; color: var(--text-dim); font-size: 16px;">오늘 실습한 내용을 업무와 학습에 즉시 적용해 보세요.</p>
+        </div>
+        <div class="slide-footer">
+            <span>Claude 마스터 클래스 종료</span>
+            <span>05 / 05</span>
+        </div>
+    </div>
+
+</body>
+</html>

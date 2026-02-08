@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>생성형 AI & 프롬프트 엔지니어링 전문가 과정</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/black.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/monokai.min.css">
+    <style>
+        .reveal h1, .reveal h2, .reveal h3 {
+            text-transform: none;
+        }
+        .reveal section {
+            text-align: left;
+        }
+        .reveal .center {
+            text-align: center;
+        }
+        .emoji-large {
+            font-size: 3em;
+        }
+        .day-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.8em;
+            margin: 10px 0;
+        }
+        .feature-box {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+        }
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+        .timeline-item {
+            text-align: center;
+            flex: 1;
+        }
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        .checklist li:before {
+            content: "✅ ";
+            margin-right: 10px;
+        }
+        code {
+            background: rgba(255,255,255,0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .highlight-box {
+            background: rgba(102, 126, 234, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        .warning-box {
+            background: rgba(255, 193, 7, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            
+            <!-- 타이틀 슬라이드 -->
+            <section class="center">
+                <h1>🤖 생성형 AI & 프롬프트 엔지니어링</h1>
+                <h2>전문가 과정</h2>
+                <p class="day-badge">무역 비즈니스 특화 10일 집중 코스</p>
+                <br>
+                <p>총 60시간 (하루 6시간 × 10일)</p>
+                <p style="font-size: 0.8em; opacity: 0.7;">실습 중심 | 프로젝트 기반 | 실무 적용</p>
+            </section>
+
+            <!-- 과정 개요 -->
+            <section>
+                <section class="center">
+                    <h2>📚 과정 개요</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="emoji-large">🎯</div>
+                            <p><strong>목표</strong></p>
+                            <p style="font-size: 0.8em;">AI 자동화 전문가</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="emoji-large">⏱️</div>
+                            <p><strong>기간</strong></p>
+                            <p style="font-size: 0.8em;">10일 60시간</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="emoji-large">💼</div>
+                            <p><strong>대상</strong></p>
+                            <p style="font-size: 0.8em;">무역 실무자</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>🎯 학습 목표</h3>
+                    <ul class="checklist">
+                        <li>ChatGPT, Gemini, Claude 완벽 활용</li>
+                        <li>이미지/영상 생성 AI 마스터</li>
+                        <li>OpenAI API 활용한 자동화</li>
+                        <li>RAG 시스템 구축</li>
+                        <li>AI 에이전트 개발</li>
+                        <li>프로덕션 배포</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>📊 과정 구성</h3>
+                    <div class="grid-2">
+                        <div class="feature-box">
+                            <h4>Week 1</h4>
+                            <p>📝 AI 도구 마스터</p>
+                            <p>🎨 콘텐츠 생성</p>
+                            <p>⚙️ API 활용</p>
+                        </div>
+                        <div class="feature-box">
+                            <h4>Week 2</h4>
+                            <p>🧠 고급 프롬프팅</p>
+                            <p>🤖 AI 에이전트</p>
+                            <p>🚀 프로덕션 배포</p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Day 1 -->
+            <section>
+                <section class="center">
+                    <div class="day-badge">Day 1</div>
+                    <h2>🎯 생성형 AI 기초</h2>
+                    <p>프롬프트 엔지니어링 입문</p>
+                </section>
+
+                <section>
+                    <h3>1교시: AI 도구 소개</h3>
+                    <div class="feature-box">
+                        <h4>4가지 AI 유형</h4>
+                        <ul>
+                            <li>📝 Text-to-Text (ChatGPT, Gemini, Claude)</li>
+                            <li>🎨 Text-to-Image (DALL-E, Midjourney)</li>
+                            <li>🎬 Text-to-Video (Runway, Pika)</li>
+                            <li>🎤 Text-to-Speech (ElevenLabs)</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>ChatGPT vs Gemini vs Claude</h3>
+                    <table style="width: 100%; font-size: 0.7em;">
+                        <thead>
+                            <tr>
+                                <th>특징</th>
+                                <th>ChatGPT</th>
+                                <th>Gemini</th>
+                                <th>Claude</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>강점</td>
+                                <td>빠른 응답</td>
+                                <td>장문 처리</td>
+                                <td>안전성</td>
+                            </tr>
+                            <tr>
+                                <td>토큰</td>
+                                <td>128K</td>
+                                <td>1M</td>
+                                <td>200K</td>
+                            </tr>
+                            <tr>
+                                <td>특화</td>
+                                <td>범용</td>
+                                <td>Google 통합</td>
+                                <td>긴 문서</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section>
+                    <h3>프롬프트 5대 원칙</h3>
+                    <ol>
+                        <li><strong>역할(Role)</strong>: "당신은 무역 전문가입니다"</li>
+                        <li><strong>구체성</strong>: 명확한 지시사항</li>
+                        <li><strong>맥락(Context)</strong>: 배경 정보 제공</li>
+                        <li><strong>예시</strong>: Few-shot learning</li>
+                        <li><strong>형식</strong>: 원하는 출력 형태</li>
+                    </ol>
+                </section>
+
+                <section>
+                    <h3>실습 예제</h3>
+                    <pre><code class="language-text">당신은 20년 경력의 무역 전문가입니다.
+
+다음 정보로 견적서를 작성해주세요:
+- 바이어: ABC Company (미국)
+- 제품: 블루투스 스피커 1000개
+- 단가: $25
+- 조건: FOB Busan
+
+형식: 전문적인 영문 견적서
+포함: 결제조건, 납기, 유효기간</code></pre>
+                </section>
+
+                <section class="center">
+                    <h3>미니 프로젝트 1</h3>
+                    <div class="highlight-box">
+                        <h4>📋 나만의 무역 AI 어시스턴트 구축</h4>
+                        <ul class="checklist" style="text-align: left;">
+                            <li>업무 시나리오 선택</li>
+                            <li>프롬프트 설계</li>
+                            <li>반복 개선</li>
+                        </ul>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Day 2 -->
+            <section>
+                <section class="center">
+                    <div class="day-badge">Day 2</div>
+                    <h2>🔧 ChatGPT 심화 & GPTs</h2>
+                    <p>커스텀 AI 어시스턴트 만들기</p>
+                </section>
+
+                <section>
+                    <h3>GPTs 3대 구성요소</h3>
+                    <div class="grid-2">
+                        <div class="feature-box">
+                            <h4>1️⃣ Instructions</h4>
+                            <p>행동 방식 정의</p>
+                        </div>
+                        <div class="feature-box">
+                            <h4>2️⃣ Knowledge</h4>
+                            <p>파일 업로드</p>
+                        </div>
+                    </div>
+                    <div class="feature-box">
+                        <h4>3️⃣ Actions</h4>
+                        <p>외부 API 연동 (Google Sheets, Gmail, Slack)</p>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>GPT Actions 예제</h3>
+                    <pre><code class="language-json">{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "환율 조회 API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {"url": "https://api.exchangerate.host"}
+  ],
+  "paths": {
+    "/latest": {
+      "get": {
+        "operationId": "getExchangeRate",
+        "parameters": [
+          {"name": "base", "in": "query"}
+        ]
+      }
+    }
+  }
+}</code></pre>
+                </section>
+
+                <section>
+                    <h3>실전 GPT 구축</h3>
+                    <div class="feature-box">
+                        <h4>📊 수출 견적서 GPT</h4>
+                        <ul>
+                            <li><strong>Instructions</strong>: 견적서 작성 전문가</li>
+                            <li><strong>Knowledge</strong>: 제품 카탈로그, 가격표</li>
+                            <li><strong>Actions</strong>: Google Sheets 연동</li>
+                        </ul>
+                        <p class="highlight-box">⏱️ 시간 93% 절감 (2시간 → 8분)</p>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Day 3 -->
+            <section>
+                <section class="center">
+                    <div class="day-badge">Day 3</div>
+                    <h2>🌟 Gemini 심화 & Gems</h2>
+                    <p>초장문 처리 & Google 통합</p>
+                </section>
+
+                <section>
+                    <h3>Gemini의 강점</h3>
+                    <div class="grid-2">
+                        <div class="feature-box">
+                            <h4>📚 초장문 처리</h4>
+                            <p>1M 토큰 = 500페이지 PDF 3개 동시 분석</p>
+                        </div>
+                        <div class="feature-box">
+                            <h4>🔗 Google 통합</h4>
+                            <p>Gmail, Drive, Sheets, Calendar</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>Workspace 자동화 예제</h3>
+                    <div class="highlight-box">
+                        <h4>📧 이메일 → 자동 견적서</h4>
+                        <ol style="font-size: 0.9em;">
+                            <li>Gmail에서 inquiry 검색</li>
+                            <li>Gemini로 내용 분석</li>
+                            <li>Sheets에서 제품 정보 조회</li>
+                            <li>Docs로 견적서 생성</li>
+                            <li>Drive에 저장</li>
+                            <li>자동 회신</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>Gems vs GPTs</h3>
+                    <table style="width: 100%; font-size: 0.7em;">
+                        <thead>
+                            <tr>
+                                <th>특징</th>
+                                <th>Gems</th>
+                                <th>GPTs</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>설정</td>
+                                <td>간단</td>
+                                <td>상세</td>
+                            </tr>
+                            <tr>
+                                <td>파일</td>
+                                <td>❌</td>
+                                <td>✅</td>
+                            </tr>
+                            <tr>
+                                <td>Actions</td>
+                                <td>❌</td>
+                                <td>✅</td>
+                            </tr>
+                            <tr>
+                                <td>Workspace</td>
+                                <td>✅</td>
+                                <td>❌</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </section>
+
+            <!-- Day 4 -->
+            <section>
+                <section class="center">
+                    <div class="day-badge">Day 4</div>
+                    <h2>🎨 이미지 생성 AI</h2>
+                    <p>DALL-E, Midjourney, Stable Diffusion</p>
+                </section>
+
+                <section>
+                    <h3>DALL-E 3 활용</h3>
+                    <div class="feature-box">
+                        <h4>무역 비즈니스 활용</h4>
+                        <ul>
+                            <li>제품 목업 생성</li>
+                            <li>카탈로그 이미지</li>
+                            <li>마케팅 자료</li>
+                            <li>프레젠테이션</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>프롬프트 작성 공식</h3>
+                    <pre><code class="language-text">[주제] + [세부사항] + [스타일] + [기술적 요소]
+
+예시:
+"Professional Bluetooth speaker product photo,
+sleek black design, metallic finish,
+on modern white desk with soft lighting,
+studio photography style, 8K, photorealistic"</code></pre>
+                </section>
+
+                <section>
+                    <h3>Midjourney vs DALL-E</h3>
+                    <div class="grid-2">
+                        <div class="feature-box">
+                            <h4>DALL-E 3</h4>
+                            <ul style="font-size: 0.85em;">
+                                <li>✅ 빠름</li>
+                                <li>✅ 텍스트 포함</li>
+                                <li>✅ ChatGPT 통합</li>
+                                <li>💰 저렴</li>
+                            </ul>
+                        </div>
+                        <div class="feature-box">
+                            <h4>Midjourney</h4>
+                            <ul style="font-size: 0.85em;">
+                                <li>✅ 최고 품질</li>
+                                <li>✅ 예술적</li>
+                                <li>✅ 다양한 스타일</li>
+                                <li>💰 비쌈</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Day 5 -->
+            <section>
+                <section class="center">
+                    <div class="day-badge">Day 5</div>
+                    <h2>🎬 영상 & 멀티모달 AI</h2>
+                    <p>Runway, ElevenLabs, CapCut</p>
+                </section>
+
+                <section>
+                    <h3>영상 생성 워크플로우</h3>
+                    <div class="highlight-box">
+                        <ol>
+                            <li><strong>스토리보드</strong>: 장면 계획</li>
+                            <li><strong>이미지</strong>: DALL-E/Midjourney</li>
+                            <li><strong>영상</strong>: Runway Gen-3</li>
+                            <li><strong>음성</strong>: ElevenLabs</li>
+                            <li><strong>편집</strong>: CapCut</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>완벽한 비디오 레시피</h3>
+                    <div class="grid-2">
+                        <div class="feature-box">
+                            <h4>영상 에셋</h4>
+                            <p>Runway Gen-3</p>
+                        </div>
+                        <div class="feature-box">
+                            <h4>이미지</h4>
+                            <p>DALL-E 3</p>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="feature-box">
+                            <h4>음성</h4>
+                            <p>ElevenLabs</p>
+                        </div>
+                        <div class="feature-box">
+                            <h4>자막</h4>
+                            <p>CapCut AI</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>실전 프로젝트</h3>
+                    <div class="highlight-box">
+                        <h4>제품 프로모션 영상 60초</h4>
+                        <ul>
+                            <li>인트로: 5초 (브랜드 로고)</li>
+                            <li>문제: 15초 (고객 pain point)</li>
+                            <li>솔루션: 20초 (제품 소개)</li>
+                            <li>사용 장면: 15초 (데모)</li>
+                            <li>CTA: 5초 (행동 유도)</li>
+                        </ul>
+                        <p>💡 3개 언어 버전 + 세로/가로 형식</p>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Day 6 -->
+            <section>
+                <section class="center">
+                    <div class="day-badge">Day 6</div>
+                    <h2>⚙️ OpenAI API & 자동화</h2>
+                    <p>프로그래밍으로 AI 활용하기</p>
+                </section>
+
+                <section>
+                    <h3>API 기본 구조</h3>
+                    <pre><code class="language-python">from openai import OpenAI
+
+client = OpenAI(api_key="your-key")
+
+response = client.chat.completions.create(
+    model="gpt-4",
+    messages=[
+        {"role": "system", "content": "무역 전문가"},
+        {"role": "user", "content": "견적서 작성"}
+    ],
+    temperature=0.7
+)
+
+print(response.choices[0].message.content)</code></pre>
+                </section>
+
+                <section>
+                    <h3>자동 견적서 시스템</h3>
+                    <pre><code class="language-python">def generate_quotation(buyer, product, qty):
+    prompt = f"""
+    견적서 작성:
+    바이어: {buyer}
+    제품: {product}
+    수량: {qty}
+    """
+    
+    response = client.chat.completions.create(
+        model="gpt-4",
+        messages=[
+            {"role": "system", "content": "견적서 전문가"},
+            {"role": "user", "content": prompt}
+        ]
+    )
+    
+    return response.choices[0].message.content</code></pre>
+                </section>
+
+                <section>
+                    <h3>비용 최적화</h3>
+                    <table style="font-size: 0.7em;">
+                        <thead>
+                            <tr>
+                                <th>모델</th>
+                                <th>Input</th>
+                                <th>Output</th>
+                                <th>용도</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>GPT-4</td>
+                                <td>$0.03</td>
+                                <td>$0.06</td>
+                                <td>복잡한 작업</td>
+                            </tr>
+                            <tr>
+                                <td>GPT-3.5</td>
+                                <td>$0.0015</td>
+                                <td>$0.002</td>
+                                <td>간단한 작업</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="highlight-box">💰 월 1,000건 견적서 = $2.75 (99.9% 절감)</p>
+                </section>
+            </section>
+
+            <!-- Day 7 -->
+            <section>
+                <section class="center">
+                    <div class="day-badge">Day 7</div>
+                    <h2>🧠 고급 프롬프트 엔지니어링</h2>
+                    <p>Chain-of-Thought, Few-Shot, 최적화</p>
+                </section>
+
+                <section>
+                    <h3>Chain-of-Thought (CoT)</h3>
+                    <div class="grid-2">
+                        <div class="warning-box">
+                            <h4>❌ 기본</h4>
+                            <pre style="font-size: 0.7em;"><code>"이 거래의 수익률은?"
+→ "약 20%입니다"</code></pre>
+                        </div>
+                        <div class="highlight-box">
+                            <h4>✅ CoT</h4>
+                            <pre style="font-size: 0.7em;"><code>"단계별로 계산:
+1. 총 비용 계산
+2. 총 수익 계산
+3. 순이익 계산
+4. 수익률 계산"</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>Few-Shot Learning</h3>
+                    <pre><code class="language-text">예시 1 - 첫 거래:
+입력: 견적 요청
+출력: "정중하고 상세한 소개..."
+
+예시 2 - 기존 바이어:
+입력: 재주문
+출력: "친근하고 간결..."
+
+예시 3 - VIP:
+입력: 특별 요청
+출력: "특별 대우 + 신속..."
+
+이제: [실제 요청]</code></pre>
+                </section>
+
+                <section>
+                    <h3>프롬프트 최적화 체크리스트</h3>
+                    <ul class="checklist">
+                        <li>명확성: 모호한 단어 제거</li>
+                        <li>완전성: 필요한 정보 포함</li>
+                        <li>일관성: 톤 및 형식 통일</li>
+                        <li>효율성: 불필요한 내용 제거</li>
+                    </ul>
+                </section>
+            </section>
+
+            <!-- Day 8 -->
+            <section>
+                <section class="center">
+                    <div class="day-badge">Day 8</div>
+                    <h2>📚 RAG & AI 에이전트</h2>
+                    <p>회사 문서 학습 & 자율 작업</p>
+                </section>
+
+                <section>
+                    <h3>RAG (Retrieval-Augmented Generation)</h3>
+                    <div class="highlight-box">
+                        <p><strong>문제:</strong> "ChatGPT, 우리 제품 스펙 알려줘"</p>
+                        <p><strong>응답:</strong> "죄송하지만 모릅니다"</p>
+                        <br>
+                        <p><strong>해결:</strong> RAG = AI가 문서를 찾아서 답변</p>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>RAG 작동 방식</h3>
+                    <ol>
+                        <li><strong>문서 로드</strong>: PDF, DOCX, TXT</li>
+                        <li><strong>청킹</strong>: 작은 조각으로 분할</li>
+                        <li><strong>임베딩</strong>: 벡터로 변환</li>
+                        <li><strong>검색</strong>: 유사한 문서 찾기</li>
+                        <li><strong>생성</strong>: AI가 답변 작성</li>
+                    </ol>
+                </section>
+
+                <section>
+                    <h3>AI 에이전트</h3>
+                    <div class="feature-box">
+                        <h4>일반 AI vs 에이전트</h4>
+                        <p><strong>일반:</strong> 질문 → 답변</p>
+                        <p><strong>에이전트:</strong> 목표 → 계획 → 실행 → 완료</p>
+                    </div>
+                    <br>
+                    <div class="highlight-box">
+                        <p><strong>예:</strong> "신규 바이어에게 견적 보내줘"</p>
+                        <p>→ 이메일 확인 → 정보 검색 → 견적 생성 → 발송 → CRM 기록</p>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>에이전트 도구 예제</h3>
+                    <ul>
+                        <li>🔍 <strong>search_documents</strong>: 문서 검색</li>
+                        <li>📦 <strong>get_product_info</strong>: 제품 정보</li>
+                        <li>👤 <strong>check_buyer_info</strong>: 바이어 확인</li>
+                        <li>💰 <strong>calculate_price</strong>: 가격 계산</li>
+                        <li>📄 <strong>generate_document</strong>: 문서 생성</li>
+                        <li>📧 <strong>send_email</strong>: 이메일 발송</li>
+                    </ul>
+                </section>
+            </section>
+
+            <!-- Day 9 -->
+            <section>
+                <section class="center">
+                    <div class="day-badge">Day 9</div>
+                    <h2>🚀 통합 워크플로우 & 배포</h2>
+                    <p>프로덕션 레벨 시스템</p>
+                </section>
+
+                <section>
+                    <h3>엔드투엔드 워크플로우</h3>
+                    <div class="highlight-box">
+                        <h4>Inquiry 자동 처리</h4>
+                        <p>110분 → 5분 (95% 절감)</p>
+                        <ol style="font-size: 0.85em;">
+                            <li>Gmail 자동 확인</li>
+                            <li>AI 내용 분석</li>
+                            <li>정보 자동 수집</li>
+                            <li>견적서 생성</li>
+                            <li>이메일 발송</li>
+                            <li>CRM 기록</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>Docker 배포</h3>
+                    <pre><code class="language-bash"># 빌드
+docker-compose build
+
+# 실행
+docker-compose up -d
+
+# 로그 확인
+docker-compose logs -f
+
+# 중지
+docker-compose down</code></pre>
+                </section>
+
+                <section>
+                    <h3>보안 체크리스트</h3>
+                    <ul class="checklist">
+                        <li>API 키 암호화</li>
+                        <li>접근 권한 관리</li>
+                        <li>감사 로그 기록</li>
+                        <li>데이터 프라이버시</li>
+                        <li>AI 응답 검증</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>모니터링 대시보드</h3>
+                    <div class="grid-2">
+                        <div class="feature-box">
+                            <h4>📊 주요 지표</h4>
+                            <ul style="font-size: 0.85em;">
+                                <li>처리 건수</li>
+                                <li>성공률</li>
+                                <li>평균 시간</li>
+                                <li>AI 비용</li>
+                            </ul>
+                        </div>
+                        <div class="feature-box">
+                            <h4>🚨 알림</h4>
+                            <ul style="font-size: 0.85em;">
+                                <li>오류 발생</li>
+                                <li>임계값 초과</li>
+                                <li>시스템 다운</li>
+                                <li>보안 이벤트</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Day 10 -->
+            <section>
+                <section class="center">
+                    <div class="day-badge">Day 10</div>
+                    <h2>🏆 최종 프로젝트 & 수료</h2>
+                    <p>종합 무역 AI 플랫폼</p>
+                </section>
+
+                <section>
+                    <h3>최종 프로젝트 요구사항</h3>
+                    <div class="grid-2">
+                        <div class="feature-box">
+                            <h4>기능 (60점)</h4>
+                            <ul style="font-size: 0.8em;">
+                                <li>RAG 문서 검색</li>
+                                <li>자동 견적</li>
+                                <li>워크플로우</li>
+                                <li>AI 에이전트</li>
+                            </ul>
+                        </div>
+                        <div class="feature-box">
+                            <h4>운영 (40점)</h4>
+                            <ul style="font-size: 0.8em;">
+                                <li>보안</li>
+                                <li>배포</li>
+                                <li>모니터링</li>
+                                <li>문서화</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>9시간 타임라인</h3>
+                    <div class="timeline" style="display: block;">
+                        <div class="feature-box">09:00-10:30 기획 & 설계</div>
+                        <div class="feature-box">10:40-12:10 백엔드 개발 1</div>
+                        <div class="feature-box">13:00-14:30 백엔드 개발 2</div>
+                        <div class="feature-box">14:40-16:10 통합 & 테스트</div>
+                        <div class="feature-box">16:20-17:00 배포 & 문서화</div>
+                        <div class="feature-box">17:00-18:00 최종 발표</div>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>제출물</h3>
+                    <ul class="checklist">
+                        <li>전체 소스 코드</li>
+                        <li>Docker 이미지</li>
+                        <li>데이터베이스 (샘플 포함)</li>
+                        <li>API 문서</li>
+                        <li>사용자 가이드</li>
+                        <li>발표 자료</li>
+                        <li>데모 영상</li>
+                    </ul>
+                </section>
+            </section>
+
+            <!-- 학습 성과 -->
+            <section>
+                <section class="center">
+                    <h2>🎯 학습 성과</h2>
+                    <p>10일간의 여정</p>
+                </section>
+
+                <section>
+                    <h3>획득한 역량</h3>
+                    <div class="grid-2">
+                        <div class="feature-box">
+                            <h4>🛠️ 기술 역량</h4>
+                            <ul style="font-size: 0.85em;">
+                                <li>AI 도구 활용</li>
+                                <li>Python 프로그래밍</li>
+                                <li>API 통합</li>
+                                <li>시스템 설계</li>
+                                <li>배포 & 운영</li>
+                            </ul>
+                        </div>
+                        <div class="feature-box">
+                            <h4>💼 비즈니스 역량</h4>
+                            <ul style="font-size: 0.85em;">
+                                <li>업무 자동화</li>
+                                <li>생산성 향상</li>
+                                <li>비용 절감</li>
+                                <li>의사결정 지원</li>
+                                <li>혁신 리더십</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>성과 지표</h3>
+                    <div class="highlight-box">
+                        <h4>⏱️ 시간 절감</h4>
+                        <p>견적서 작성: 2시간 → 8분 (93% 절감)</p>
+                    </div>
+                    <div class="highlight-box">
+                        <h4>💰 비용 절감</h4>
+                        <p>월간 처리 비용: $5,000 → $50 (99% 절감)</p>
+                    </div>
+                    <div class="highlight-box">
+                        <h4>📈 생산성</h4>
+                        <p>일일 처리량: 10건 → 100건 (10배 증가)</p>
+                    </div>
+                </section>
+            </section>
+
+            <!-- 다음 단계 -->
+            <section>
+                <section class="center">
+                    <h2>🚀 다음 단계</h2>
+                </section>
+
+                <section>
+                    <h3>지속적 학습</h3>
+                    <ul>
+                        <li>📚 새로운 AI 모델 탐색</li>
+                        <li>👥 커뮤니티 참여</li>
+                        <li>🔄 프로젝트 확장</li>
+                        <li>📖 최신 트렌드 학습</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>실무 적용 로드맵</h3>
+                    <ol>
+                        <li><strong>1주차</strong>: 작은 자동화부터 시작</li>
+                        <li><strong>1개월</strong>: 주요 워크플로우 구축</li>
+                        <li><strong>3개월</strong>: 전사 확대</li>
+                        <li><strong>6개월</strong>: 완전 자동화</li>
+                    </ol>
+                </section>
+
+                <section>
+                    <h3>마지막 조언</h3>
+                    <div class="highlight-box">
+                        <ol>
+                            <li><strong>완벽보다 실행</strong> - 일단 만들고 개선</li>
+                            <li><strong>작게 시작</strong> - 한 번에 하나씩</li>
+                            <li><strong>계속 배우기</strong> - AI는 빠르게 진화</li>
+                            <li><strong>공유하기</strong> - 지식은 나눌수록 커짐</li>
+                            <li><strong>즐기기</strong> - AI는 도구, 재미있게!</li>
+                        </ol>
+                    </div>
+                </section>
+            </section>
+
+            <!-- 수료 -->
+            <section class="center">
+                <h1 class="emoji-large">🎓</h1>
+                <h2>축하합니다!</h2>
+                <p class="day-badge">생성형 AI & 프롬프트 엔지니어링 전문가</p>
+                <br>
+                <h3>이제 여러분은 AI를 활용한 무역 전문가입니다</h3>
+                <br>
+                <p>배운 것을 실무에 적용하고</p>
+                <p>계속 성장하시길 바랍니다</p>
+                <br>
+                <p style="font-size: 1.5em;">🎉 수고하셨습니다! 👏</p>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/notes/notes.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/highlight/highlight.min.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: true,
+            transition: 'slide',
+            backgroundTransition: 'fade',
+            plugins: [ RevealHighlight, RevealNotes ],
+            width: 1200,
+            height: 700,
+            margin: 0.1,
+            minScale: 0.2,
+            maxScale: 2.0
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>생성형 AI의 정의와 미래</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 네비게이션 -->
+    <nav class="slide-navigation">
+        <button class="nav-toggle" id="navToggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="nav-content" id="navContent">
+            <h3 class="nav-title">목차</h3>
+            <ul class="nav-list">
+                <li><a href="#section-1" class="nav-link">
+                    <span class="nav-number">01</span>
+                    <span class="nav-text">AI 정의와 미래</span>
+                </a></li>
+                <li><a href="#section-2" class="nav-link">
+                    <span class="nav-number">02</span>
+                    <span class="nav-text">생성형 AI의 모든 것</span>
+                </a></li>
+                <li><a href="#section-3" class="nav-link">
+                    <span class="nav-number">03</span>
+                    <span class="nav-text">LLM 작동 원리</span>
+                </a></li>
+                <li><a href="#section-4" class="nav-link">
+                    <span class="nav-number">04</span>
+                    <span class="nav-text">ChatGPT 가이드</span>
+                </a></li>
+                <li><a href="#section-5" class="nav-link">
+                    <span class="nav-number">05</span>
+                    <span class="nav-text">Claude 가이드</span>
+                </a></li>
+                <li><a href="#section-6" class="nav-link">
+                    <span class="nav-number">06</span>
+                    <span class="nav-text">Gemini 가이드</span>
+                </a></li>
+                <li><a href="#section-7" class="nav-link">
+                    <span class="nav-number">07</span>
+                    <span class="nav-text">기타 AI 도구</span>
+                </a></li>
+                <li><a href="#section-8" class="nav-link">
+                    <span class="nav-number">08</span>
+                    <span class="nav-text">이미지 생성 AI</span>
+                </a></li>
+                <li><a href="#section-9" class="nav-link">
+                    <span class="nav-number">09</span>
+                    <span class="nav-text">멀티미디어 AI</span>
+                </a></li>
+                <li><a href="#section-10" class="nav-link">
+                    <span class="nav-number">10</span>
+                    <span class="nav-text">문서 & 프레젠테이션</span>
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 슬라이드 1: 표지 -->
+    <div class="slide" id="section-1">
+        <div class="cover-layout">
+            <p class="subtitle">Next Generation Technology</p>
+            <h1>생성형 AI의 정의와 미래</h1>
+            <div class="line"></div>
+            <p>데이터 학습을 넘어 새로운 가치를 창조하는 인공지능의 진화</p>
+            <!-- <div style="margin-top: 50px; font-size: 16px; color: var(--text-dim);">신영희</div> -->
+        </div>
+        <div class="slide-footer">
+            <span>AI Technology Report 2024</span>
+            <span>01 / 06</span>
+        </div>
+    </div>
+
+    <!-- 슬라이드 2: 생성형 AI란 무엇인가? -->
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-brain"></i> 생성형 AI의 정의</h2>
+        <div class="content-grid">
+            <div>
+                <p><strong>생성형 AI(Generative AI)</strong>는 기존 데이터를 학습하여 그 데이터의 패턴과 구조를 이해하고, 이를 바탕으로 <strong>새로운 콘텐츠</strong>를 만들어내는 인공지능 기술입니다.</p>
+                <ul class="bullets" style="margin-top: 30px;">
+                    <li><i class="fa-solid fa-circle-check"></i> 단순히 분류하거나 예측하는 것을 넘어섬</li>
+                    <li><i class="fa-solid fa-circle-check"></i> 텍스트, 이미지, 오디오, 코드 등 생성</li>
+                    <li><i class="fa-solid fa-circle-check"></i> 인간의 창의적 작업 영역을 보조 및 확장</li>
+                </ul>
+            </div>
+            <div class="img-box">
+                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1000&auto=format&fit=crop" alt="AI 신경망 시각화">
+                <div class="overlay-text">복잡한 신경망을 통해 새로운 패턴을 생성하는 AI</div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>생성형 AI의 핵심 개념</span>
+            <span>02 / 06</span>
+        </div>
+    </div>
+
+    <!-- 슬라이드 3: 전통적 AI vs 생성형 AI -->
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-code-compare"></i> AI 기술의 패러다임 변화</h2>
+        <div class="content-area">
+            <table class="comp-table">
+                <thead>
+                    <tr>
+                        <th>구분</th>
+                        <th>전통적 AI (판별형/분석형)</th>
+                        <th>생성형 AI (Generative)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>핵심 목표</strong></td>
+                        <td>데이터 분류, 확률 예측, 패턴 인식</td>
+                        <td>새로운 데이터/콘텐츠 생성</td>
+                    </tr>
+                    <tr>
+                        <td><strong>주요 기능</strong></td>
+                        <td>"이 사진은 고양이인가요?"</td>
+                        <td>"고양이가 춤추는 그림을 그려줘"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>결과물 예시</strong></td>
+                        <td>스팸 필터링, 넷플릭스 추천, 주가 예측</td>
+                        <td>소설 집필, 이미지 생성, 작곡, 코딩</td>
+                    </tr>
+                    <tr>
+                        <td><strong>학습 모델</strong></td>
+                        <td>CNN, RNN, 머신러닝 알고리즘</td>
+                        <td>Transformer, Diffusion, GAN</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="slide-footer">
+            <span>판별형 AI와 생성형 AI의 비교</span>
+            <span>03 / 06</span>
+        </div>
+    </div>
+
+    <!-- 슬라이드 4: 생성형 AI의 4대 영역 -->
+    <div class="slide slide4">
+        <h2 class="slide-title"><i class="fa-solid fa-layer-group"></i> 주요 활용 분야</h2>
+        <div class="icon-grid">
+            <div class="icon-card">
+                <i class="fa-solid fa-file-lines"></i>
+                <h3>텍스트 생성</h3>
+                <p>보고서 요약, 이메일 작성, 창의적 글쓰기 및 번역</p>
+                <div style="font-size: 12px; color: var(--accent); margin-top: 10px;">ChatGPT, Claude, Gemini</div>
+            </div>
+            <div class="icon-card">
+                <i class="fa-solid fa-image"></i>
+                <h3>이미지 및 디자인</h3>
+                <p>고품질 예술 작품, 로고 디자인, 사진 편집 및 생성</p>
+                <div style="font-size: 12px; color: var(--accent); margin-top: 10px;">Midjourney, DALL-E 3</div>
+            </div>
+            <div class="icon-card">
+                <i class="fa-solid fa-terminal"></i>
+                <h3>코드 생성</h3>
+                <p>프로그래밍 언어 작성, 디버깅 및 알고리즘 최적화</p>
+                <div style="font-size: 12px; color: var(--accent); margin-top: 10px;">GitHub Copilot, Cursor</div>
+            </div>
+            <div class="icon-card">
+                <i class="fa-solid fa-music"></i>
+                <h3>오디오 및 비디오</h3>
+                <p>배경 음악 작곡, TTS(음성 합성), 영상 제작 및 편집</p>
+                <div style="font-size: 12px; color: var(--accent); margin-top: 10px;">Suno, Sora, ElevenLabs</div>
+            </div>
+            <div class="icon-card">
+                <i class="fa-solid fa-flask"></i>
+                <h3>과학적 발견</h3>
+                <p>신약 후보 물질 구조 설계, 단백질 구조 예측</p>
+                <div style="font-size: 12px; color: var(--accent); margin-top: 10px;">AlphaFold, BioGPT</div>
+            </div>
+            <div class="icon-card">
+                <i class="fa-solid fa-user-tie"></i>
+                <h3>개인화 서비스</h3>
+                <p>개인 맞춤형 교육 콘텐츠 및 1:1 상담 비서</p>
+                <div style="font-size: 12px; color: var(--accent); margin-top: 10px;">AI Tutoring, Chatbots</div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>생성형 AI의 다양한 모달리티</span>
+            <span>04 / 06</span>
+        </div>
+    </div>
+
+    <!-- 슬라이드 5: 기대 효과 및 산업 변화 -->
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-chart-line"></i> 비즈니스 임팩트</h2>
+        <div class="content-grid">
+            <div class="img-box">
+                <img src="img/1Gemini_Generated_Image_mvqfq5mvqfq5mvqf.png" alt="데이터 차트 분석">
+                <div class="overlay-text">생산성 향상을 통한 경제적 가치 창출</div>
+            </div>
+            <div>
+                <ul class="bullets">
+                    <li>
+                        <i class="fa-solid fa-bolt"></i>
+                        <div>
+                            <strong>업무 효율성 극대화</strong>
+                            <p style="font-size: 16px;">단순 반복적 초안 작성 업무의 70% 이상 자동화</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <div>
+                            <strong>창의성의 대중화</strong>
+                            <p style="font-size: 16px;">전문 기술 없이도 고퀄리티 콘텐츠 제작 가능</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-sack-dollar"></i>
+                        <div>
+                            <strong>비용 절감</strong>
+                            <p style="font-size: 16px;">콘텐츠 제작 및 R&D 프로세스의 시간/비용 획기적 단축</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>기업과 개인의 경쟁력 변화</span>
+            <span>05 / 06</span>
+        </div>
+    </div>
+
+    <!-- 슬라이드 6: 결론 및 향후 과제 -->
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-shield-halved"></i> 지속 가능한 성장을 위한 과제</h2>
+        <div class="content-area" style="text-align: center; margin-top: 20px;">
+            <p style="color: var(--text-main); font-size: 24px; margin-bottom: 40px;">"AI는 도구일 뿐, 책임 있는 활용이 미래를 결정합니다."</p>
+            <div class="icon-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="icon-card" style="background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.2);">
+                    <i class="fa-solid fa-triangle-exclamation" style="color: #ef4444;"></i>
+                    <h3>할루시네이션</h3>
+                    <p>사실과 다른 정보를 진짜처럼 말하는 현상 검증 필요</p>
+                </div>
+                <div class="icon-card" style="background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.2);">
+                    <i class="fa-solid fa-copyright" style="color: #f59e0b;"></i>
+                    <h3>저작권 및 윤리</h3>
+                    <p>학습 데이터의 권리 관계 및 생성물 저작권 논의</p>
+                </div>
+                <div class="icon-card" style="background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.2);">
+                    <i class="fa-solid fa-users" style="color: #10b981;"></i>
+                    <h3>인간과의 협업</h3>
+                    <p>AI와 인간이 공존하는 'Co-pilot' 생태계 구축</p>
+                </div>
+            </div>
+            <p style="margin-top: 50px; font-weight: 700; color: var(--accent);">Thank You for Listening</p>
+        </div>
+        <div class="slide-footer">
+            <span>결론</span>
+            <span>06 / 06</span>
+        </div>
+    </div>
+
+    <div class="slide" id="section-2">
+        <div class="cover-layout">
+            <p class="subtitle">GenAI: Definition, Evolution, and Mechanism</p>
+            <h1>생성형 AI의 모든 것</h1>
+            <div class="line"></div>
+            <p>기술의 정의부터 발전 역사, 그리고 거대 언어 모델의 원리까지</p>
+            <div style="margin-top: 60px; font-size: 18px; color: var(--text-dim);">2024 AI 마스터 클래스</div>
+        </div>
+        <div class="slide-footer">
+            <span>Presentation Deck</span>
+            <span>01 / 07</span>
+        </div>
+    </div>
+
+    <!-- Slide 2: Definition -->
+    <div class="slide">
+        <h2 class="slide-title">1. 생성형 AI의 정의</h2>
+        <div class="grid-2">
+            <div>
+                <p><strong>생성형 AI(Generative AI)</strong>는 기존 데이터를 학습하여 그 데이터의 패턴을 이해하고, 이를 바탕으로 텍스트, 이미지, 오디오 등 <strong>새로운 콘텐츠를 창조</strong>하는 기술입니다.</p>
+                <ul class="bullets" style="margin-top: 40px;">
+                    <li><i class="fa-solid fa-wand-magic-sparkles"></i> <strong>분석을 넘어 창조로:</strong> 단순히 데이터를 분류하던 과거 AI에서 진화</li>
+                    <li><i class="fa-solid fa-brain"></i> <strong>추론과 창의성:</strong> 문맥을 이해하고 독창적인 결과물 도출</li>
+                    <li><i class="fa-solid fa-users-gear"></i> <strong>도구로서의 동반자:</strong> 인간의 생산성을 극대화하는 Co-pilot 역할</li>
+                </ul>
+            </div>
+            <div class="img-box">
+                
+                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1000&auto=format&fit=crop" alt="생성형 AI 정의 시각화">
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>생성형 AI의 핵심 정의</span>
+            <span>02 / 07</span>
+        </div>
+    </div>
+
+    <!-- Slide 3: Timeline 1 -->
+    <div class="slide">
+        <h2 class="slide-title">2. AI 발전 타임라인 (1950-2016)</h2>
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>1950</h3>
+                    <p>앨런 튜링<br><strong>튜링 테스트</strong> 제안</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>1997</h3>
+                    <p>IBM 딥 블루<br>체스 챔피언 승리</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>2012</h3>
+                    <p>AlexNet 등장<br><strong>딥러닝</strong> 혁명</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>2016</h3>
+                    <p>구글 알파고<br>바둑 대결 승리</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>초기 AI에서 딥러닝까지</span>
+            <span>03 / 07</span>
+        </div>
+    </div>
+
+    <!-- Slide 4: Timeline 2 -->
+    <div class="slide">
+        <h2 class="slide-title">생성형 AI의 가속화 (2017-현재)</h2>
+        <div class="timeline-container">
+            <div class="timeline-line" style="background: var(--primary);"></div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>2017</h3>
+                    <p><strong>Transformer</strong><br>논문 발표 (현대 LLM의 시초)</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>2020</h3>
+                    <p><strong>GPT-3</strong> 출시<br>모델 규모의 중요성 입증</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>2022</h3>
+                    <p><strong>ChatGPT</strong> 공개<br>AI 대중화 시대 개막</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>2024</h3>
+                    <p><strong>멀티모달 AI</strong><br>글, 그림, 영상의 통합</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>트랜스포머 이후의 급격한 진화</span>
+            <span>04 / 07</span>
+        </div>
+    </div>
+
+    <!-- Slide 5: LLM Mechanism 1 -->
+    <div class="slide">
+        <h2 class="slide-title">3. LLM 작동 원리: Transformer</h2>
+        <div class="grid-2">
+            <div class="img-box">
+                
+                <img src="img/2Gemini_Generated_Image_5gzcw85gzcw85gzc.png" alt="트랜스포머 원리 시각화">
+            </div>
+            <div>
+                <h3>어텐션(Attention) 메커니즘</h3>
+                <p>트랜스포머의 핵심 기술은 문장 내 단어들 사이의 <strong>관계와 중요도</strong>를 파악하는 것입니다.</p>
+                <ul class="bullets" style="margin-top: 30px;">
+                    <li><i class="fa-solid fa-microchip"></i> <strong>병렬 처리:</strong> 데이터를 순차적이 아닌 동시에 처리하여 속도 향상</li>
+                    <li><i class="fa-solid fa-link"></i> <strong>장거리 문맥 파악:</strong> 문장 끝의 단어가 처음 단어와 갖는 관계 이해</li>
+                    <li><i class="fa-solid fa-calculator"></i> <strong>확률적 예측:</strong> 다음에 올 가장 자연스러운 단어를 확률로 계산</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>트랜스포머 아키텍처의 이해</span>
+            <span>05 / 07</span>
+        </div>
+    </div>
+
+    <!-- Slide 6: LLM Mechanism 2 -->
+    <div class="slide">
+        <h2 class="slide-title">LLM 학습의 3단계</h2>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 20px;">
+            <div class="info-card">
+                <i class="fa-solid fa-database"></i>
+                <h3>Step 1: 사전 학습<br>(Pre-training)</h3>
+                <p>인터넷의 방대한 데이터를 통해 언어의 기초와 지식을 습득합니다.</p>
+            </div>
+            <div class="info-card" style="border-top: 4px solid var(--primary);">
+                <i class="fa-solid fa-sliders"></i>
+                <h3>Step 2: 미세 조정<br>(Fine-tuning)</h3>
+                <p>특정 작업(번역, 요약 등)을 더 정확하게 수행하도록 재학습합니다.</p>
+            </div>
+            <div class="info-card">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <h3>Step 3: 정렬<br>(Alignment)</h3>
+                <p>RLHF를 통해 인간에게 유익하고 안전한 답변을 하도록 유도합니다.</p>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>데이터에서 지능으로 변하는 과정</span>
+            <span>06 / 07</span>
+        </div>
+    </div>
+
+    <!-- Slide 7: Economic Value -->
+    <div class="slide">
+        <h2 class="slide-title">4. 생성형 AI의 가치와 영향</h2>
+        <div class="grid-2">
+            <div>
+                <ul class="bullets">
+                    <li>
+                        <i class="fa-solid fa-bolt"></i>
+                        <div>
+                            <strong>생산성 혁신</strong>
+                            <p style="font-size: 16px;">단순 반복 업무의 자동화로 창의적 업무에 집중</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-chart-line"></i>
+                        <div>
+                            <strong>경제적 가치 창출</strong>
+                            <p style="font-size: 16px;">2030년까지 전 세계 GDP 7% 이상 기여 전망</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <div>
+                            <strong>윤리적 책임</strong>
+                            <p style="font-size: 16px;">할루시네이션(환각) 및 저작권 문제 해결이 필수 과제</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="img-box">
+                
+                <img src="img/2Gemini_Generated_Image_7l36em7l36em7l36.png" alt="경제적 가치 시각화">
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>미래 산업의 게임 체인저</span>
+            <span>07 / 07</span>
+        </div>
+    </div>
+
+    <div class="slide" id="section-3">
+        <div class="cover-layout" style="height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+            <p style="letter-spacing: 5px; color: var(--accent);">MECHANISMS OF LLM</p>
+            <h1 style="font-size: 64px; background: linear-gradient(to right, var(--primary), var(--secondary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px;">단어 예측에서 지능까지</h1>
+            <div style="width: 80px; height: 4px; background: var(--primary); margin: 30px 0;"></div>
+            <p>생성형 AI의 4대 핵심 원리 및 대화형 실습</p>
+        </div>
+        <div class="slide-footer">
+            <span>AI Deep Dive Series</span>
+            <span>01 / 07</span>
+        </div>
+    </div>
+
+    <!-- 슬라이드 2: 다음 단어 예측 -->
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-wand-sparkles"></i> 1. 다음 단어 예측 (Next Word Prediction)</h2>
+        <div class="grid-2">
+            <div>
+                <p>LLM의 본질은 거대한 **'자동 완성 기계'**입니다. 이전에 나온 단어들의 문맥을 이해하고, 다음에 올 가장 적절한 단어를 통계적으로 추론합니다.</p>
+                <div class="prediction-box">
+                    "인공지능은 우리의 삶을 <span style="color:var(--accent); font-weight:700;">혁신적으로</span><span class="cursor"></span>"
+                </div>
+                <p style="margin-top: 20px; font-size: 16px;">AI는 '혁신적으로', '편리하게', '바꿀' 등의 후보 중 문맥상 가장 높은 점수의 단어를 선택합니다.</p>
+            </div>
+            <div style="background: var(--card-bg); border-radius: 20px; padding: 30px; text-align: center;">
+                <p style="font-size: 40px; color: var(--accent);"><i class="fa-solid fa-brain"></i></p>
+                <p style="font-size: 14px; margin-top: 15px;">수조 개의 문장을 학습하여 문장의 '흐름'을 파악합니다.</p>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>생성형 AI의 기본 작동 방식</span>
+            <span>02 / 07</span>
+        </div>
+    </div>
+
+    <!-- 슬라이드 3: 확률 분포 예시 -->
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-chart-bar"></i> 2. 확률 분포 (Probability Distribution)</h2>
+        <div class="content-area">
+            <p>AI는 단 한 개의 정답을 고르는 것이 아니라, 모든 가능성에 대한 **확률 점수**를 매깁니다. 이 점수 판을 '확률 분포'라고 합니다.</p>
+            <div class="chart-container">
+                <p style="margin-bottom: 20px; color: #fff;">문장: "오늘 점심은 맛있는 ____ 를 먹었다."</p>
+                <div class="bar-row">
+                    <div class="label">비빔밥</div>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 65%;"></div></div>
+                    <div class="percentage">65%</div>
+                </div>
+                <div class="bar-row">
+                    <div class="label">파스타</div>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 20%; background: var(--secondary);"></div></div>
+                    <div class="percentage">20%</div>
+                </div>
+                <div class="bar-row">
+                    <div class="label">샌드위치</div>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 13%;"></div></div>
+                    <div class="percentage">13%</div>
+                </div>
+            </div>
+            <p style="margin-top: 30px; font-size: 18px;">**Temperature(온도)** 설정을 통해 가장 높은 확률(65%)만 고를지, 아니면 낮은 확률도 섞어 창의적인 답변을 할지 결정합니다.</p>
+        </div>
+        <div class="slide-footer">
+            <span>확률 기반의 의사결정 프로세스</span>
+            <span>03 / 07</span>
+        </div>
+    </div>
+
+    <!-- 슬라이드 4: 토큰의 개념 -->
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-puzzle-piece"></i> 3. 토큰의 개념 (Tokenization)</h2>
+        <div class="grid-2">
+            <div>
+                <p>AI는 텍스트를 글자 그대로 읽지 못합니다. 텍스트를 의미 있는 최소 단위인 **'토큰(Token)'**으로 쪼개어 숫자로 변환한 뒤 처리합니다.</p>
+                <div class="token-wrap">
+                    <div class="token" style="background: rgba(99, 102, 241, 0.4);">인공</div>
+                    <div class="token" style="background: rgba(168, 85, 247, 0.4);">지능</div>
+                    <div class="token">은</div>
+                    <div class="token" style="background: rgba(45, 212, 191, 0.4);">학습</div>
+                    <div class="token">한다</div>
+                </div>
+                <ul style="margin-top: 30px; font-size: 18px; color: var(--text-dim);">
+                    <li>영어는 보통 단어 단위, 한국어는 형태소/음절 단위</li>
+                    <li>1,000 토큰은 약 영단어 750개 분량</li>
+                    <li>토큰이 효율적일수록 더 많은 정보를 한 번에 처리 가능</li>
+                </ul>
+            </div>
+            <div style="background: var(--card-bg); border-radius: 20px; padding: 30px; text-align: center;">
+                <p style="font-size: 40px; color: var(--secondary);"><i class="fa-solid fa-cubes"></i></p>
+                <p style="font-size: 14px; margin-top: 15px;">텍스트 ➔ 토큰 ➔ 벡터(숫자 리스트) ➔ 모델 연산</p>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>데이터 처리의 최소 단위, 토큰</span>
+            <span>04 / 07</span>
+        </div>
+    </div>
+
+    <!-- 슬라이드 5: 실습 1: 온도와 확률 변화 -->
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-flask"></i> 실습 1: 온도(Temperature)에 따른 확률 변화</h2>
+        <div class="grid-2">
+            <div>
+                <p>온도 슬라이더를 조절해 보세요. 온도가 낮을수록 가장 확률이 높은 단어에 집중하고, 온도가 높을수록 다양한 단어의 확률이 비슷해집니다(창의적).</p>
+                <div class="slider-wrap">
+                    <label>Temperature: <span id="temp-val" style="color:var(--accent); font-weight: 700;">0.7</span></label>
+                    <input type="range" id="temp-slider" min="0" max="2" step="0.1" value="0.7">
+                </div>
+                <div class="prediction-box" id="sim-sentence" style="font-size: 18px;">
+                    "오늘 날씨가 정말 ___"
+                </div>
+            </div>
+            <div class="chart-container" id="prob-chart">
+                <div class="bar-row">
+                    <div class="label">좋아요</div>
+                    <div class="bar-bg"><div class="bar-fill" id="bar-1" style="width: 70%;"></div></div>
+                    <div class="percentage" id="perc-1">70%</div>
+                </div>
+                <div class="bar-row">
+                    <div class="label">흐려요</div>
+                    <div class="bar-bg"><div class="bar-fill" id="bar-2" style="width: 20%;"></div></div>
+                    <div class="percentage" id="perc-2">20%</div>
+                </div>
+                <div class="bar-row">
+                    <div class="label">이상해요</div>
+                    <div class="bar-bg"><div class="bar-fill" id="bar-3" style="width: 10%;"></div></div>
+                    <div class="percentage" id="perc-3">10%</div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>조절 가능한 매개변수 실습</span>
+            <span>05 / 07</span>
+        </div>
+    </div>
+
+    <!-- 슬라이드 6: 실습 2: 실시간 토큰화 체험 -->
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-scissors"></i> 실습 2: 나만의 문장 토큰화하기</h2>
+        <div class="content-area" style="justify-content: flex-start;">
+            <p>아래 박스에 문장을 입력하면 AI가 어떻게 단어를 쪼개는지 시뮬레이션해 줍니다.</p>
+            <textarea id="token-input" class="lab-input" rows="3" placeholder="여기에 문장을 입력해 보세요 (예: 안녕하세요 반갑습니다)"></textarea>
+            <div id="token-display" class="token-wrap">
+                <!-- 실시간 토큰이 여기에 표시됨 -->
+            </div>
+            <p style="margin-top: 20px; font-size: 16px; color: var(--text-dim);">*실제 AI 모델(GPT 등)은 더 복잡한 알고리즘(BPE 등)을 사용하지만, 여기서는 이해를 돕기 위해 공백과 형태소 단위로 시뮬레이션합니다.</p>
+        </div>
+        <div class="slide-footer">
+            <span>데이터 텍스트 분할 체험</span>
+            <span>06 / 07</span>
+        </div>
+    </div>
+
+    <!-- 슬라이드 7: AI 모델 비교표 -->
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-scale-balanced"></i> 4. 주요 AI 모델 비교</h2>
+        <div class="content-area">
+            <table class="comp-table">
+                <thead>
+                    <tr>
+                        <th>모델명</th>
+                        <th>제조사</th>
+                        <th>강점 (Key Features)</th>
+                        <th>적합한 용도</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="model-name">GPT-4o</td>
+                        <td>OpenAI</td>
+                        <td>멀티모달 성능, 압도적인 범용성</td>
+                        <td>복합적인 문제 해결, 코딩, 범용 업무</td>
+                    </tr>
+                    <tr>
+                        <td class="model-name">Claude 3.5</td>
+                        <td>Anthropic</td>
+                        <td>인간다운 문체, 뛰어난 추론 및 요약</td>
+                        <td>창의적 글쓰기, 정교한 논리 분석</td>
+                    </tr>
+                    <tr>
+                        <td class="model-name">Gemini 1.5</td>
+                        <td>Google</td>
+                        <td>초대용량 컨텍스트 윈도우 (최대 200만)</td>
+                        <td>방대한 문서 분석, 긴 영상 이해</td>
+                    </tr>
+                    <tr>
+                        <td class="model-name">Llama 3</td>
+                        <td>Meta</td>
+                        <td>오픈 소스, 높은 성능 대비 가벼운 모델</td>
+                        <td>자체 서버 구축, 연구 및 온디바이스 AI</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 30px; font-size: 16px; text-align: center;">※ 각 모델은 업데이트 주기에 따라 성능 수치가 변동될 수 있습니다.</p>
+        </div>
+        <div class="slide-footer">
+            <span>글로벌 AI 모델 트렌드 비교</span>
+            <span>07 / 07</span>
+        </div>
+    </div>
+
+    <div class="slide" id="section-4">
+        <div class="cover-layout">
+            <p class="subtitle">Next Generation Productivity</p>
+            <h1>ChatGPT 마스터 가이드</h1>
+            <div style="width: 100px; height: 5px; background: var(--primary); margin: 30px 0;"></div>
+            <p>인터페이스 활용부터 고품질 프롬프트 작성 기술까지</p>
+        </div>
+        <div class="slide-footer">
+            <span>ChatGPT 마스터 클래스</span>
+            <span>01 / 07</span>
+        </div>
+    </div>
+
+    <!-- Slide 2: What is ChatGPT -->
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-robot"></i> 1. ChatGPT란 무엇인가?</h2>
+        <div class="grid-2">
+            <div>
+                <p><strong>ChatGPT</strong>는 OpenAI가 개발한 거대 언어 모델(LLM) 기반의 대화형 인공지능입니다.</p>
+                <ul class="bullets" style="margin-top: 30px;">
+                    <li><i class="fa-solid fa-comments"></i> <strong>인간다운 대화:</strong> 단순 검색을 넘어 맥락을 파악</li>
+                    <li><i class="fa-solid fa-pen-nib"></i> <strong>지식 창조:</strong> 요약, 번역, 글쓰기 등 창의적 작업</li>
+                    <li><i class="fa-solid fa-code"></i> <strong>기술 지원:</strong> 복잡한 프로그래밍 및 디버깅 수행</li>
+                </ul>
+            </div>
+            <div style="text-align: center;">
+                <img src="img/ChatGPT-Logo.svg.png" style="width: 400px; height: 400px; border-radius: 50%; object-fit:contain; border: 5px solid var(--primary);filter: invert();">
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>대화형 AI의 선두주자</span>
+            <span>02 / 07</span>
+        </div>
+    </div>
+
+    <!-- Slide 3: Interface Walkthrough -->
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-display"></i> 2. 인터페이스 핵심 가이드</h2>
+        <div class="grid-2">
+            <div class="ui-mockup">
+                <div style="display:flex; gap:10px; margin-bottom:20px;">
+                    <div style="width:12px; height:12px; border-radius:50%; background:#ff5f56;"></div>
+                    <div style="width:12px; height:12px; border-radius:50%; background:#ffbd2e;"></div>
+                    <div style="width:12px; height:12px; border-radius:50%; background:#27c93f;"></div>
+                </div>
+                <div class="ui-line" style="width: 80%;"></div>
+                <div class="ui-line" style="width: 60%;"></div>
+                <div class="ui-line" style="width: 90%;"></div>
+                <div class="ui-input">
+                    <i class="fa-solid fa-paper-plane" style="margin-right: 10px; color: var(--primary);"></i>
+                    프롬프트를 입력해 보세요...
+                </div>
+            </div>
+            <div>
+                <ul class="bullets">
+                    <li><i class="fa-solid fa-sidebar"></i> <strong>사이드바:</strong> 과거 대화 내역 및 새 채팅</li>
+                    <li><i class="fa-solid fa-sliders"></i> <strong>모델 선택:</strong> GPT-4o, GPT-4 등 선택 가능</li>
+                    <li><i class="fa-solid fa-paperclip"></i> <strong>첨부 기능:</strong> 이미지 업로드 및 파일 분석</li>
+                    <li><i class="fa-solid fa-user-circle"></i> <strong>설정:</strong> 맞춤형 지침(Custom Instructions) 활용</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>주요 기능 한눈에 보기</span>
+            <span>03 / 07</span>
+        </div>
+    </div>
+
+    <!-- Slide 4: Good vs Bad Prompts -->
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-scale-balanced"></i> 3. 좋은 질문 vs 나쁜 질문</h2>
+        <div class="content-area">
+            <table class="comp-table">
+                <thead>
+                    <tr>
+                        <th style="width: 15%;">항목</th>
+                        <th style="width: 42.5%;">나쁜 질문 (Bad)</th>
+                        <th style="width: 42.5%;">좋은 질문 (Good)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>구체성</strong></td>
+                        <td class="bad">"마케팅에 대해 알려줘"</td>
+                        <td class="good">"스타트업을 위한 인스타그램 전략 3가지를 알려줘"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>역할 부여</strong></td>
+                        <td class="bad">(역할 없음)</td>
+                        <td class="good">"너는 10년 차 전문 카피라이터야..."</td>
+                    </tr>
+                    <tr>
+                        <td><strong>형식 지정</strong></td>
+                        <td class="bad">"요약해"</td>
+                        <td class="good">"회의 내용을 불렛포인트 형식으로 표로 정리해줘"</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 30px; text-align: center;">구체적이고 명확할수록 답변의 퀄리티가 비약적으로 상승합니다.</p>
+        </div>
+        <div class="slide-footer">
+            <span>프롬프트 엔지니어링의 첫걸음</span>
+            <span>04 / 07</span>
+        </div>
+    </div>
+
+    <!-- Slide 5: 4 Elements of Prompt -->
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-puzzle-piece"></i> 4. 효과적인 프롬프트 구성 4요소</h2>
+        <div class="grid-2">
+            <div>
+                <ul class="bullets">
+                    <li><i class="fa-solid fa-bullseye"></i> <strong>지시문 (Instruction):</strong> 무엇을 할지 명확히</li>
+                    <li><i class="fa-solid fa-user-tie"></i> <strong>문맥 (Context):</strong> 상황과 배경, 역할 부여</li>
+                    <li><i class="fa-solid fa-database"></i> <strong>입력 데이터 (Input):</strong> 분석할 대상 데이터</li>
+                    <li><i class="fa-solid fa-file-export"></i> <strong>출력 형식 (Output):</strong> 원하는 형태 지정</li>
+                </ul>
+            </div>
+            <div style="background: var(--card-bg); padding: 30px; border-radius: 20px;">
+                <p style="color: #fff; margin-bottom: 10px;"><strong>작성 예시:</strong></p>
+                <p style="font-size: 16px; font-family: monospace; color: var(--accent);">
+                    "[문맥] 너는 전문 요리 블로거야.<br>
+                    [지시] 다음 요리법을 수정해줘.<br>
+                    [입력] 김치찌개 레시피: ...<br>
+                    [출력] 10대들이 좋아할 만한 말투로 표를 써서 설명해줘."
+                </p>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>성공적인 명령어를 만드는 공식</span>
+            <span>05 / 07</span>
+        </div>
+    </div>
+
+    <!-- Slide 6: Practical Lab: Trade Job Strategy -->
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-ship"></i> 5. 실습 1: 무역 직무 맞춤형 전략</h2>
+        <div class="grid-2">
+            <div style="background: var(--card-bg); padding: 25px; border-radius: 20px; border: 1px solid var(--primary);">
+                <p style="color: var(--accent); font-weight: 700; margin-bottom: 10px;"><i class="fa-solid fa-terminal"></i> 직무 분석 프롬프트</p>
+                <p style="font-size: 14px; font-family: monospace; line-height: 1.4; color: #fff;">
+                    "너는 글로벌 무역 전문 커리어 코치야. [해외영업] 직무에서 기업들이 선호하는 핵심 역량 5가지를 뽑고, 이를 반영한 가상의 인재상을 설명해줘.<br><br>
+                    위 결과 중 '협상력'을 강조해서 자소서 초안을 작성해줘. 나의 경험은 [수출입 통관 인턴 2개월]이야."
+                </p>
+            </div>
+            <div>
+                <h3>💡 고도화 전략</h3>
+                <ul class="bullets" style="margin-top: 20px;">
+                    <li><i class="fa-solid fa-check"></i> <strong>직무 분석 우선:</strong> 무작정 쓰기보다 직무 분석을 먼저 요청하세요.</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>전문 용어:</strong> 인코텀즈, LC 등 용어 포함을 지시하세요.</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>수치화:</strong> 구체적 실적 숫자를 입력하세요.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>기업이 원하는 무역 인재상 도출하기</span>
+            <span>06 / 07</span>
+        </div>
+    </div>
+
+    <!-- Slide 7: Practical Lab: Email Assistant -->
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-envelope"></i> 6. 실습 2: 비즈니스 이메일 도우미</h2>
+        <div class="grid-2">
+            <div style="background: var(--card-bg); padding: 25px; border-radius: 20px; border: 1px solid var(--primary);">
+                <p style="color: var(--accent); font-weight: 700; margin-bottom: 10px;"><i class="fa-solid fa-terminal"></i> 일정 변경 요청 프롬프트</p>
+                <p style="font-size: 14px; font-family: monospace; line-height: 1.4; color: #fff;">
+                    "비즈니스 이메일을 작성해줘.<br>
+                    - 수신자: 거래처 담당자 (김과장님)<br>
+                    - 목적: 납품 일정 변경 요청<br>
+                    - 원래 일정: 1월 15일(월)<br>
+                    - 변경 요청: 1월 19일(금)<br>
+                    - 이유: 내부 품질 검사 일정 조정<br>
+                    - 조건: 정중한 톤, 사과와 양해 포함"
+                </p>
+            </div>
+            <div>
+                <h3>💡 활용 팁</h3>
+                <ul class="bullets" style="margin-top: 20px;">
+                    <li><i class="fa-solid fa-rotate"></i> <strong>톤 조절:</strong> "좀 더 친근하게" 또는 "더 간결하게"라고 후속 명령을 내려보세요.</li>
+                    <li><i class="fa-solid fa-globe"></i> <strong>글로벌 대응:</strong> "위 내용을 영어(또는 일본어)로 번역해줘"라고 하면 비즈니스 메일 작성이 끝납니다.</li>
+                    <li><i class="fa-solid fa-clock"></i> <strong>시간 절약:</strong> 단순 반복적인 메일 작성을 AI에게 맡기고 검토에 집중하세요.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>거래처와의 원활한 소통을 위한 AI 활용</span>
+            <span>07 / 07</span>
+        </div>
+    </div>
+
+    <div class="slide" id="section-5">
+        <div class="cover-layout">
+            <p class="subtitle">Deep Analysis & Human-like Writing</p>
+            <h1>Claude 마스터 가이드</h1>
+            <div style="width: 100px; height: 5px; background: var(--primary); margin: 30px 0;"></div>
+            <p>긴 문서 분석의 강자, Claude를 활용한 스마트 워크플로우</p>
+        </div>
+        <div class="slide-footer">
+            <span>Claude AI 교육 세션</span>
+            <span>01 / 05</span>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-brain"></i> 1. 왜 Claude인가?</h2>
+        <div class="grid-2">
+            <div>
+                <p>Claude는 Anthropic이 개발한 헌법적 AI(Constitutional AI)로, <strong>안전성</strong>과 <strong>긴 문맥 처리</strong>에 특화되어 있습니다.</p>
+                <ul class="bullets" style="margin-top: 30px;">
+                    <li><i class="fa-solid fa-file-lines"></i> <strong>대용량 컨텍스트:</strong> 수백 페이지의 문서도 한 번에 분석</li>
+                    <li><i class="fa-solid fa-feather"></i> <strong>자연스러운 문체:</strong> 기계적이지 않은 서술형 답변에 강점</li>
+                    <li><i class="fa-solid fa-shield-halved"></i> <strong>높은 신뢰도:</strong> 할루시네이션(환각) 억제 및 윤리적 가이드 준수</li>
+                </ul>
+            </div>
+            <div style="text-align: center;">
+                <div style="width: 350px; height: 350px; background: linear-gradient(135deg, #d97757, #7c3aed); border-radius: 30px; display: flex; align-items: center; justify-content: center; margin: auto;">
+                    <i class="fa-solid fa-bolt-lightning" style="font-size: 150px; color: white;"></i>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Anthropic Claude 모델의 특징</span>
+            <span>02 / 05</span>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-magnifying-glass-chart"></i> 2. 실습 1: 긴 보고서 요약하기</h2>
+        <div class="grid-2">
+            <div class="lab-box">
+                <p style="color: var(--accent); font-weight: 700;"><i class="fa-solid fa-terminal"></i> 실습 프롬프트</p>
+                <div class="prompt-text">
+                    "다음 글을 읽고:<br>
+                    1. 3줄 요약<br>
+                    2. 핵심 키워드 5개<br>
+                    3. 글의 논조 (긍정/부정/중립)<br>
+                    4. 더 알아보면 좋을 주제 2개를 정리해줘.<br><br>
+                    [여기에 긴 텍스트 붙여넣기]"
+                </div>
+                <p style="font-size: 15px; margin-top: 15px;"><i class="fa-solid fa-circle-info"></i> Tip: PDF나 텍스트 파일을 직접 업로드해도 좋습니다.</p>
+            </div>
+            <div>
+                <h3>💡 Claude의 진가</h3>
+                <ul class="bullets" style="margin-top: 20px; font-size: 18px;">
+                    <li><i class="fa-solid fa-check"></i> <strong>구조적 정리:</strong> 정보를 단순히 나열하지 않고 체계화합니다.</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>정확한 참조:</strong> "7장의 내용을 요약해줘"와 같은 특정 구간 추출에 탁월합니다.</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>비판적 사고:</strong> 반대 입장의 논점을 찾아달라는 요청도 잘 수행합니다.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>대량의 정보를 빠르게 내 것으로 만들기</span>
+            <span>03 / 05</span>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-lightbulb"></i> 3. 실습 2: 복잡한 개념 설명</h2>
+        <div class="grid-2">
+            <div class="lab-box">
+                <p style="color: var(--accent); font-weight: 700;"><i class="fa-solid fa-terminal"></i> 대상별 맞춤 설명 프롬프트</p>
+                <div class="prompt-text">
+                    <strong>옵션 A (비유 활용):</strong><br>
+                    "블록체인을 일상생활의 비유를 들어 설명해줘"<br><br>
+                    <strong>옵션 B (단계적 설명):</strong><br>
+                    "머신러닝의 원리를 5단계로 나눠줘. 각 단계는 한 문장 요약 + 상세 설명으로 구성해줘."
+                </div>
+            </div>
+            <div>
+                <h3>💡 활용 가이드</h3>
+                <ul class="bullets" style="margin-top: 20px; font-size: 18px;">
+                    <li><i class="fa-solid fa-graduation-cap"></i> <strong>교육 자료 제작:</strong> 난이도 조절이 매우 정교합니다.</li>
+                    <li><i class="fa-solid fa-handshake"></i> <strong>고객 대응:</strong> 전문 기술을 비전문가에게 설명할 때 유용합니다.</li>
+                    <li><i class="fa-solid fa-diagram-project"></i> <strong>논리적 추론:</strong> 복잡한 인과관계를 풀어서 설명하는 데 최적화되어 있습니다.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>어려운 지식을 쉬운 언어로 변환하기</span>
+            <span>04 / 05</span>
+        </div>
+    </div>
+
+    <div class="slide" id="section-6">
+        <div class="cover-layout">
+            <div class="version-badge">Advanced (Ultra 1.0/1.5)</div>
+            <h1>Gemini 마스터 가이드</h1>
+            <p style="font-size: 24px;">Google AI와 함께하는 멀티모달 생산성 혁명</p>
+            <div style="margin-top: 40px; display: flex; gap: 15px;">
+                <span class="extension-tag">#Workspace</span>
+                <span class="extension-tag">#YouTube</span>
+                <span class="extension-tag">#Gems</span>
+            </div>
+        </div>
+        <div class="slide-footer"><span>Powered by Google Gemini</span><span>01 / 08</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-stars"></i> 1. Bard에서 Gemini로</h2>
+        <div class="grid-2" style="gap: 60px; align-items: flex-start;">
+            <div style="display: flex; flex-direction: column; gap: 25px;">
+                <ul class="bullets" style="margin: 0;">
+                    <li><i class="fa-solid fa-sync"></i> 
+                        <div>
+                            <strong>진화:</strong> 2024년, Bard에서 Gemini로 대폭 업그레이드
+                        </div>
+                    </li>
+                    <li><i class="fa-solid fa-circle-nodes"></i> 
+                        <div>
+                            <strong>의미:</strong> '쌍둥이자리' - 텍스트와 이미지의 융합
+                        </div>
+                    </li>
+                    <li><i class="fa-solid fa-bolt"></i> 
+                        <div>
+                            <strong>유료 버전의 혜택:</strong> 현재 여러분이 사용하는 것은 가장 강력한 성능의 <strong>Gemini Ultra</strong> 모델입니다.
+                        </div>
+                    </li>
+                </ul>
+                <div class="lab-card" style="margin: 0; padding: 25px;">
+                    <p style="font-weight: bold; font-size: 19px; color: var(--accent); margin: 0 0 12px 0;">모델 라인업</p>
+                    <p style="font-size: 17px; margin: 0; line-height: 1.6;">• Nano (온디바이스)<br>• Pro (범용)<br>• Ultra (Advanced)</p>
+                </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 25px;">
+                <h3 style="margin: 0; font-size: 28px; color: var(--accent);">핵심 강점</h3>
+                <ul class="bullets" style="margin: 0;">
+                    <li><i class="fa-brands fa-google"></i> 
+                        <div>
+                            <strong>서비스 연동:</strong> Gmail, Drive, Docs 직접 접근
+                        </div>
+                    </li>
+                    <li><i class="fa-solid fa-eye"></i> 
+                        <div>
+                            <strong>멀티모달:</strong> 이미지 분석 및 유튜브 영상 해석
+                        </div>
+                    </li>
+                    <li><i class="fa-solid fa-earth-asia"></i> 
+                        <div>
+                            <strong>실시간성:</strong> Google 검색 기반 최신 정보 제공
+                        </div>
+                    </li>
+                    <li><i class="fa-solid fa-box-archive"></i> 
+                        <div>
+                            <strong>방대한 컨텍스트:</strong> 최대 100만 토큰 처리
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-footer"><span>Gemini Advanced 개요</span><span>02 / 08</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-gears"></i> 2. 인터페이스 & 확장 기능</h2>
+        <div class="grid-2">
+            <div class="lab-card">
+                <p style="font-weight: 700; margin-bottom: 15px;"><i class="fa-solid fa-puzzle-piece"></i> 필수 활성화 Extensions</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <span class="extension-tag"><i class="fa-solid fa-envelope"></i> Google Workspace</span>
+                    <span class="extension-tag"><i class="fa-brands fa-youtube"></i> YouTube</span>
+                    <span class="extension-tag"><i class="fa-solid fa-map-location-dot"></i> Maps</span>
+                </div>
+                <p style="font-size: 16px; margin-top: 15px; color: var(--text-dim);">
+                    * 설정 → Extensions에서 각 기능을 활성화해야 Gemini의 진정한 능력이 발휘됩니다.
+                </p>
+            </div>
+            <div>
+                <ul class="bullets">
+                    <li><i class="fa-solid fa-gem"></i> <strong>Gems:</strong> 나만의 맞춤형 AI 챗봇 만들기</li>
+                    <li><i class="fa-solid fa-at"></i> <strong>@태그 활용:</strong> 대화 중 특정 앱 호출 가능 (@Gmail, @YouTube 등)</li>
+                    <li><i class="fa-solid fa-clock-rotate-left"></i> <strong>대화 기록:</strong> 왼쪽 사이드바에서 과거 대화 관리</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-footer"><span>Gemini 기능 설정</span><span>03 / 08</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-gem"></i> 2.1 나만의 전문가, Gems</h2>
+        <div class="grid-2">
+            <div>
+                <p><strong>Gems</strong>는 특정 목적에 맞춰 Gemini의 역할과 동작을 미리 설정해둔 <strong>맞춤형 AI 버전</strong>입니다.</p>
+                <ul class="bullets" style="margin-top: 30px;">
+                    <li><i class="fa-solid fa-robot"></i> <strong>반복 작업 자동화:</strong> 매번 긴 프롬프트를 입력할 필요 없이 즉시 시작</li>
+                    <li><i class="fa-solid fa-user-ninja"></i> <strong>전문성 부여:</strong> 코딩 에디터, 마케팅 전략가 등 역할 고정</li>
+                    <li><i class="fa-solid fa-wand-magic-sparkles"></i> <strong>간편한 제작:</strong> 자연어 지시만으로 동작 원리 구성</li>
+                </ul>
+            </div>
+            <div class="lab-card">
+                <p style="font-weight: bold; color: var(--accent);">Gems가 필요한 이유</p>
+                <p style="font-size: 16px; line-height: 1.6;">
+                    "너는 IT 기술 블로거야. 말투는 친근하게 하고..." 라는 서두를 매번 쓸 필요가 없습니다. <br><br>
+                    <strong>'IT 블로거 Gem'</strong>을 한 번 만들어두면, 클릭 한 번으로 해당 모드가 활성화됩니다.
+                </p>
+            </div>
+        </div>
+        <div class="slide-footer"><span>나만의 맞춤형 AI 관리</span><span>04 / 08</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-hammer"></i> 2.2 Gems 만들기 & 활용 사례</h2>
+        <div class="grid-2">
+            <div class="lab-card">
+                <p style="color: var(--accent); font-weight: 700;"><i class="fa-solid fa-list-ol"></i> 제작 단계</p>
+                <ul class="bullets" style="font-size: 16px;">
+                    <li><strong>1. 이름 지정:</strong> Gem의 정체성을 담은 이름 설정</li>
+                    <li><strong>2. 지침 작성:</strong> 역할과 답변 스타일 입력 (예: "너는 법률 용어를 쉽게 풀어주는 변호사야")</li>
+                    <li><strong>3. 실행 및 수정:</strong> 미리보기로 대화해보고 지침을 정교하게 다듬기</li>
+                </ul>
+            </div>
+            <div>
+                <h3 style="margin-bottom: 20px; color: var(--accent);">비즈니스 추천 Gems</h3>
+                <ul class="bullets" style="font-size: 18px;">
+                    <li><i class="fa-solid fa-pen-nib"></i> <strong>카피라이팅 Gem:</strong> 브랜드 톤앤매너 전용</li>
+                    <li><i class="fa-solid fa-code"></i> <strong>코드 리뷰어 Gem:</strong> 사내 코딩 컨벤션 기준 검토</li>
+                    <li><i class="fa-solid fa-language"></i> <strong>비즈니스 통번역 Gem:</strong> 무역 용어 및 이메일 전문</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-footer"><span>Gems 실전 활용 가이드</span><span>05 / 08</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-image"></i> 3. 실습 1: 이미지 분석</h2>
+        <div class="grid-2">
+            <div class="lab-card">
+                <p style="color: var(--accent); font-weight: 700;">비즈니스 활용 시나리오</p>
+                <div class="code-box">
+                    <strong>분석:</strong> "이 차트에서 가장 눈에 띄는 트렌드는 뭐야?"<br>
+                    <strong>정리:</strong> "이 명함 정보를 표로 정리해줘."<br>
+                    <strong>추정:</strong> "이 음식의 대략적인 칼로리를 계산해줘."
+                </div>
+            </div>
+            <div>
+                <p>Gemini는 픽셀 하나하나를 이해합니다.</p>
+                <ul class="bullets" style="margin-top: 20px;">
+                    <li><i class="fa-solid fa-check"></i> 제품 사진 분석 및 마케팅 문구 생성</li>
+                    <li><i class="fa-solid fa-check"></i> 데이터 시각화(그래프) 해석</li>
+                    <li><i class="fa-solid fa-check"></i> 화이트보드 회의록 디지털화</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-footer"><span>멀티모달 실습</span><span>06 / 08</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-brands fa-youtube"></i> 4. 실습 2: 영상 및 업무 연동</h2>
+        <div class="grid-2">
+            <div class="lab-card">
+                <p style="color: var(--accent); font-weight: 700;"><i class="fa-brands fa-youtube"></i> 유튜브 영상 분석</p>
+                <div class="code-box">
+                    "이 유튜브 영상 분석해줘: [URL]<br>
+                    1. 3줄 요약<br>
+                    2. 주요 포인트 5가지<br>
+                    3. 핵심 수치 정리"
+                </div>
+            </div>
+            <div class="lab-card">
+                <p style="color: var(--accent); font-weight: 700;"><i class="fa-brands fa-google"></i> Workspace 데모</p>
+                <div class="code-box">
+                    "@Gmail 지난주 '제안서' 관련 메일 찾아줘"<br>
+                    "@Drive 2024 마케팅 보고서 요약해줘"<br>
+                    "@Calendar 내일 오후 회의 일정 확인해줘"
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer"><span>스마트 워크플로우 실습</span><span>07 / 08</span></div>
+    </div>
+
+    <div class="slide" id="section-7" style="--accent: var(--perplexity);">
+        <h2 class="slide-title"><i class="fa-solid fa-magnifying-glass"></i> 1. Perplexity: 검색 특화 AI</h2>
+        <div class="grid-2">
+            <div>
+                <span class="tag" style="background: rgba(32, 178, 170, 0.2); color: var(--perplexity);">AI + Search Engine</span>
+                <p>기존 AI의 한계인 <strong>환각(Hallucination)</strong>을 실시간 웹 검색과 <strong>출처 제시</strong>로 해결했습니다.</p>
+                <ul class="bullets" style="margin-top: 20px;">
+                    <li><i class="fa-solid fa-link"></i> <strong>신뢰성:</strong> 답변마다 클릭 가능한 근거 자료 제공</li>
+                    <li><i class="fa-solid fa-clock"></i> <strong>최신성:</strong> 오늘 발생한 뉴스도 즉시 검색 가능</li>
+                    <li><i class="fa-solid fa-list-check"></i> <strong>리서치 최적화:</strong> 후속 질문 제안 기능</li>
+                </ul>
+            </div>
+            <div class="lab-card">
+                <p style="font-weight: bold; color: var(--perplexity);">[실습] 리서치 수행</p>
+                <div class="code-box">
+                    "2024년 한국 스타트업 투자 트렌드 알려줘"
+                </div>
+                <p style="font-size: 16px; color: var(--text-dim);">
+                    1. 출처(References) 확인하기<br>
+                    2. 제안된 질문 중 하나 클릭해보기
+                </p>
+            </div>
+        </div>
+        <div class="slide-footer"><span>perplexity.ai</span><span>01 / 04</span></div>
+    </div>
+
+    <div class="slide" style="--accent: var(--huggingface);">
+        <h2 class="slide-title"><i class="fa-solid fa-face-smiling-hands"></i> 2. HuggingChat: 오픈소스 체험</h2>
+        <div class="grid-2">
+            <div>
+                <span class="tag" style="background: rgba(255, 204, 0, 0.2); color: var(--huggingface);">Open Source AI</span>
+                <p>전 세계 AI 모델이 모이는 <strong>HuggingFace</strong>에서 제공하는 완전 무료 채팅 서비스입니다.</p>
+                <ul class="bullets" style="margin-top: 20px;">
+                    <li><i class="fa-solid fa-unlock"></i> <strong>완전 무료:</strong> 고급 모델도 사용량 제한 거의 없음</li>
+                    <li><i class="fa-solid fa-layer-group"></i> <strong>모델 선택:</strong> Llama 3.1, Mixtral 등 교체 가능</li>
+                    <li><i class="fa-solid fa-user-shield"></i> <strong>프라이버시:</strong> 데이터 수집 최소화 옵션</li>
+                </ul>
+            </div>
+            <div class="lab-card">
+                <p style="font-weight: bold; color: var(--huggingface);">[실습] 모델 비교</p>
+                <p style="font-size: 16px;">좌측 상단에서 <strong>Llama 3.1</strong>과 <strong>Qwen</strong>을 번갈아 선택하며 동일한 질문을 던져보세요.</p>
+                <div class="code-box" style="color: var(--huggingface);">
+                    "AI 시대에 가장 필요한 역량은 뭐야?"
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer"><span>huggingface.co/chat</span><span>02 / 04</span></div>
+    </div>
+
+    <div class="slide" style="--accent: var(--poe);">
+        <h2 class="slide-title"><i class="fa-solid fa-p"></i> 3. Poe: AI 종합 포털</h2>
+        <div class="grid-2">
+            <div>
+                <span class="tag" style="background: rgba(107, 70, 193, 0.2); color: var(--poe);">All-in-One Platform</span>
+                <p>여러 AI 모델을 한 곳에서 구독하고, 나만의 <strong>커스텀 봇</strong>을 만들 수 있는 플랫폼입니다.</p>
+                <ul class="bullets" style="margin-top: 20px;">
+                    <li><i class="fa-solid fa-robot"></i> <strong>종합 세트:</strong> ChatGPT, Claude, Gemini를 한 곳에서</li>
+                    <li><i class="fa-solid fa-mobile-screen"></i> <strong>모바일 최적화:</strong> 훌륭한 앱 경험 제공</li>
+                    <li><i class="fa-solid fa-gears"></i> <strong>커스텀:</strong> 특정 목적(번역, 코딩 등) 전용 봇 활용</li>
+                </ul>
+            </div>
+            <div class="lab-card">
+                <p style="font-weight: bold; color: var(--poe);">[추천] 커스텀 봇 탐색</p>
+                <p style="font-size: 16px; color: var(--text-dim);">
+                    • 'Explore' 메뉴에서 사람들이 만든 인기 봇을 확인해보세요.<br>
+                    • 이미지 생성 봇(DALL-E 3)도 한 곳에서 사용 가능합니다.
+                </p>
+            </div>
+        </div>
+        <div class="slide-footer"><span>poe.com</span><span>03 / 04</span></div>
+    </div>
+
+    <div class="slide" style="--accent: #3b82f6;">
+        <h2 class="slide-title"><i class="fa-solid fa-vials"></i> 종합 실습: 나에게 맞는 도구 찾기</h2>
+        <div class="lab-card" style="margin-bottom: 25px;">
+            <p style="font-weight: bold;">[주제 선택] 2024년 AI 산업 동향 / MZ세대 소비 트렌드 / 원격근무의 장단점</p>
+            <p style="font-size: 16px;">위 주제 중 하나를 골라 <strong>ChatGPT, Claude, Gemini, Perplexity</strong>에 질문해보세요.</p>
+        </div>
+        <table class="comp-table">
+            <thead>
+                <tr>
+                    <th style="width: 25%;">도구</th>
+                    <th style="width: 35%;">핵심 강점</th>
+                    <th style="width: 40%;">추천 용도</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Perplexity</strong></td>
+                    <td style="color: var(--perplexity);">실시간 검색 & 출처</td>
+                    <td>팩트 체크, 뉴스 리서치</td>
+                </tr>
+                <tr>
+                    <td><strong>Claude</strong></td>
+                    <td style="color: #d97757;">긴 문서 분석 & 문체</td>
+                    <td>보고서 요약, 창의적 글쓰기</td>
+                </tr>
+                <tr>
+                    <td><strong>Gemini</strong></td>
+                    <td style="color: #4285f4;">Google 워크스페이스 연동</td>
+                    <td>Gmail/Drive 파일 정리, 유튜브 요약</td>
+                </tr>
+                <tr>
+                    <td><strong>ChatGPT</strong></td>
+                    <td style="color: #10a37f;">범용성 & GPTs</td>
+                    <td>일상적 대화, 아이디어 브레인스토밍</td>
+                </tr>
+            </tbody>
+        </table>
+        <p style="text-align: center; margin-top: 30px; font-weight: bold; color: var(--accent);">
+            "상황에 따라 도구를 갈아 끼우는 것이 진짜 AI 마스터입니다."
+        </p>
+        <div class="slide-footer"><span>AI 도구 종합 비교 실습</span><span>04 / 04</span></div>
+    </div>
+
+    <div class="slide" id="section-8">
+        <div style="height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+            <div class="tool-badge">Advanced Visual AI Class</div>
+            <h1 style="font-size: 72px; background: linear-gradient(to right, #06b6d4, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin:0;">이미지 생성 AI 마스터</h1>
+            <p style="font-size: 24px; color: var(--text-dim); margin-top: 20px;">Diffusion 모델부터 최신 Nano Banana, Sora까지</p>
+        </div>
+        <div class="footer"><span>© 2026 AI Masterclass Day 2</span><span>01 / 12</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-atom"></i> 1. Diffusion 모델: 생성의 원리</h2>
+        <div class="grid-2">
+            <div>
+                <p>AI는 <span class="highlight">'노이즈(Noise)'</span>를 제거하며 이미지를 창조합니다.</p>
+                <ul class="bullets">
+                    <li><i class="fa-solid fa-circle-nodes"></i> <strong>노이즈 추가:</strong> 데이터를 파괴하여 잡음으로 만듦</li>
+                    <li><i class="fa-solid fa-wand-sparkles"></i> <strong>역확산 과정:</strong> 잡음 속에서 패턴을 찾아 복원</li>
+                    <li><i class="fa-solid fa-brain"></i> <strong>학습:</strong> 수십억 장의 데이터를 통해 사물의 '본질'을 이해</li>
+                </ul>
+            </div>
+            <div class="lab-card">
+                <p style="font-weight:bold; color:var(--secondary);">[비유] 조각가의 작업</p>
+                <p style="font-size:16px; line-height:1.6;">돌덩이(노이즈)에서 불필요한 부분을 깎아내어 형상(이미지)을 드러내는 과정과 같습니다. 프롬프트는 조각가에게 내리는 "지시서" 역할을 합니다.</p>
+            </div>
+        </div>
+        <div class="footer"><span>Diffusion Mechanism</span><span>02 / 12</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-pen-nib"></i> 2. 고품질 프롬프트의 6요소</h2>
+        <div class="grid-2">
+            <div class="lab-card">
+                <ul class="bullets">
+                    <li><strong>1. 주제:</strong> 핵심 피사체 (A brave knight)</li>
+                    <li><strong>2. 스타일:</strong> 화풍 (Cyberpunk, Watercolor)</li>
+                    <li><strong>3. 구도:</strong> 앵글 (Low angle, Bird's eye)</li>
+                    <li><strong>4. 조명:</strong> 빛의 성격 (Volumetric fog, Neon)</li>
+                    <li><strong>5. 배경:</strong> 환경 (Deep space, Seoul city)</li>
+                    <li><strong>6. 품질:</strong> 디테일 (Photorealistic, 8K)</li>
+                </ul>
+            </div>
+            <div>
+                <p class="highlight">프롬프트 공식</p>
+                <div class="code-box">
+                    [Style] [Subject] [Action] [Background] [Lighting] [Quality]
+                </div>
+                <p style="font-size:15px; color:var(--text-dim);">"Professional portrait of a barista, pouring latte art, cozy cafe, morning sunlight, highly detailed"</p>
+            </div>
+        </div>
+        <div class="footer"><span>Prompt Engineering Strategy</span><span>03 / 12</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-fire"></i> 3. 실전 대세 도구: Flux & Midjourney</h2>
+        <div class="grid-2">
+            <div class="lab-card">
+                <div class="tool-badge">Flux.1</div>
+                <ul class="bullets" style="font-size:16px;">
+                    <li><i class="fa-solid fa-check"></i> <strong>정교한 텍스트:</strong> 이미지 내 오타 없는 글자 구현</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>인체 묘사:</strong> 손가락, 피부 질감의 극사실화</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>오픈 소스:</strong> 다양한 플랫폼에서 변형 사용 가능</li>
+                </ul>
+            </div>
+            <div class="lab-card">
+                <div class="tool-badge">Midjourney v6.1</div>
+                <ul class="bullets" style="font-size:16px;">
+                    <li><i class="fa-solid fa-check"></i> <strong>예술적 감각:</strong> '가장 예쁜' 결과물을 뽑아내는 능력</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>웹 기반 편집:</strong> 디스코드 없이 웹에서 바로 생성</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>일관성:</strong> 동일 인물/캐릭터 유지 기능 탁월</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer"><span>Top Tier Image Gen AI</span><span>04 / 12</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-bolt-lightning"></i> 4. 2026 최신 트렌드: Grok & NIM</h2>
+        <div class="grid-2">
+            <div class="lab-card" style="border-color: #000;">
+                <div class="tool-badge" style="background: #000;">Grok-3 (xAI)</div>
+                <ul class="bullets" style="font-size:16px;">
+                    <li><i class="fa-solid fa-check"></i> <strong>무검열의 자유:</strong> 파격적이고 과감한 창의성</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>실시간 연동:</strong> SNS 트렌드를 즉시 이미지화</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>강력한 추론:</strong> 복잡한 문맥도 이미지에 정확히 반영</li>
+                </ul>
+            </div>
+            <div class="lab-card" style="border-color: #76b900;">
+                <div class="tool-badge" style="background: #76b900;">NVIDIA NIM (Edify)</div>
+                <ul class="bullets" style="font-size:16px;">
+                    <li><i class="fa-solid fa-check"></i> <strong>기업용 표준:</strong> 안정적인 상업용 라이선스</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>초고속 렌더링:</strong> 대량 생산에 최적화된 성능</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>3D 확장:</strong> 2D 이미지를 3D 에셋으로 변환</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer"><span>Grok and NVIDIA NIM Tech</span><span>05 / 12</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-video"></i> 5. 미래의 확장: Sora & 나노 바나나</h2>
+        <div class="grid-2">
+            <div class="lab-card" style="border-color: #ef4444;">
+                <div class="tool-badge" style="background: #ef4444;">OpenAI Sora</div>
+                <ul class="bullets" style="font-size:16px;">
+                    <li><i class="fa-solid fa-check"></i> <strong>이미지의 동영상화:</strong> 60초 분량의 고화질 영상</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>물리 엔진:</strong> 현실의 중력과 질감을 계산하여 생성</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>공간 이해:</strong> 카메라 워킹에 따른 배경 유지력</li>
+                </ul>
+            </div>
+            <div class="lab-card" style="border-color: #facc15;">
+                <div class="tool-badge" style="background: #facc15; color: #000;">Nano Banana (Gemini)</div>
+                <ul class="bullets" style="font-size:16px;">
+                    <li><i class="fa-solid fa-check"></i> <strong>대화형 편집:</strong> "저 부분을 파랗게 바꿔줘" 식의 수정</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>높은 지시 이행:</strong> 텍스트 프롬프트의 미세한 뉘앙스 파악</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>Native Multimodal:</strong> Gemini 내에서 즉시 생성/수정</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer"><span>Next Gen: Sora & Nano Banana</span><span>06 / 12</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-palette"></i> 6. 실무형 도구: Leonardo.ai</h2>
+        <div class="grid-2">
+            <div>
+                <p>전문적인 설정과 다양한 모델을 한 곳에서 제공합니다.</p>
+                <ul class="bullets">
+                    <li><i class="fa-solid fa-sliders"></i> <strong>Negative Prompt:</strong> 제외할 요소 지정</li>
+                    <li><i class="fa-solid fa-images"></i> <strong>Image-to-Image:</strong> 원본을 토대로 변형</li>
+                    <li><i class="fa-solid fa-cube"></i> <strong>Texture Gen:</strong> 3D 모델용 텍스처 제작</li>
+                </ul>
+            </div>
+            <div class="lab-card">
+                <p style="font-weight:bold; color:var(--secondary);">[실습] 제품 목업</p>
+                <div class="code-box">
+                    "Modern cosmetics bottle, floating on water, minimal background, soft lighting, 8k render"
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Professional Workflow with Leonardo</span><span>07 / 12</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-font"></i> 7. 로고와 타이포그래피: Ideogram</h2>
+        <div class="grid-2">
+            <div class="lab-card">
+                <p class="highlight">왜 Ideogram인가?</p>
+                <p style="font-size:16px;">대부분의 AI는 이미지 안의 글자를 무작위로 생성합니다. 하지만 Ideogram은 <span class="highlight">"정확한 텍스트 렌더링"</span>이 가능합니다.</p>
+                <ul class="bullets" style="margin-top:15px; font-size:16px;">
+                    <li>브랜드 로고 디자인</li>
+                    <li>포스터 및 팜플렛 제작</li>
+                    <li>티셔츠 프린팅 디자인</li>
+                </ul>
+            </div>
+            <div class="lab-card">
+                <p style="font-weight:bold; color:var(--secondary);">[실습] 카페 로고</p>
+                <div class="code-box">
+                    "Minimalist logo with text 'SEOUL COFFEE', coffee bean icon, brown and cream color, vector style"
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Typography Specialist: Ideogram</span><span>08 / 12</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-object-group"></i> 8. 디자인의 마무리: Canva AI</h2>
+        <div class="grid-2">
+            <div>
+                <p>이미지는 재료일 뿐, 디자인은 Canva에서 완성됩니다.</p>
+                <ul class="bullets">
+                    <li><i class="fa-solid fa-magic"></i> <strong>Magic Media:</strong> 캔버스 안에서 즉시 이미지 생성</li>
+                    <li><i class="fa-solid fa-eraser"></i> <strong>Magic Eraser:</strong> 불필요한 배경/피사체 제거</li>
+                    <li><i class="fa-solid fa-expand"></i> <strong>Magic Expand:</strong> 좁은 사진을 넓게 확장</li>
+                </ul>
+            </div>
+            <div class="lab-card">
+                <p style="font-weight:bold; color:var(--accent);">실무 시나리오</p>
+                <p style="font-size:15px; line-height:1.6;">Flux에서 인물 사진 생성 → Canva에서 배경 제거 → Magic Expand로 가로형 배너로 확장 → 텍스트 추가 → 최종 광고 완성!</p>
+            </div>
+        </div>
+        <div class="footer"><span>Design Integration with Canva</span><span>09 / 12</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-scale-balanced"></i> 9. 한눈에 보는 이미지 AI 비교</h2>
+        <table style="width:100%; border-collapse: collapse; margin-top:10px; font-size:15px;">
+            <thead style="background: rgba(168, 85, 247, 0.2);">
+                <tr>
+                    <th style="padding:12px; border:1px solid #334155;">도구</th>
+                    <th style="padding:12px; border:1px solid #334155;">강점</th>
+                    <th style="padding:12px; border:1px solid #334155;">텍스트 구현</th>
+                    <th style="padding:12px; border:1px solid #334155;">추천 용도</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td style="padding:10px; border:1px solid #334155;"><strong>Flux.1</strong></td><td>극사실주의/인체</td><td>매우 우수</td><td>상업용 광고, 실사 사진</td></tr>
+                <tr><td style="padding:10px; border:1px solid #334155;"><strong>Midjourney</strong></td><td>독보적 예술성</td><td>보통</td><td>아트웍, 컨셉 디자인</td></tr>
+                <tr><td style="padding:10px; border:1px solid #334155;"><strong>Ideogram</strong></td><td>타이포그래피</td><td>최고</td><td>로고, 간판, 포스터</td></tr>
+                <tr><td style="padding:10px; border:1px solid #334155;"><strong>Leonardo</strong></td><td>다양성/제어권</td><td>우수</td><td>제품 목업, 게임 에셋</td></tr>
+                <tr><td style="padding:10px; border:1px solid #334155;"><strong>Nano Banana</strong></td><td>대화형 수정</td><td>우수</td><td>빠른 편집 및 범용 생성</td></tr>
+            </tbody>
+        </table>
+        <div class="footer"><span>AI Tools Matrix</span><span>10 / 12</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-trophy"></i> 10. 종합 프로젝트: 가상 브랜드 킷</h2>
+        <div class="grid-2">
+            <div class="lab-card" style="border-color: var(--accent);">
+                <p style="font-weight:bold; color:var(--accent);">[미션] 가상 브랜드 비주얼 제작</p>
+                <p style="font-size:15px;">1. <strong>브랜드 로고:</strong> Ideogram 활용 (텍스트 포함)<br>2. <strong>제품 화보:</strong> Flux 또는 Leonardo 활용<br>3. <strong>SNS 배너:</strong> Canva AI를 사용하여 최종 완성</p>
+            </div>
+            <div class="lab-card">
+                <p style="font-weight:bold; color:var(--secondary);">평가 기준</p>
+                <ul class="bullets" style="font-size:15px;">
+                    <li>색상과 톤이 일관성 있게 유지되었는가?</li>
+                    <li>이미지 내 텍스트가 명확하게 표현되었는가?</li>
+                    <li>각 도구의 특징을 이해하고 적재적소에 썼는가?</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer"><span>Final Hands-on Project</span><span>11 / 12</span></div>
+    </div>
+
+    <div class="slide" id="section-9">
+        <div style="height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+            <div class="tool-tag" style="background:var(--secondary)">Day 3 Masterclass</div>
+            <h1 style="font-size: 75px; background: linear-gradient(to right, #3b82f6, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin:10px 0;">멀티미디어 생성 AI</h1>
+            <p style="font-size: 26px; color: var(--text-dim);">영상, 음성, 그리고 음악을 조립하여 콘텐츠를 완성하다</p>
+        </div>
+        <div class="footer"><span>이미지 생성 AI 그 너머의 세계</span><span>01 / 10</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-clapperboard"></i> 1. 영상 생성 AI의 핵심 원리</h2>
+        <div class="grid-2">
+            <div>
+                <p style="font-size:20px;">영상은 <span class="highlight">초당 30장의 이미지</span>가 연속되는 결과입니다.</p>
+                <ul class="bullets">
+                    <li><i class="fa-solid fa-arrow-right"></i> <strong>Text-to-Video:</strong> 텍스트로 무에서 유를 창조</li>
+                    <li><i class="fa-solid fa-arrow-right"></i> <strong>Image-to-Video:</strong> 이미지에 생명력을 부여 (권장)</li>
+                    <li><i class="fa-solid fa-arrow-right"></i> <strong>Camera Motion:</strong> 줌, 팬, 틸트 등 물리적 제어</li>
+                </ul>
+            </div>
+            <div class="lab-card">
+                <p class="highlight"><i class="fa-solid fa-lightbulb"></i> 현재 기술의 한계와 기회</p>
+                <ul class="bullets" style="font-size:16px;">
+                    <li>사용 가능: 4~10초 클립, 배경 애니메이션, 제품 회전</li>
+                    <li>도전 과제: 1분 이상의 장기 일관성, 복잡한 인물 상호작용</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer"><span>Generative Video Foundation</span><span>02 / 10</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-layer-group"></i> 2. 주요 영상 AI 도구 비교</h2>
+        <table class="table-custom">
+            <thead>
+                <tr>
+                    <th>도구명</th>
+                    <th>주요 강점</th>
+                    <th>무료 혜택</th>
+                    <th>추천 용도</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Runway Gen-3</strong></td><td>최고 수준의 화질 & 물리 엔진</td><td>125 크레딧</td><td>상업용 광고, 영화급 비주얼</td></tr>
+                <tr><td><strong>Pika Labs</strong></td><td>캐릭터 애니메이션, 스타일 변환</td><td>일 10회 생성</td><td>애니메이션, 밈, SNS 콘텐츠</td></tr>
+                <tr><td><strong>Luma Dream Machine</strong></td><td>현실적인 움직임과 높은 이해도</td><td>월 30개 생성</td><td>사실적인 시네마틱 영상</td></tr>
+                <tr><td><strong>Kling AI</strong></td><td>최대 2분의 긴 영상 생성 능력</td><td>일일 무료 크레딧</td><td>스토리 중심의 숏폼 제작</td></tr>
+            </tbody>
+        </table>
+        <div class="footer"><span>AI Video Tools Comparison Matrix</span><span>03 / 10</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-wand-magic-sparkles"></i> 3. Runway ML: 실전 워크플로우</h2>
+        <div class="grid-2">
+            <div class="lab-card">
+                <div class="tool-tag">Gen-3 Alpha</div>
+                <ul class="bullets" style="font-size:16px;">
+                    <li><i class="fa-solid fa-camera"></i> <strong>Motion Brush:</strong> 특정 부위만 선택하여 움직임 부여</li>
+                    <li><i class="fa-solid fa-arrows-up-down-left-right"></i> <strong>Camera Control:</strong> 수치로 제어하는 줌/팬</li>
+                    <li><i class="fa-solid fa-expand"></i> <strong>Image-to-Video:</strong> 원본 이미지의 디테일 유지</li>
+                </ul>
+            </div>
+            <div class="lab-card" style="background:rgba(16,185,129,0.05)">
+                <p class="highlight">[실습 팁]</p>
+                <p style="font-size:15px; line-height:1.6;">제품 홍보 영상 제작 시: <br>1. 이미지 AI로 고해상도 제품샷을 만든다.<br>2. Runway에 업로드 후 'Slow rotation' 프롬프트를 준다.<br>3. Motion Brush로 조명 반사만 강조한다.</p>
+            </div>
+        </div>
+        <div class="footer"><span>Runway ML: Professional Video Generation</span><span>04 / 10</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-microphone-lines"></i> 4. 음성 AI: ElevenLabs의 혁신</h2>
+        <div class="grid-2">
+            <div>
+                <ul class="bullets">
+                    <li><i class="fa-solid fa-globe"></i> <strong>Multilingual:</strong> 다국어 완벽 지원</li>
+                    <li><i class="fa-solid fa-users-viewfinder"></i> <strong>Voice Cloning:</strong> 짧은 샘플로 나만의 AI 성우 제작</li>
+                    <li><i class="fa-solid fa-face-smile"></i> <strong>Emotional Depth:</strong> 문맥에 맞는 감정 톤 조절</li>
+                </ul>
+            </div>
+            <div class="lab-card">
+                <p class="highlight">나레이션 프롬프트 노하우</p>
+                <div style="background:#000; padding:15px; border-radius:10px; font-family:monospace; font-size:14px; color:var(--accent);">
+                    "안녕하세요(pause), 미래 기술의 중심(exited), AI 마스터 클래스입니다!"
+                </div>
+                <p style="font-size:14px; margin-top:10px; color:var(--text-dim);">* 쉼표와 마침표, 특수기호로 호흡을 조절하세요.</p>
+            </div>
+        </div>
+        <div class="footer"><span>ElevenLabs: High-Fidelity Voice Synthesis</span><span>05 / 10</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-music"></i> 5. 음악 AI: Suno로 작곡하는 BGM</h2>
+        <div class="grid-2">
+            <div class="lab-card">
+                <div class="tool-tag" style="background:var(--accent)">Simple Mode</div>
+                <p style="font-size:15px;">"A bright, energetic K-pop track for a tech commercial, upbeat."</p>
+                <p style="font-size:13px; color:var(--text-dim);">→ AI가 가사, 멜로디, 보컬을 일괄 생성</p>
+            </div>
+            <div class="lab-card">
+                <div class="tool-tag" style="background:var(--secondary)">Custom Mode</div>
+                <p style="font-size:15px;">[Verse] / [Chorus] / [Outro] 태그를 사용하여 구조를 직접 설계</p>
+                <p style="font-size:13px; color:var(--text-dim);">→ 브랜드 아이덴티티가 담긴 가사 삽입 가능</p>
+            </div>
+        </div>
+        <div class="footer"><span>Suno AI: Full-Song Generation</span><span>06 / 10</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-puzzle-piece"></i> 6. 종합 실습: 15초 광고 제작</h2>
+        <div class="grid-3">
+            <div class="lab-card" style="text-align:center;">
+                <i class="fa-solid fa-video fa-2x" style="color:var(--primary)"></i>
+                <h3>Visual</h3>
+                <p style="font-size:14px;">Runway / Pika<br>5초 클립 3개 생성</p>
+            </div>
+            <div class="lab-card" style="text-align:center;">
+                <i class="fa-solid fa-comment-dots fa-2x" style="color:var(--secondary)"></i>
+                <h3>Audio</h3>
+                <p style="font-size:14px;">ElevenLabs<br>제품 나레이션 추출</p>
+            </div>
+            <div class="lab-card" style="text-align:center;">
+                <i class="fa-solid fa-guitar fa-2x" style="color:var(--accent)"></i>
+                <h3>BGM</h3>
+                <p style="font-size:14px;">Suno / Udio<br>분위기에 맞는 배경음</p>
+            </div>
+        </div>
+        <div style="margin-top:30px; text-align:center; padding:20px; background:rgba(255,255,255,0.05); border-radius:15px;">
+            <p style="margin:0; font-size:18px;"><i class="fa-solid fa-circle-arrow-right"></i> 최종 단계: <strong>CapCut / Premiere</strong> 등에서 세 요소를 합쳐 완성!</p>
+        </div>
+        <div class="footer"><span>Multimedia Workflow Integration</span><span>07 / 10</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-scale-balanced"></i> 7. AI 윤리 및 저작권 가이드</h2>
+        <div class="grid-2">
+            <div class="lab-card">
+                <p class="highlight">도덕적 사용 (Ethics)</p>
+                <ul class="bullets" style="font-size:15px;">
+                    <li>타인의 목소리 무단 복제 금지 (딥페이크 방지)</li>
+                    <li>AI 생성물임을 명시하는 투명성</li>
+                    <li>혐오/선동 콘텐츠 제작 금지</li>
+                </ul>
+            </div>
+            <div class="lab-card">
+                <p class="highlight">상업적 권리 (Copyright)</p>
+                <ul class="bullets" style="font-size:15px;">
+                    <li>유료 플랜 사용 시 대부분 상업적 권리 부여</li>
+                    <li>Suno: 유료 구독 기간 중 생성물만 상업적 이용 가능</li>
+                    <li>플랫폼별 약관 수시 확인 필수</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer"><span>AI Ethics & Legal Guidance</span><span>08 / 10</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-display"></i> 8. 오늘의 프로젝트: 티저 광고 기획</h2>
+        <div class="lab-card">
+            <h3 style="margin-top:0;">[미션] 친환경 텀블러 '에코 보틀' 티저 제작</h3>
+            <div class="grid-2" style="margin-top:10px;">
+                <ul class="bullets" style="font-size:16px;">
+                    <li><strong>Scene 1:</strong> 숲속에서 반짝이는 물병 (Runway)</li>
+                    <li><strong>Scene 2:</strong> 물병을 사용하는 시티 라이프 (Pika)</li>
+                </ul>
+                <ul class="bullets" style="font-size:16px;">
+                    <li><strong>Voice:</strong> "지구를 위한 작은 시작" (ElevenLabs)</li>
+                    <li><strong>Music:</strong> 어쿠스틱하고 희망찬 포크송 (Suno)</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer"><span>Final Hands-on Challenge</span><span>09 / 10</span></div>
+    </div>
+
+    <div class="slide" id="section-10">
+        <div style="height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+            <div class="tool-badge" style="background:var(--primary)">Day 4 Masterclass</div>
+            <h1 style="font-size: 70px; color: var(--text-main); margin:10px 0;">문서 및 프레젠테이션 AI</h1>
+            <p style="font-size: 26px; color: var(--text-dim);">보고서부터 사업 제안서까지, AI로 완성하는 비즈니스 실무</p>
+        </div>
+        <div class="footer"><span>AI 실무 생산성 혁명</span><span>01 / 07</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-file-pen"></i> 1. 문서 작성 AI 도구 지형도</h2>
+        <div class="grid-2">
+            <div class="lab-card">
+                <div class="tool-badge">Notion AI</div>
+                <p>문서 작성, 요약, 번역을 한 곳에서 해결하는 올인원 워크스페이스</p>
+                <ul class="bullets" style="font-size:16px;">
+                    <li><i class="fa-solid fa-check"></i> 스페이스바 하나로 초안 작성</li>
+                    <li><i class="fa-solid fa-check"></i> 톤 변경 및 할 일(Action Items) 추출</li>
+                </ul>
+            </div>
+            <div class="lab-card">
+                <div class="tool-badge">Copy.ai / Rytr</div>
+                <p>마케팅 카피와 이메일에 특화된 템플릿 중심 AI</p>
+                <ul class="bullets" style="font-size:16px;">
+                    <li><i class="fa-solid fa-check"></i> SNS 캡션, 구글 광고 카피 최적화</li>
+                    <li><i class="fa-solid fa-check"></i> 다양한 상황별 글쓰기 톤 지원</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer"><span>Strategic Document AI Selection</span><span>02 / 07</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-chart-line"></i> 2. AI 보고서 작성 4단계 전략</h2>
+        <div class="grid-2">
+            <div>
+                <ul class="bullets">
+                    <li><i class="fa-solid fa-1"></i> <strong>구조 설계:</strong> 목차와 대상을 먼저 정의</li>
+                    <li><i class="fa-solid fa-2"></i> <strong>섹션별 작성:</strong> 한 번에 쓰지 말고 부분별 생성</li>
+                    <li><i class="fa-solid fa-3"></i> <strong>데이터 보완:</strong> 구체적 수치와 통계 추가 요청</li>
+                    <li><i class="fa-solid fa-4"></i> <strong>교정 및 검토:</strong> 전체 일관성과 오타 체크</li>
+                </ul>
+            </div>
+            <div class="lab-card">
+                <p class="highlight">[핵심 프롬프트 템플릿]</p>
+                <div class="code-box">
+                    "당신은 [전문가]입니다. [대상]을 위해 [주제]에 대한 보고서를 작성하세요. 목차는 [A, B, C]로 구성하고 톤은 공식적이어야 합니다."
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Advanced Reporting Workflow</span><span>03 / 07</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-person-chalkboard"></i> 3. 프레젠테이션의 미래: Gamma.app</h2>
+        <div class="grid-2">
+            <div class="lab-card" style="border-left: 8px solid var(--primary);">
+                <h3>왜 Gamma인가?</h3>
+                <ul class="bullets" style="font-size:17px;">
+                    <li><i class="fa-solid fa-bolt"></i> <strong>Generate:</strong> 주제 입력만으로 PPT 완성</li>
+                    <li><i class="fa-solid fa-paste"></i> <strong>Paste text:</strong> 긴 글을 슬라이드로 즉시 변환</li>
+                    <li><i class="fa-solid fa-wand-magic-sparkles"></i> <strong>AI Edit:</strong> 대화로 슬라이드 수정</li>
+                </ul>
+            </div>
+            <div>
+                <p class="highlight">기타 도구 비교</p>
+                <ul class="bullets" style="font-size:16px;">
+                    <li><strong>Beautiful.ai:</strong> 정교한 디자인 레이아웃 제어</li>
+                    <li><strong>Tome:</strong> 모바일 최적화 및 스토리텔링 중심</li>
+                    <li><strong>SlidesAI:</strong> 구글 슬라이드 내 확장 프로그램</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer"><span>Next Gen Presentation Tools</span><span>04 / 07</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-laptop-code"></i> 4. 실습: 1분 만에 사업 제안서 만들기</h2>
+        <div class="grid-2">
+            <div class="lab-card">
+                <p class="highlight">1단계: 주제 입력</p>
+                <p style="font-size:15px;">"AI 기반 외국어 학습 앱 투자 제안서. 문제점, 솔루션, 시장 규모, 비즈니스 모델 포함."</p>
+                <p class="highlight" style="margin-top:20px;">2단계: 테마 선택</p>
+                <p style="font-size:15px;">브랜드 이미지에 맞는 다크/라이트 테마 선택</p>
+            </div>
+            <div class="lab-card">
+                <p class="highlight">3단계: AI와 대화하며 수정</p>
+                <p style="font-size:15px; color:var(--text-dim);">슬라이드 우측 AI 에디터 클릭:</p>
+                <div class="code-box">
+                    "이 슬라이드를 3분할 레이아웃으로 바꿔줘"<br>
+                    "이미지를 현대적인 오피스 배경으로 교체해줘"
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Gamma.app Hands-on Training</span><span>05 / 07</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-language"></i> 5. 글로벌 비즈니스: 번역 및 현지화</h2>
+        <div class="grid-2">
+            <div>
+                <p>단순 번역을 넘어 문화를 반영하는 <span class="highlight">현지화(Localization)</span>가 중요합니다.</p>
+                <ul class="bullets">
+                    <li><i class="fa-solid fa-check"></i> <strong>DeepL:</strong> 가장 문맥이 매끄러운 번역 도구</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>ChatGPT 번역:</strong> 타겟 국가의 문화를 반영한 톤 조절</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>Papago:</strong> 한국어-아시아어권 특화</li>
+                </ul>
+            </div>
+            <div class="lab-card">
+                <p class="highlight">현지화 프롬프트 예시</p>
+                <div class="code-box">
+                    "이 마케팅 문구를 한국 시장에 맞게 현지화해줘. 미국식 농담은 한국 정서에 맞는 표현으로 바꿔줘."
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Global Business AI Strategy</span><span>06 / 07</span></div>
+    </div>
+
+    <div class="slide">
+        <h2 class="slide-title"><i class="fa-solid fa-folder-tree"></i> 6. 종합 프로젝트: 비즈니스 패키지 제작</h2>
+        <div class="lab-card" style="margin-top: 20px;">
+            <h3 style="margin-top:0; margin-bottom: 30px; color: var(--accent);">[미션] 가상의 신사업 계획 패키지 완성</h3>
+            <ul class="bullets" style="font-size:19px;">
+                <li>
+                    <i class="fa-solid fa-file-lines"></i>
+                    <div>
+                        <strong>1. 보고서 (Notion/ChatGPT)</strong>
+                        <p style="font-size: 17px; margin: 8px 0 0 0;">사업 개요 및 시장 분석 3페이지</p>
+                    </div>
+                </li>
+                <li>
+                    <i class="fa-solid fa-presentation-screen"></i>
+                    <div>
+                        <strong>2. 프레젠테이션 (Gamma)</strong>
+                        <p style="font-size: 17px; margin: 8px 0 0 0;">보고서 내용을 바탕으로 한 10장 규모 PPT</p>
+                    </div>
+                </li>
+                <li>
+                    <i class="fa-solid fa-language"></i>
+                    <div>
+                        <strong>3. 영문 요약본 (DeepL/AI)</strong>
+                        <p style="font-size: 17px; margin: 8px 0 0 0;">해외 파트너용 1페이지 Executive Summary</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <p style="text-align:center; margin-top:40px; font-weight:bold; font-size: 20px; color:var(--primary);">
+            "문서 작성 AI는 단순히 글을 쓰는 도구가 아니라, 당신의 비즈니스 구조를 설계하는 파트너입니다."
+        </p>
+        <div class="footer"><span>Practical Application Project</span><span>07 / 07</span></div>
+    </div>
+
+    <script>
+        // 실습 1: 온도 슬라이더 로직
+        const slider = document.getElementById('temp-slider');
+        const tempVal = document.getElementById('temp-val');
+        
+        const baseProbs = [0.7, 0.2, 0.1]; // 기본 확률 (좋아요, 흐려요, 이상해요)
+
+        slider.oninput = function() {
+            const temp = parseFloat(this.value);
+            tempVal.innerText = temp;
+
+            // 온도가 낮으면(0에 가까울수록) 첫 번째 확률이 지배적
+            // 온도가 높으면 확률이 평탄화됨
+            let newProbs = baseProbs.map(p => Math.pow(p, 1/(temp + 0.1)));
+            const sum = newProbs.reduce((a, b) => a + b, 0);
+            newProbs = newProbs.map(p => (p / sum) * 100);
+
+            document.getElementById('bar-1').style.width = newProbs[0] + '%';
+            document.getElementById('perc-1').innerText = Math.round(newProbs[0]) + '%';
+            
+            document.getElementById('bar-2').style.width = newProbs[1] + '%';
+            document.getElementById('perc-2').innerText = Math.round(newProbs[1]) + '%';
+            
+            document.getElementById('bar-3').style.width = newProbs[2] + '%';
+            document.getElementById('perc-3').innerText = Math.round(newProbs[2]) + '%';
+        };
+
+        // 실습 2: 토큰화 로직
+        const tokenInput = document.getElementById('token-input');
+        const tokenDisplay = document.getElementById('token-display');
+
+        tokenInput.oninput = function() {
+            const text = this.value.trim();
+            tokenDisplay.innerHTML = '';
+            
+            if (text.length === 0) return;
+
+            // 간단한 토큰화 시뮬레이션 (공백 및 2글자 단위 쪼개기)
+            const words = text.split(' ');
+            words.forEach(word => {
+                if (word.length > 3) {
+                    const part1 = word.substring(0, Math.floor(word.length/2));
+                    const part2 = word.substring(Math.floor(word.length/2));
+                    createToken(part1);
+                    createToken(part2);
+                } else {
+                    createToken(word);
+                }
+            });
+        };
+
+        function createToken(text) {
+            const div = document.createElement('div');
+            div.className = 'token';
+            // 랜덤 색상 효과
+            const hue = Math.floor(Math.random() * 360);
+            div.style.background = `hsla(${hue}, 70%, 50%, 0.2)`;
+            div.style.borderColor = `hsla(${hue}, 70%, 50%, 0.5)`;
+            div.innerText = text;
+            tokenDisplay.appendChild(div);
+        }
+
+        // 초기 실행
+        tokenInput.dispatchEvent(new Event('input'));
+
+        // ===== 네비게이션 기능 =====
+        const navToggle = document.getElementById('navToggle');
+        const navigation = document.querySelector('.slide-navigation');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        // 네비게이션 토글
+        navToggle.addEventListener('click', () => {
+            navigation.classList.toggle('active');
+        });
+
+        // 링크 클릭 시 부드러운 스크롤
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // 모바일에서 클릭 후 메뉴 닫기
+                    if (window.innerWidth <= 768) {
+                        navigation.classList.remove('active');
+                    }
+                }
+            });
+        });
+
+        // 현재 섹션 활성화 표시
+        const updateActiveNav = () => {
+            const sections = document.querySelectorAll('[id^="section-"]');
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const scrollPosition = window.scrollY + 200;
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        };
+
+        // 스크롤 이벤트 리스너
+        let scrollTimeout;
+        window.addEventListener('scroll', () => {
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(updateActiveNav, 100);
+        });
+
+        // 페이지 로드 시 초기 활성화
+        updateActiveNav();
+
+        // ESC 키로 네비게이션 닫기
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navigation.classList.contains('active')) {
+                navigation.classList.remove('active');
+            }
+        });
+
+        // 네비게이션 외부 클릭 시 닫기
+        document.addEventListener('click', (e) => {
+            if (!navigation.contains(e.target) && navigation.classList.contains('active')) {
+                navigation.classList.remove('active');
+            }
+        });
+    </script>
+
+</body>
+</html>
